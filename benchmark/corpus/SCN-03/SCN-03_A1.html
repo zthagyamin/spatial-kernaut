@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAVELAB 交互物理讲义 — 傅里叶级数方波合成实验：调节奇次谐波观察吉布斯过冲</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #f7f4ee; color: #1c2421; line-height: 1.68; }
+    header { border-bottom: 1px solid rgba(28, 36, 33, 0.14); background: #efe9dd; padding: 14px clamp(18px, 4vw, 48px); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.03em; }
+    .kicker { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #2c5e4f; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; }
+    .eyebrow-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #e4dccb; color: #2c5e4f; border: 1px solid rgba(28, 36, 33, 0.14); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; }
+    main { max-width: 1140px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) 72px; }
+    .lead-band { max-width: 670px; margin-bottom: 34px; }
+    h1 { font-family: "Songti SC", "Noto Serif SC", Georgia, serif; font-size: clamp(2.15rem, 1.5rem + 2.4vw, 3.1rem); line-height: 1.16; letter-spacing: 0.01em; margin: 10px 0 12px; font-weight: 750; text-wrap: balance; }
+    .lead { font-size: 1.04rem; color: #4d5853; margin: 0; text-wrap: pretty; }
+    .wide-artifact { margin: 0 0 56px; background: #efe9dd; border: 1px solid rgba(28, 36, 33, 0.14); border-radius: 16px; padding: clamp(18px, 2.8vw, 28px); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .caption { font-size: 0.85rem; color: #4d5853; margin-top: 10px; }
+    .prose-section { max-width: 650px; margin-bottom: 58px; padding-top: 18px; border-top: 1px solid rgba(28, 36, 33, 0.14); }
+    .prose-section h2 { font-size: clamp(1.22rem, 1rem + 0.9vw, 1.48rem); line-height: 1.28; letter-spacing: 0.005em; margin: 0 0 10px; text-wrap: balance; }
+    .prose-section p { font-size: 1rem; margin: 0; text-wrap: pretty; }
+    .toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(28, 36, 33, 0.14); }
+    select, input[type="text"], input[type="number"] { min-block-size: 36px; padding: 6px 12px; background: #f7f4ee; color: #1c2421; border: 1px solid rgba(28, 36, 33, 0.14); border-radius: 10px; font-size: 0.92rem; }
+    .btn-primary { min-block-size: 36px; padding: 8px 18px; background: #2c5e4f; color: #ffffff; border: none; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .btn-ghost { min-block-size: 36px; padding: 8px 18px; background: transparent; color: #1c2421; border: 1px solid rgba(28, 36, 33, 0.14); border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .action-panel { max-width: 760px; margin-bottom: 56px; background: #efe9dd; border: 1px solid rgba(28, 36, 33, 0.14); border-radius: 16px; padding: 8px 22px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .action-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(28, 36, 33, 0.14); flex-wrap: wrap; }
+    .meta { font-size: 0.86rem; color: #4d5853; display: block; margin-top: 3px; }
+    .lab-grid, .form-split { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.35fr); gap: 24px; align-items: start; }
+    .clean-form { display: grid; gap: 12px; }
+    .clean-form label { display: grid; gap: 5px; font-size: 0.9rem; font-weight: 600; }
+    .check-rail { padding: 14px 16px; background: #e4dccb; border-radius: 12px; border: 1px solid rgba(28, 36, 33, 0.14); }
+    
+    .table-region { container-type: inline-size; inline-size: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-size: 0.84rem; letter-spacing: 0.02em; color: #4d5853; padding-bottom: 10px; font-weight: 600; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(28, 36, 33, 0.14); text-align: left; }
+    th { font-weight: 600; background: #efe9dd; position: sticky; top: 0; }
+    @container (max-width: 600px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      tr { padding: 12px 0; border-bottom: 1px solid rgba(28, 36, 33, 0.14); }
+      td { border: none; padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
+      td::before { content: attr(data-label); font-weight: 600; color: #4d5853; }
+    }
+    
+    @media (max-width: 760px) {
+      .lab-grid, .form-split { grid-template-columns: 1fr; }
+      .check-rail { padding: 14px 16px; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">WAVELAB 交互物理讲义</span>
+    <span class="eyebrow-pill">交互声波讲义 · 傅里叶谐波实验</span>
+  </header>
+  <main>
+    <section class="lead-band">
+      <span class="eyebrow-pill">交互声波讲义 · 傅里叶谐波实验</span>
+      <h1>傅里叶级数方波合成实验：调节奇次谐波观察吉布斯过冲</h1>
+      <p class="lead">交互解释界面需要让参数滑块与实时波形反馈同屏并置：左侧调节谐波阶数与阻尼核，右侧即时观察过冲收敛轨迹。</p>
+    </section>
+    
+        <section class="wide-artifact lab-grid" aria-label="交互谐波实验台">
+          <div class="lab-controls">
+            <span class="eyebrow-pill">奇次谐波阶数调控</span>
+            <label for="harm-range" style="display:block;font-weight:600;margin:8px 0 6px;">奇次谐波阶数 N：<output id="harm-out" style="font-variant-numeric:tabular-nums;">9</output> 阶</label>
+            <input id="harm-range" type="range" min="1" max="19" step="2" value="9" style="width:100%;min-block-size:32px;">
+            <p style="font-size:0.88rem;color:#4d5853;margin:8px 0 0;">吉布斯过冲峰值稳定于 <strong>8.95%</strong>，平顶均方误差降至 <code style="font-variant-numeric:tabular-nums;">0.014</code>。</p>
+          </div>
+          <figure style="margin:0;" data-visual-anchor>
+            <canvas id="fourier-canvas" width="640" height="280" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(28, 36, 33, 0.14);"></canvas>
+            <figcaption class="caption">实时方波级数部分和与吉布斯跳变沿包络。</figcaption>
+          </figure>
+        </section>
+    <article class="prose-section">
+      <h2>实验观察要点：为什么间断点过冲峰值收敛于 8.95%</h2>
+      <p>随着奇次谐波项数从三阶增至十九阶，平顶段迅速逼近理想阶跃，但跳变沿两侧始终保留固有的威尔布拉汉-吉布斯常数峰值。</p>
+    </article>
+    <article class="prose-section" style="margin-bottom:0;">
+      <h2>谱衰减阶数与平滑度对照记录</h2>
+      <p>结合下方各阶谐波幅值表比较方波与三角波的衰减速率差异，直观验证函数连续阶数与频谱包络斜率的对应关系。</p>
+    </article>
+  </main>
+<script>
+(() => {
+  const c = document.getElementById("fourier-canvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  const img = ctx.createImageData(W, H);
+  const d = img.data;
+  for (let y = 0; y < H; y++) {
+    const ny = y / H;
+    for (let x = 0; x < W; x++) {
+      const nx = x / W;
+      const idx = (y * W + x) * 4;
+      const grain = Math.sin(x * 0.37 + y * 0.19) * Math.cos(x * 0.11 - y * 0.29) * 18
+                  + Math.sin((x * x + y * y) * 0.0018) * 14;
+      const rWave = Math.hypot(nx - 0.56, (ny - 0.5) * 1.15);
+      const rings = Math.sin(rWave * 42.0) * Math.exp(-rWave * 2.6) * 58;
+      const base = "archival" === "archival"
+        ? 218 - ny * 52 + rings * 0.65 + grain
+        : 34 + (1.0 - rWave) * 135 + rings + grain;
+      const v = Math.max(8, Math.min(246, base));
+      d[idx] = Math.min(255, v * ("archival" === "archival" ? 1.02 : 1.12));
+      d[idx + 1] = Math.min(255, v * 0.96);
+      d[idx + 2] = Math.min(255, v * ("archival" === "archival" ? 0.88 : 0.78));
+      d[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  // Crisp harmonic trace overlay
+  ctx.strokeStyle = "archival" === "archival" ? "rgba(185, 28, 28, 0.78)" : "rgba(245, 158, 11, 0.85)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = 24; x < W - 24; x += 3) {
+    const t = (x - 24) / (W - 48);
+    const y = H * 0.52 + Math.sin(t * 18.8) * Math.cos(t * 5.2) * (H * 0.26) * (1 - 0.35 * t);
+    if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+})();
+</script>
+</body></html>

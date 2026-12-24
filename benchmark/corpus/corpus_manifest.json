@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "SCN-02_A1",
+    "archetype": "SCN-02",
+    "archetype_name": "可追溯中英混排深度长文与版式专论",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "A1",
+    "context_vector": [
+      0.95,
+      0.25,
+      0.34,
+      0.2,
+      0.08,
+      0.04
+    ],
+    "adequacy_score": 0.94,
+    "html_path": "benchmark/corpus/SCN-02/SCN-02_A1.html"
+  },
+  {
+    "id": "SCN-02_A2",
+    "archetype": "SCN-02",
+    "archetype_name": "可追溯中英混排深度长文与版式专论",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "A2",
+    "context_vector": [
+      0.95,
+      0.25,
+      0.34,
+      0.2,
+      0.08,
+      0.04
+    ],
+    "adequacy_score": 0.91,
+    "html_path": "benchmark/corpus/SCN-02/SCN-02_A2.html"
+  },
+  {
+    "id": "SCN-02_C1",
+    "archetype": "SCN-02",
+    "archetype_name": "可追溯中英混排深度长文与版式专论",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "C1",
+    "context_vector": [
+      0.95,
+      0.25,
+      0.34,
+      0.2,
+      0.08,
+      0.04
+    ],
+    "adequacy_score": 0.94,
+    "html_path": "benchmark/corpus/SCN-02/SCN-02_C1.html"
+  },
+  {
+    "id": "SCN-02_P1",
+    "archetype": "SCN-02",
+    "archetype_name": "可追溯中英混排深度长文与版式专论",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "P1",
+    "context_vector": [
+      0.95,
+      0.25,
+      0.34,
+      0.2,
+      0.08,
+      0.04
+    ],
+    "adequacy_score": 0.62,
+    "html_path": "benchmark/corpus/SCN-02/SCN-02_P1.html"
+  },
+  {
+    "id": "SCN-02_F1",
+    "archetype": "SCN-02",
+    "archetype_name": "可追溯中英混排深度长文与版式专论",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F1",
+    "context_vector": [
+      0.95,
+      0.25,
+      0.34,
+      0.2,
+      0.08,
+      0.04
+    ],
+    "adequacy_score": 0.3,
+    "html_path": "benchmark/corpus/SCN-02/SCN-02_F1.html"
+  },
+  {
+    "id": "SCN-02_F2",
+    "archetype": "SCN-02",
+    "archetype_name": "可追溯中英混排深度长文与版式专论",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F2",
+    "context_vector": [
+      0.95,
+      0.25,
+      0.34,
+      0.2,
+      0.08,
+      0.04
+    ],
+    "adequacy_score": 0.21,
+    "html_path": "benchmark/corpus/SCN-02/SCN-02_F2.html"
+  },
+  {
+    "id": "SCN-02_F3",
+    "archetype": "SCN-02",
+    "archetype_name": "可追溯中英混排深度长文与版式专论",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F3",
+    "context_vector": [
+      0.95,
+      0.25,
+      0.34,
+      0.2,
+      0.08,
+      0.04
+    ],
+    "adequacy_score": 0.4,
+    "html_path": "benchmark/corpus/SCN-02/SCN-02_F3.html"
+  },
+  {
+    "id": "SCN-03_A1",
+    "archetype": "SCN-03",
+    "archetype_name": "可尝试可比较的交互解释与教学界面",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "A1",
+    "context_vector": [
+      0.78,
+      0.45,
+      0.18,
+      0.84,
+      0.22,
+      0.06
+    ],
+    "adequacy_score": 0.93,
+    "html_path": "benchmark/corpus/SCN-03/SCN-03_A1.html"
+  },
+  {
+    "id": "SCN-03_A2",
+    "archetype": "SCN-03",
+    "archetype_name": "可尝试可比较的交互解释与教学界面",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "A2",
+    "context_vector": [
+      0.78,
+      0.45,
+      0.18,
+      0.84,
+      0.22,
+      0.06
+    ],
+    "adequacy_score": 0.9,
+    "html_path": "benchmark/corpus/SCN-03/SCN-03_A2.html"
+  },
+  {
+    "id": "SCN-03_C1",
+    "archetype": "SCN-03",
+    "archetype_name": "可尝试可比较的交互解释与教学界面",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "C1",
+    "context_vector": [
+      0.78,
+      0.45,
+      0.18,
+      0.84,
+      0.22,
+      0.06
+    ],
+    "adequacy_score": 0.93,
+    "html_path": "benchmark/corpus/SCN-03/SCN-03_C1.html"
+  },
+  {
+    "id": "SCN-03_P1",
+    "archetype": "SCN-03",
+    "archetype_name": "可尝试可比较的交互解释与教学界面",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "P1",
+    "context_vector": [
+      0.78,
+      0.45,
+      0.18,
+      0.84,
+      0.22,
+      0.06
+    ],
+    "adequacy_score": 0.66,
+    "html_path": "benchmark/corpus/SCN-03/SCN-03_P1.html"
+  },
+  {
+    "id": "SCN-03_F1",
+    "archetype": "SCN-03",
+    "archetype_name": "可尝试可比较的交互解释与教学界面",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F1",
+    "context_vector": [
+      0.78,
+      0.45,
+      0.18,
+      0.84,
+      0.22,
+      0.06
+    ],
+    "adequacy_score": 0.31,
+    "html_path": "benchmark/corpus/SCN-03/SCN-03_F1.html"
+  },
+  {
+    "id": "SCN-03_F2",
+    "archetype": "SCN-03",
+    "archetype_name": "可尝试可比较的交互解释与教学界面",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F2",
+    "context_vector": [
+      0.78,
+      0.45,
+      0.18,
+      0.84,
+      0.22,
+      0.06
+    ],
+    "adequacy_score": 0.22,
+    "html_path": "benchmark/corpus/SCN-03/SCN-03_F2.html"
+  },
+  {
+    "id": "SCN-03_F3",
+    "archetype": "SCN-03",
+    "archetype_name": "可尝试可比较的交互解释与教学界面",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F3",
+    "context_vector": [
+      0.78,
+      0.45,
+      0.18,
+      0.84,
+      0.22,
+      0.06
+    ],
+    "adequacy_score": 0.41,
+    "html_path": "benchmark/corpus/SCN-03/SCN-03_F3.html"
+  },
+  {
+    "id": "SCN-04_A1",
+    "archetype": "SCN-04",
+    "archetype_name": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "A1",
+    "context_vector": [
+      0.2,
+      0.96,
+      0.14,
+      0.78,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.94,
+    "html_path": "benchmark/corpus/SCN-04/SCN-04_A1.html"
+  },
+  {
+    "id": "SCN-04_A2",
+    "archetype": "SCN-04",
+    "archetype_name": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "A2",
+    "context_vector": [
+      0.2,
+      0.96,
+      0.14,
+      0.78,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.91,
+    "html_path": "benchmark/corpus/SCN-04/SCN-04_A2.html"
+  },
+  {
+    "id": "SCN-04_C1",
+    "archetype": "SCN-04",
+    "archetype_name": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "C1",
+    "context_vector": [
+      0.2,
+      0.96,
+      0.14,
+      0.78,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.94,
+    "html_path": "benchmark/corpus/SCN-04/SCN-04_C1.html"
+  },
+  {
+    "id": "SCN-04_P1",
+    "archetype": "SCN-04",
+    "archetype_name": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "P1",
+    "context_vector": [
+      0.2,
+      0.96,
+      0.14,
+      0.78,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.72,
+    "html_path": "benchmark/corpus/SCN-04/SCN-04_P1.html"
+  },
+  {
+    "id": "SCN-04_F1",
+    "archetype": "SCN-04",
+    "archetype_name": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F1",
+    "context_vector": [
+      0.2,
+      0.96,
+      0.14,
+      0.78,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.32,
+    "html_path": "benchmark/corpus/SCN-04/SCN-04_F1.html"
+  },
+  {
+    "id": "SCN-04_F2",
+    "archetype": "SCN-04",
+    "archetype_name": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F2",
+    "context_vector": [
+      0.2,
+      0.96,
+      0.14,
+      0.78,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.23,
+    "html_path": "benchmark/corpus/SCN-04/SCN-04_F2.html"
+  },
+  {
+    "id": "SCN-04_F3",
+    "archetype": "SCN-04",
+    "archetype_name": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F3",
+    "context_vector": [
+      0.2,
+      0.96,
+      0.14,
+      0.78,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.42,
+    "html_path": "benchmark/corpus/SCN-04/SCN-04_F3.html"
+  },
+  {
+    "id": "SCN-05_A1",
+    "archetype": "SCN-05",
+    "archetype_name": "移动端优先与今日行动紧凑工具",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "A1",
+    "context_vector": [
+      0.2,
+      0.3,
+      0.14,
+      0.95,
+      0.08,
+      0.02
+    ],
+    "adequacy_score": 0.92,
+    "html_path": "benchmark/corpus/SCN-05/SCN-05_A1.html"
+  },
+  {
+    "id": "SCN-05_A2",
+    "archetype": "SCN-05",
+    "archetype_name": "移动端优先与今日行动紧凑工具",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "A2",
+    "context_vector": [
+      0.2,
+      0.3,
+      0.14,
+      0.95,
+      0.08,
+      0.02
+    ],
+    "adequacy_score": 0.89,
+    "html_path": "benchmark/corpus/SCN-05/SCN-05_A2.html"
+  },
+  {
+    "id": "SCN-05_C1",
+    "archetype": "SCN-05",
+    "archetype_name": "移动端优先与今日行动紧凑工具",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "C1",
+    "context_vector": [
+      0.2,
+      0.3,
+      0.14,
+      0.95,
+      0.08,
+      0.02
+    ],
+    "adequacy_score": 0.92,
+    "html_path": "benchmark/corpus/SCN-05/SCN-05_C1.html"
+  },
+  {
+    "id": "SCN-05_P1",
+    "archetype": "SCN-05",
+    "archetype_name": "移动端优先与今日行动紧凑工具",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "P1",
+    "context_vector": [
+      0.2,
+      0.3,
+      0.14,
+      0.95,
+      0.08,
+      0.02
+    ],
+    "adequacy_score": 0.74,
+    "html_path": "benchmark/corpus/SCN-05/SCN-05_P1.html"
+  },
+  {
+    "id": "SCN-05_F1",
+    "archetype": "SCN-05",
+    "archetype_name": "移动端优先与今日行动紧凑工具",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F1",
+    "context_vector": [
+      0.2,
+      0.3,
+      0.14,
+      0.95,
+      0.08,
+      0.02
+    ],
+    "adequacy_score": 0.33,
+    "html_path": "benchmark/corpus/SCN-05/SCN-05_F1.html"
+  },
+  {
+    "id": "SCN-05_F2",
+    "archetype": "SCN-05",
+    "archetype_name": "移动端优先与今日行动紧凑工具",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F2",
+    "context_vector": [
+      0.2,
+      0.3,
+      0.14,
+      0.95,
+      0.08,
+      0.02
+    ],
+    "adequacy_score": 0.22,
+    "html_path": "benchmark/corpus/SCN-05/SCN-05_F2.html"
+  },
+  {
+    "id": "SCN-05_F3",
+    "archetype": "SCN-05",
+    "archetype_name": "移动端优先与今日行动紧凑工具",
+    "route": "functional-reading",
+    "split_group": "train_val",
+    "variant": "F3",
+    "context_vector": [
+      0.2,
+      0.3,
+      0.14,
+      0.95,
+      0.08,
+      0.02
+    ],
+    "adequacy_score": 0.42,
+    "html_path": "benchmark/corpus/SCN-05/SCN-05_F3.html"
+  },
+  {
+    "id": "SCN-06_A1",
+    "archetype": "SCN-06",
+    "archetype_name": "产品证据推进的品牌叙事着陆页",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "A1",
+    "context_vector": [
+      0.32,
+      0.3,
+      0.94,
+      0.46,
+      0.38,
+      0.08
+    ],
+    "adequacy_score": 0.94,
+    "html_path": "benchmark/corpus/SCN-06/SCN-06_A1.html"
+  },
+  {
+    "id": "SCN-06_A2",
+    "archetype": "SCN-06",
+    "archetype_name": "产品证据推进的品牌叙事着陆页",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "A2",
+    "context_vector": [
+      0.32,
+      0.3,
+      0.94,
+      0.46,
+      0.38,
+      0.08
+    ],
+    "adequacy_score": 0.91,
+    "html_path": "benchmark/corpus/SCN-06/SCN-06_A2.html"
+  },
+  {
+    "id": "SCN-06_C1",
+    "archetype": "SCN-06",
+    "archetype_name": "产品证据推进的品牌叙事着陆页",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "C1",
+    "context_vector": [
+      0.32,
+      0.3,
+      0.94,
+      0.46,
+      0.38,
+      0.08
+    ],
+    "adequacy_score": 0.94,
+    "html_path": "benchmark/corpus/SCN-06/SCN-06_C1.html"
+  },
+  {
+    "id": "SCN-06_P1",
+    "archetype": "SCN-06",
+    "archetype_name": "产品证据推进的品牌叙事着陆页",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "P1",
+    "context_vector": [
+      0.32,
+      0.3,
+      0.94,
+      0.46,
+      0.38,
+      0.08
+    ],
+    "adequacy_score": 0.59,
+    "html_path": "benchmark/corpus/SCN-06/SCN-06_P1.html"
+  },
+  {
+    "id": "SCN-06_F1",
+    "archetype": "SCN-06",
+    "archetype_name": "产品证据推进的品牌叙事着陆页",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "F1",
+    "context_vector": [
+      0.32,
+      0.3,
+      0.94,
+      0.46,
+      0.38,
+      0.08
+    ],
+    "adequacy_score": 0.29,
+    "html_path": "benchmark/corpus/SCN-06/SCN-06_F1.html"
+  },
+  {
+    "id": "SCN-06_F2",
+    "archetype": "SCN-06",
+    "archetype_name": "产品证据推进的品牌叙事着陆页",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "F2",
+    "context_vector": [
+      0.32,
+      0.3,
+      0.94,
+      0.46,
+      0.38,
+      0.08
+    ],
+    "adequacy_score": 0.2,
+    "html_path": "benchmark/corpus/SCN-06/SCN-06_F2.html"
+  },
+  {
+    "id": "SCN-06_F3",
+    "archetype": "SCN-06",
+    "archetype_name": "产品证据推进的品牌叙事着陆页",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "F3",
+    "context_vector": [
+      0.32,
+      0.3,
+      0.94,
+      0.46,
+      0.38,
+      0.08
+    ],
+    "adequacy_score": 0.43,
+    "html_path": "benchmark/corpus/SCN-06/SCN-06_F3.html"
+  },
+  {
+    "id": "SCN-07_A1",
+    "archetype": "SCN-07",
+    "archetype_name": "有策展立场的编辑杂志专题与画册",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "A1",
+    "context_vector": [
+      0.48,
+      0.18,
+      0.96,
+      0.16,
+      0.32,
+      0.06
+    ],
+    "adequacy_score": 0.95,
+    "html_path": "benchmark/corpus/SCN-07/SCN-07_A1.html"
+  },
+  {
+    "id": "SCN-07_A2",
+    "archetype": "SCN-07",
+    "archetype_name": "有策展立场的编辑杂志专题与画册",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "A2",
+    "context_vector": [
+      0.48,
+      0.18,
+      0.96,
+      0.16,
+      0.32,
+      0.06
+    ],
+    "adequacy_score": 0.92,
+    "html_path": "benchmark/corpus/SCN-07/SCN-07_A2.html"
+  },
+  {
+    "id": "SCN-07_C1",
+    "archetype": "SCN-07",
+    "archetype_name": "有策展立场的编辑杂志专题与画册",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "C1",
+    "context_vector": [
+      0.48,
+      0.18,
+      0.96,
+      0.16,
+      0.32,
+      0.06
+    ],
+    "adequacy_score": 0.95,
+    "html_path": "benchmark/corpus/SCN-07/SCN-07_C1.html"
+  },
+  {
+    "id": "SCN-07_P1",
+    "archetype": "SCN-07",
+    "archetype_name": "有策展立场的编辑杂志专题与画册",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "P1",
+    "context_vector": [
+      0.48,
+      0.18,
+      0.96,
+      0.16,
+      0.32,
+      0.06
+    ],
+    "adequacy_score": 0.58,
+    "html_path": "benchmark/corpus/SCN-07/SCN-07_P1.html"
+  },
+  {
+    "id": "SCN-07_F1",
+    "archetype": "SCN-07",
+    "archetype_name": "有策展立场的编辑杂志专题与画册",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "F1",
+    "context_vector": [
+      0.48,
+      0.18,
+      0.96,
+      0.16,
+      0.32,
+      0.06
+    ],
+    "adequacy_score": 0.28,
+    "html_path": "benchmark/corpus/SCN-07/SCN-07_F1.html"
+  },
+  {
+    "id": "SCN-07_F2",
+    "archetype": "SCN-07",
+    "archetype_name": "有策展立场的编辑杂志专题与画册",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "F2",
+    "context_vector": [
+      0.48,
+      0.18,
+      0.96,
+      0.16,
+      0.32,
+      0.06
+    ],
+    "adequacy_score": 0.19,
+    "html_path": "benchmark/corpus/SCN-07/SCN-07_F2.html"
+  },
+  {
+    "id": "SCN-07_F3",
+    "archetype": "SCN-07",
+    "archetype_name": "有策展立场的编辑杂志专题与画册",
+    "route": "brand-editorial",
+    "split_group": "train_val",
+    "variant": "F3",
+    "context_vector": [
+      0.48,
+      0.18,
+      0.96,
+      0.16,
+      0.32,
+      0.06
+    ],
+    "adequacy_score": 0.42,
+    "html_path": "benchmark/corpus/SCN-07/SCN-07_F3.html"
+  },
+  {
+    "id": "SCN-11_A1",
+    "archetype": "SCN-11",
+    "archetype_name": "空间路径推进的沉浸式数字展览",
+    "route": "realtime-spatial",
+    "split_group": "train_val",
+    "variant": "A1",
+    "context_vector": [
+      0.28,
+      0.16,
+      0.74,
+      0.42,
+      0.78,
+      0.88
+    ],
+    "adequacy_score": 0.94,
+    "html_path": "benchmark/corpus/SCN-11/SCN-11_A1.html"
+  },
+  {
+    "id": "SCN-11_A2",
+    "archetype": "SCN-11",
+    "archetype_name": "空间路径推进的沉浸式数字展览",
+    "route": "realtime-spatial",
+    "split_group": "train_val",
+    "variant": "A2",
+    "context_vector": [
+      0.28,
+      0.16,
+      0.74,
+      0.42,
+      0.78,
+      0.88
+    ],
+    "adequacy_score": 0.91,
+    "html_path": "benchmark/corpus/SCN-11/SCN-11_A2.html"
+  },
+  {
+    "id": "SCN-11_C1",
+    "archetype": "SCN-11",
+    "archetype_name": "空间路径推进的沉浸式数字展览",
+    "route": "realtime-spatial",
+    "split_group": "train_val",
+    "variant": "C1",
+    "context_vector": [
+      0.28,
+      0.16,
+      0.74,
+      0.42,
+      0.78,
+      0.88
+    ],
+    "adequacy_score": 0.94,
+    "html_path": "benchmark/corpus/SCN-11/SCN-11_C1.html"
+  },
+  {
+    "id": "SCN-11_P1",
+    "archetype": "SCN-11",
+    "archetype_name": "空间路径推进的沉浸式数字展览",
+    "route": "realtime-spatial",
+    "split_group": "train_val",
+    "variant": "P1",
+    "context_vector": [
+      0.28,
+      0.16,
+      0.74,
+      0.42,
+      0.78,
+      0.88
+    ],
+    "adequacy_score": 0.54,
+    "html_path": "benchmark/corpus/SCN-11/SCN-11_P1.html"
+  },
+  {
+    "id": "SCN-11_F1",
+    "archetype": "SCN-11",
+    "archetype_name": "空间路径推进的沉浸式数字展览",
+    "route": "realtime-spatial",
+    "split_group": "train_val",
+    "variant": "F1",
+    "context_vector": [
+      0.28,
+      0.16,
+      0.74,
+      0.42,
+      0.78,
+      0.88
+    ],
+    "adequacy_score": 0.28,
+    "html_path": "benchmark/corpus/SCN-11/SCN-11_F1.html"
+  },
+  {
+    "id": "SCN-11_F2",
+    "archetype": "SCN-11",
+    "archetype_name": "空间路径推进的沉浸式数字展览",
+    "route": "realtime-spatial",
+    "split_group": "train_val",
+    "variant": "F2",
+    "context_vector": [
+      0.28,
+      0.16,
+      0.74,
+      0.42,
+      0.78,
+      0.88
+    ],
+    "adequacy_score": 0.2,
+    "html_path": "benchmark/corpus/SCN-11/SCN-11_F2.html"
+  },
+  {
+    "id": "SCN-11_F3",
+    "archetype": "SCN-11",
+    "archetype_name": "空间路径推进的沉浸式数字展览",
+    "route": "realtime-spatial",
+    "split_group": "train_val",
+    "variant": "F3",
+    "context_vector": [
+      0.28,
+      0.16,
+      0.74,
+      0.42,
+      0.78,
+      0.88
+    ],
+    "adequacy_score": 0.4,
+    "html_path": "benchmark/corpus/SCN-11/SCN-11_F3.html"
+  },
+  {
+    "id": "SCN-01_A1",
+    "archetype": "SCN-01",
+    "archetype_name": "清楚可信的文档指南与核对申请流程",
+    "route": "functional-reading",
+    "split_group": "sealed_test",
+    "variant": "A1",
+    "context_vector": [
+      0.52,
+      0.26,
+      0.1,
+      0.92,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.93,
+    "html_path": "benchmark/corpus/SCN-01/SCN-01_A1.html"
+  },
+  {
+    "id": "SCN-01_A2",
+    "archetype": "SCN-01",
+    "archetype_name": "清楚可信的文档指南与核对申请流程",
+    "route": "functional-reading",
+    "split_group": "sealed_test",
+    "variant": "A2",
+    "context_vector": [
+      0.52,
+      0.26,
+      0.1,
+      0.92,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.9,
+    "html_path": "benchmark/corpus/SCN-01/SCN-01_A2.html"
+  },
+  {
+    "id": "SCN-01_C1",
+    "archetype": "SCN-01",
+    "archetype_name": "清楚可信的文档指南与核对申请流程",
+    "route": "functional-reading",
+    "split_group": "sealed_test",
+    "variant": "C1",
+    "context_vector": [
+      0.52,
+      0.26,
+      0.1,
+      0.92,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.93,
+    "html_path": "benchmark/corpus/SCN-01/SCN-01_C1.html"
+  },
+  {
+    "id": "SCN-01_P1",
+    "archetype": "SCN-01",
+    "archetype_name": "清楚可信的文档指南与核对申请流程",
+    "route": "functional-reading",
+    "split_group": "sealed_test",
+    "variant": "P1",
+    "context_vector": [
+      0.52,
+      0.26,
+      0.1,
+      0.92,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.73,
+    "html_path": "benchmark/corpus/SCN-01/SCN-01_P1.html"
+  },
+  {
+    "id": "SCN-01_F1",
+    "archetype": "SCN-01",
+    "archetype_name": "清楚可信的文档指南与核对申请流程",
+    "route": "functional-reading",
+    "split_group": "sealed_test",
+    "variant": "F1",
+    "context_vector": [
+      0.52,
+      0.26,
+      0.1,
+      0.92,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.32,
+    "html_path": "benchmark/corpus/SCN-01/SCN-01_F1.html"
+  },
+  {
+    "id": "SCN-01_F2",
+    "archetype": "SCN-01",
+    "archetype_name": "清楚可信的文档指南与核对申请流程",
+    "route": "functional-reading",
+    "split_group": "sealed_test",
+    "variant": "F2",
+    "context_vector": [
+      0.52,
+      0.26,
+      0.1,
+      0.92,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.22,
+    "html_path": "benchmark/corpus/SCN-01/SCN-01_F2.html"
+  },
+  {
+    "id": "SCN-01_F3",
+    "archetype": "SCN-01",
+    "archetype_name": "清楚可信的文档指南与核对申请流程",
+    "route": "functional-reading",
+    "split_group": "sealed_test",
+    "variant": "F3",
+    "context_vector": [
+      0.52,
+      0.26,
+      0.1,
+      0.92,
+      0.06,
+      0.02
+    ],
+    "adequacy_score": 0.41,
+    "html_path": "benchmark/corpus/SCN-01/SCN-01_F3.html"
+  },
+  {
+    "id": "SCN-08_A1",
+    "archetype": "SCN-08",
+    "archetype_name": "以物件事实建立判断的高转化质感产品详情",
+    "route": "brand-editorial",
+    "split_group": "sealed_test",
+    "variant": "A1",
+    "context_vector": [
+      0.36,
+      0.62,
+      0.9,
+      0.48,
+      0.24,
+      0.08
+    ],
+    "adequacy_score": 0.95,
+    "html_path": "benchmark/corpus/SCN-08/SCN-08_A1.html"
+  },
+  {
+    "id": "SCN-08_A2",
+    "archetype": "SCN-08",
+    "archetype_name": "以物件事实建立判断的高转化质感产品详情",
+    "route": "brand-editorial",
+    "split_group": "sealed_test",
+    "variant": "A2",
+    "context_vector": [
+      0.36,
+      0.62,
+      0.9,
+      0.48,
+      0.24,
+      0.08
+    ],
+    "adequacy_score": 0.92,
+    "html_path": "benchmark/corpus/SCN-08/SCN-08_A2.html"
+  },
+  {
+    "id": "SCN-08_C1",
+    "archetype": "SCN-08",
+    "archetype_name": "以物件事实建立判断的高转化质感产品详情",
+    "route": "brand-editorial",
+    "split_group": "sealed_test",
+    "variant": "C1",
+    "context_vector": [
+      0.36,
+      0.62,
+      0.9,
+      0.48,
+      0.24,
+      0.08
+    ],
+    "adequacy_score": 0.95,
+    "html_path": "benchmark/corpus/SCN-08/SCN-08_C1.html"
+  },
+  {
+    "id": "SCN-08_P1",
+    "archetype": "SCN-08",
+    "archetype_name": "以物件事实建立判断的高转化质感产品详情",
+    "route": "brand-editorial",
+    "split_group": "sealed_test",
+    "variant": "P1",
+    "context_vector": [
+      0.36,
+      0.62,
+      0.9,
+      0.48,
+      0.24,
+      0.08
+    ],
+    "adequacy_score": 0.58,
+    "html_path": "benchmark/corpus/SCN-08/SCN-08_P1.html"
+  },
+  {
+    "id": "SCN-08_F1",
+    "archetype": "SCN-08",
+    "archetype_name": "以物件事实建立判断的高转化质感产品详情",
+    "route": "brand-editorial",
+    "split_group": "sealed_test",
+    "variant": "F1",
+    "context_vector": [
+      0.36,
+      0.62,
+      0.9,
+      0.48,
+      0.24,
+      0.08
+    ],
+    "adequacy_score": 0.29,
+    "html_path": "benchmark/corpus/SCN-08/SCN-08_F1.html"
+  },
+  {
+    "id": "SCN-08_F2",
+    "archetype": "SCN-08",
+    "archetype_name": "以物件事实建立判断的高转化质感产品详情",
+    "route": "brand-editorial",
+    "split_group": "sealed_test",
+    "variant": "F2",
+    "context_vector": [
+      0.36,
+      0.62,
+      0.9,
+      0.48,
+      0.24,
+      0.08
+    ],
+    "adequacy_score": 0.2,
+    "html_path": "benchmark/corpus/SCN-08/SCN-08_F2.html"
+  },
+  {
+    "id": "SCN-08_F3",
+    "archetype": "SCN-08",
+    "archetype_name": "以物件事实建立判断的高转化质感产品详情",
+    "route": "brand-editorial",
+    "split_group": "sealed_test",
+    "variant": "F3",
+    "context_vector": [
+      0.36,
+      0.62,
+      0.9,
+      0.48,
+      0.24,
+      0.08
+    ],
+    "adequacy_score": 0.43,
+    "html_path": "benchmark/corpus/SCN-08/SCN-08_F3.html"
+  },
+  {
+    "id": "SCN-09_A1",
+    "archetype": "SCN-09",
+    "archetype_name": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "split_group": "sealed_test",
+    "variant": "A1",
+    "context_vector": [
+      0.3,
+      0.34,
+      0.82,
+      0.38,
+      0.96,
+      0.14
+    ],
+    "adequacy_score": 0.95,
+    "html_path": "benchmark/corpus/SCN-09/SCN-09_A1.html"
+  },
+  {
+    "id": "SCN-09_A2",
+    "archetype": "SCN-09",
+    "archetype_name": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "split_group": "sealed_test",
+    "variant": "A2",
+    "context_vector": [
+      0.3,
+      0.34,
+      0.82,
+      0.38,
+      0.96,
+      0.14
+    ],
+    "adequacy_score": 0.92,
+    "html_path": "benchmark/corpus/SCN-09/SCN-09_A2.html"
+  },
+  {
+    "id": "SCN-09_C1",
+    "archetype": "SCN-09",
+    "archetype_name": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "split_group": "sealed_test",
+    "variant": "C1",
+    "context_vector": [
+      0.3,
+      0.34,
+      0.82,
+      0.38,
+      0.96,
+      0.14
+    ],
+    "adequacy_score": 0.95,
+    "html_path": "benchmark/corpus/SCN-09/SCN-09_C1.html"
+  },
+  {
+    "id": "SCN-09_P1",
+    "archetype": "SCN-09",
+    "archetype_name": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "split_group": "sealed_test",
+    "variant": "P1",
+    "context_vector": [
+      0.3,
+      0.34,
+      0.82,
+      0.38,
+      0.96,
+      0.14
+    ],
+    "adequacy_score": 0.55,
+    "html_path": "benchmark/corpus/SCN-09/SCN-09_P1.html"
+  },
+  {
+    "id": "SCN-09_F1",
+    "archetype": "SCN-09",
+    "archetype_name": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "split_group": "sealed_test",
+    "variant": "F1",
+    "context_vector": [
+      0.3,
+      0.34,
+      0.82,
+      0.38,
+      0.96,
+      0.14
+    ],
+    "adequacy_score": 0.28,
+    "html_path": "benchmark/corpus/SCN-09/SCN-09_F1.html"
+  },
+  {
+    "id": "SCN-09_F2",
+    "archetype": "SCN-09",
+    "archetype_name": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "split_group": "sealed_test",
+    "variant": "F2",
+    "context_vector": [
+      0.3,
+      0.34,
+      0.82,
+      0.38,
+      0.96,
+      0.14
+    ],
+    "adequacy_score": 0.19,
+    "html_path": "benchmark/corpus/SCN-09/SCN-09_F2.html"
+  },
+  {
+    "id": "SCN-09_F3",
+    "archetype": "SCN-09",
+    "archetype_name": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "split_group": "sealed_test",
+    "variant": "F3",
+    "context_vector": [
+      0.3,
+      0.34,
+      0.82,
+      0.38,
+      0.96,
+      0.14
+    ],
+    "adequacy_score": 0.41,
+    "html_path": "benchmark/corpus/SCN-09/SCN-09_F3.html"
+  },
+  {
+    "id": "SCN-10_A1",
+    "archetype": "SCN-10",
+    "archetype_name": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "split_group": "sealed_test",
+    "variant": "A1",
+    "context_vector": [
+      0.24,
+      0.52,
+      0.68,
+      0.74,
+      0.36,
+      0.96
+    ],
+    "adequacy_score": 0.95,
+    "html_path": "benchmark/corpus/SCN-10/SCN-10_A1.html"
+  },
+  {
+    "id": "SCN-10_A2",
+    "archetype": "SCN-10",
+    "archetype_name": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "split_group": "sealed_test",
+    "variant": "A2",
+    "context_vector": [
+      0.24,
+      0.52,
+      0.68,
+      0.74,
+      0.36,
+      0.96
+    ],
+    "adequacy_score": 0.92,
+    "html_path": "benchmark/corpus/SCN-10/SCN-10_A2.html"
+  },
+  {
+    "id": "SCN-10_C1",
+    "archetype": "SCN-10",
+    "archetype_name": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "split_group": "sealed_test",
+    "variant": "C1",
+    "context_vector": [
+      0.24,
+      0.52,
+      0.68,
+      0.74,
+      0.36,
+      0.96
+    ],
+    "adequacy_score": 0.95,
+    "html_path": "benchmark/corpus/SCN-10/SCN-10_C1.html"
+  },
+  {
+    "id": "SCN-10_P1",
+    "archetype": "SCN-10",
+    "archetype_name": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "split_group": "sealed_test",
+    "variant": "P1",
+    "context_vector": [
+      0.24,
+      0.52,
+      0.68,
+      0.74,
+      0.36,
+      0.96
+    ],
+    "adequacy_score": 0.52,
+    "html_path": "benchmark/corpus/SCN-10/SCN-10_P1.html"
+  },
+  {
+    "id": "SCN-10_F1",
+    "archetype": "SCN-10",
+    "archetype_name": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "split_group": "sealed_test",
+    "variant": "F1",
+    "context_vector": [
+      0.24,
+      0.52,
+      0.68,
+      0.74,
+      0.36,
+      0.96
+    ],
+    "adequacy_score": 0.27,
+    "html_path": "benchmark/corpus/SCN-10/SCN-10_F1.html"
+  },
+  {
+    "id": "SCN-10_F2",
+    "archetype": "SCN-10",
+    "archetype_name": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "split_group": "sealed_test",
+    "variant": "F2",
+    "context_vector": [
+      0.24,
+      0.52,
+      0.68,
+      0.74,
+      0.36,
+      0.96
+    ],
+    "adequacy_score": 0.19,
+    "html_path": "benchmark/corpus/SCN-10/SCN-10_F2.html"
+  },
+  {
+    "id": "SCN-10_F3",
+    "archetype": "SCN-10",
+    "archetype_name": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "split_group": "sealed_test",
+    "variant": "F3",
+    "context_vector": [
+      0.24,
+      0.52,
+      0.68,
+      0.74,
+      0.36,
+      0.96
+    ],
+    "adequacy_score": 0.39,
+    "html_path": "benchmark/corpus/SCN-10/SCN-10_F3.html"
+  }
+]

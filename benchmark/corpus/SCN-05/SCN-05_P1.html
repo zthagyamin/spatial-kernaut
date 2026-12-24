@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY RHYTHM 今日节律 — 基础骨架简版</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #ffffff; color: #27272a; line-height: 1.65; font-family: Arial, sans-serif; }
+    header { padding: 14px clamp(18px, 4vw, 48px); background: #ffffff; display: flex; justify-content: space-between; }
+    main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(18px, 4vw, 48px) 64px; }
+    .top-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: center; margin-bottom: 56px; }
+    h1 { font-size: 21px; font-weight: 600; letter-spacing: normal; line-height: 1.42; margin: 0 0 10px; }
+    h2 { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+    p { font-size: 15px; max-width: 640px; margin: 0; }
+    .sec { max-width: 650px; margin-bottom: 56px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #e4e4e7; }
+    button { min-block-size: 34px; padding: 6px 14px; background: #e4e4e7; color: #27272a; border: none; margin-top: 12px; }
+    @media (max-width: 760px) { .top-grid { grid-template-columns: 1fr; } }
+    
+  </style>
+</head>
+<body>
+  <header><span>DAY RHYTHM 今日节律</span><span>简版视图</span></header>
+  <main>
+    <section class="top-grid">
+      <div>
+        <h1>周四专注行动单：上午先清空三项阻塞评审，下午留白深度研发</h1>
+        <p>行动工具打开一秒内即可确认今日首要推进项、预计分钟数与一步勾选入口，用克制的色阶层次替代弹窗噪音。</p>
+        <button type="button">查看基础说明</button>
+      </div>
+      <figure style="margin:0;" data-visual-anchor>
+        <svg width="520" height="300" viewBox="0 0 520 300" role="img" aria-label="纯几何线框示意占位图" style="width:100%;height:auto;">
+          <rect width="520" height="300" fill="#f4f4f5"/>
+          <rect x="140" y="70" width="240" height="160" fill="#e4e4e7"/>
+        </svg>
+        <figcaption style="font-size:13px;color:#52525b;margin-top:6px;">基础平面几何占位框（无真实材质细节、无三维或分幕交互）。</figcaption>
+      </figure>
+    </section>
+    <section class="sec">
+      <h2>当前时段核心推进（09:30 – 12:00）</h2>
+      <p>每项行动明确展示产出物、上游依赖与预计耗时，点击完成后原地更新进度读数，绝不弹出打断心流的浮层。</p>
+      
+    </section>
+    <section class="sec" style="margin-bottom:0;">
+      <h2>下午缓冲与延后观察池</h2>
+      <p>尚未确定截止节点的探索议题收纳于低对比次级区块，防止与今日硬性交付承诺混排造成视觉焦虑。</p>
+    </section>
+  </main>
+</body></html>

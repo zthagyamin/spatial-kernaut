@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AETHER M1 — 五级钛金属便携声学录音机三幕发布专题</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #090b10;
+      --surface: #1b2233;
+      --surface-hi: #2d3852;
+      --ink: #f5f3ef;
+      --muted: #aab2c4;
+      --rule: #313a50;
+      --amber: #f59e0b;
+      --amber-fg: #111318;
+      --cyan: #38bdf8;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 75% 12%, rgba(245, 158, 11, 0.10), transparent 48%);
+      color: var(--ink);
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+    }
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+    img, canvas { display: block; max-inline-size: 100%; block-size: auto; }
+    .mono {
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px clamp(16px, 4.5vw, 64px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.1em; font-size: 0.86rem; text-transform: uppercase; }
+    .director-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ctrl-btn {
+      min-block-size: 34px;
+      padding: 5px 12px;
+      background: var(--surface-hi);
+      color: var(--ink);
+      border: 1px solid #3f485e;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn[aria-pressed="true"] {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    main { max-inline-size: 1300px; margin-inline: auto; padding: 28px clamp(16px, 4.5vw, 64px) 84px; }
+
+    .kicker {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-block-end: 8px;
+    }
+    .act-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+      min-block-size: min(740px, 82dvh);
+      padding-block: 16px 52px;
+      border-bottom: 1px solid var(--rule);
+      margin-block-end: 72px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.028em;
+      margin: 0 0 12px;
+    }
+    .lead { font-size: 1.02rem; color: var(--muted); max-inline-size: 54ch; margin: 0 0 18px; }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-block-start: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .hero-metrics strong { display: block; font-size: 1.25rem; color: var(--amber); }
+    .hero-metrics span { font-size: 0.8rem; color: var(--muted); }
+    .hero-fft-strip {
+      margin-block-start: 14px;
+      padding-block-start: 10px;
+      border-top: 1px solid var(--rule);
+    }
+
+    figure.cinema-frame {
+      margin: 0;
+      background: rgba(27, 34, 51, 0.28);
+      border-top: 2px solid var(--amber);
+      border-bottom: 1px solid var(--rule);
+      padding-block-end: 10px;
+    }
+    figure.cinema-frame img {
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      max-block-size: 400px;
+      object-fit: cover;
+      filter: contrast(1.06) brightness(1.04);
+    }
+    figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 8px 12px 0;
+    }
+
+    .act-band {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+      padding-block: 24px 56px;
+      border-bottom: 1px solid var(--rule);
+      margin-block-end: 64px;
+      transition: transform 260ms ease, opacity 260ms ease;
+    }
+    .act-console-band {
+      display: block;
+      padding-block: 16px 56px;
+      border-bottom: 1px solid var(--rule);
+      margin-block-end: 64px;
+      transition: transform 260ms ease, opacity 260ms ease;
+    }
+    h2 {
+      font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    p { max-inline-size: 62ch; margin: 0 0 12px; color: var(--muted); }
+
+    @keyframes stageReveal {
+      from { transform: translate3d(0, 20px, 0); opacity: 0.82; }
+      to { transform: translate3d(0, 0, 0); opacity: 1; }
+    }
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .act-band, .act-console-band {
+        animation: stageReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 8% cover 34%;
+      }
+    }
+
+    .audition-deck {
+      margin-block-start: 18px;
+      background: rgba(27, 34, 51, 0.28);
+      border-top: 2px solid var(--amber);
+      border-bottom: 1px solid var(--rule);
+      padding: 16px 18px;
+    }
+    .deck-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-block-end: 12px;
+    }
+    .audition-primary {
+      min-block-size: 38px;
+      padding: 7px 16px;
+      background: var(--amber);
+      color: var(--amber-fg);
+      border: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .audition-caption {
+      margin-block-start: 10px;
+      padding: 8px 12px;
+      background: transparent;
+      border-inline-start: 3px solid var(--cyan);
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .table-wrapper { overflow-x: auto; max-inline-size: 100%; container-type: inline-size; background: rgba(27, 34, 51, 0.28); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-weight: 700; padding: 10px 12px 8px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
+    thead { position: sticky; inset-block-start: 0; background: var(--surface-hi); }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--surface); font-weight: 700; }
+
+    @container (width < 560px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { display: none; }
+      tr { padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+      th, td { padding: 3px 0; border: none; }
+      td:nth-child(2)::before { content: "AETHER M1 指标："; font-weight: 600; color: var(--muted); }
+      td:nth-child(3)::before { content: "传统 24-bit 录音笔："; font-weight: 600; color: var(--muted); }
+      td:nth-child(4)::before { content: "户外实录收益："; font-weight: 600; color: var(--muted); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .act-band, .act-console-band { animation: none; transition: none; transform: none; opacity: 1; }
+    }
+
+    footer {
+      padding: 20px clamp(16px, 4.5vw, 64px);
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .act-hero, .act-band, .hero-metrics { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body data-motion-stage data-active-act="act-1" data-progress="0.00">
+  <header>
+    <span class="brand">AETHER ACOUSTICS · M1 钛金属声学发布台</span>
+    <nav class="director-bar" aria-label="三幕章节跳转与动效控制">
+      <button type="button" class="ctrl-btn" data-act-target="act-1" aria-pressed="true">第一幕 · 钛壳机身</button>
+      <button type="button" class="ctrl-btn" data-act-target="act-2" aria-pressed="false">第二幕 · 双麦振膜</button>
+      <button type="button" class="ctrl-btn" data-act-target="act-3" aria-pressed="false">第三幕 · 降噪与试听</button>
+      <button type="button" id="motion-toggle" class="ctrl-btn" data-motion-toggle aria-pressed="false">暂停动态波形</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="act-1" class="act-hero" data-act="1">
+      <div>
+        <span class="kicker mono" data-kicker>LAUNCH MONOGRAPH · <span id="stage-readout" data-stage-readout>ACT 01 / 03 · 0%</span></span>
+        <h1>五轴切削五级钛金属，把录音棚声学塞进掌心</h1>
+        <p class="lead">AETHER M1 采用一体成型 TC4 钛合金抗风振腔体与双 ADC 32-bit 浮点架构，随页面滚动依次拆解正交双电容音头、自适应波束降噪包络与实录对比试听。</p>
+        <div class="hero-metrics" aria-label="核心声学指标">
+          <div><strong class="mono">138 dB SPL</strong><span>无削波最大声压级</span></div>
+          <div><strong class="mono">-127 dBu</strong><span>超低等效输入底噪</span></div>
+          <div><strong class="mono">32-bit Float</strong><span>双 ADC 免增益防爆音</span></div>
+        </div>
+        <div class="hero-fft-strip" data-visual-anchor>
+          <canvas id="hero-fft" width="540" height="96" aria-label="20Hz-20kHz 钛金属双振膜频响与 32-bit 浮点动态频谱仪"></canvas>
+        </div>
+      </div>
+
+      <figure class="cinema-frame" data-visual-anchor>
+        <picture>
+          <source type="image/webp" srcset="/assets/generated/aether_recorder_cinema_wide.webp">
+          <img src="/assets/generated/aether_recorder_cinema_wide.jpg" width="1376" height="768" fetchpriority="high" decoding="sync" alt="AETHER M1 五轴切削钛金属便携录音机双声学网罩舞台宽幅实拍">
+        </picture>
+        <figcaption class="mono">ACT I · CNC TC4 TITANIUM UNIBODY &amp; 90° X/Y STEREO GRILLE (默认静音，由用户主动触发试听)</figcaption>
+      </figure>
+    </section>
+
+    <section id="act-2" class="act-band" data-act="2">
+      <div>
+        <span class="kicker mono" data-kicker>ACT 02 · DUAL 6μm GOLD-SPUTTERED CAPSULES</span>
+        <h2>第二幕：双 14mm 镀金振膜与声学迷宫抗风腔</h2>
+        <p>两枚配对误差小于 ±0.3 dB 的 6 微米真空溅射镀金聚酯振膜呈 90° X/Y 正交排列，消除离轴相位抵消；钛金属蜂窝护网下方内嵌双层声学阻尼迷宫，在未开启算法前即物理衰减 14 dB 户外阵风低频冲击。</p>
+      </div>
+      <figure class="cinema-frame" data-visual-anchor>
+        <picture>
+          <source type="image/webp" srcset="/assets/generated/aether_capsule_macro.webp">
+          <img src="/assets/generated/aether_capsule_macro.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="6微米镀金电容麦克风振膜与精密车削钛金属压环微距特写" style="aspect-ratio: 4/3; max-block-size: 340px;">
+        </picture>
+        <figcaption class="mono">ACT II · 6μm GOLD MYLAR DIAPHRAGM · MATCHED PAIR ±0.3 dB</figcaption>
+      </figure>
+    </section>
+
+    <section id="act-3" class="act-console-band" data-act="3">
+      <div>
+        <span class="kicker mono" data-kicker>ACT 03 · ADAPTIVE BEAMFORMING &amp; LIVE AUDITION</span>
+        <h2>第三幕：实时双麦差分降噪波形与样音 A/B 试听台</h2>
+        <p>副麦实时采样环境散射噪声场，FPGA 在 0.8 毫秒延迟内剥离稳态风噪与空调底噪，完整保留 80Hz–18kHz 人声泛音细节。下方宽幅声学控制台支持切换波形包络与主动触发合成样音对比。</p>
+      </div>
+
+      <div class="audition-deck" data-visual-anchor>
+        <div class="deck-toolbar" role="group" aria-label="降噪模式与样音试听控制">
+          <button type="button" class="ctrl-btn" data-denoise-mode="raw" aria-pressed="false">原始街头环境 (-18 dBFS 底噪)</button>
+          <button type="button" class="ctrl-btn" data-denoise-mode="clean" aria-pressed="true">双麦自适应降噪 (-64 dBFS 纯净)</button>
+          <button type="button" id="audition-btn" class="audition-primary">点击试听样音对比 (默认静音)</button>
+        </div>
+        <canvas id="wave-stage" data-motion-canvas width="980" height="236" aria-label="双通道实时声学波形与本底噪声电平画布"></canvas>
+        <div id="audition-caption" class="audition-caption mono" aria-live="polite">
+          [当前模式：双麦自适应降噪] 实测底噪 -64.2 dBFS · 人声基频与泛音清晰锁定，未启用自动外放。
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="声学工程规格对照">
+      <span class="kicker mono" data-kicker>ENGINEERING COMPARISON</span>
+      <h2>旗舰便携声学规格对照表</h2>
+      <div tabindex="0" role="region" aria-labelledby="rec-table-cap" class="table-wrapper">
+        <table>
+          <caption id="rec-table-cap">AETHER M1 与常规 24-bit 塑料壳录音笔实测指标横评</caption>
+          <thead>
+            <tr>
+              <th scope="col">核心声学维度</th>
+              <th scope="col">AETHER M1 (五级钛)</th>
+              <th scope="col">常规 24-bit 便携机</th>
+              <th scope="col">复杂现场实录收益</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">模数转换动态范围</th><td class="mono">双 ADC 32-bit Float (142 dB)</td><td class="mono">单 ADC 24-bit (106 dB)</td><td>突发雷鸣/鼓点零削波失真，后期无损拉回电平</td></tr>
+            <tr><th scope="row">腔体握持振动抑制</th><td class="mono">TC4 钛合金悬浮减震架</td><td class="mono">ABS 塑料直连外壳</td><td>手持移动采访降低 19 dB 手指摩擦低频隆隆声</td></tr>
+            <tr><th scope="row">双麦波束风噪抑制</th><td class="mono">0.8 ms FPGA 相干抵消</td><td class="mono">固定高通滤波切低频</td><td>消除风噪同时不损伤男低音与原声吉他胸腔共鸣</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">AETHER ACOUSTICS M1 · 遵循无未静音自动播放与减弱动态等价规范</footer>
+
+  <script>
+    (() => {
+      const body = document.body;
+      const readout = document.getElementById("stage-readout");
+      const wave = document.getElementById("wave-stage");
+      const ctx = wave.getContext("2d");
+      const toggleBtn = document.getElementById("motion-toggle");
+      const actBtns = Array.from(document.querySelectorAll("[data-act-target]"));
+      const modeBtns = Array.from(document.querySelectorAll("[data-denoise-mode]"));
+      const auditionBtn = document.getElementById("audition-btn");
+      const auditionCap = document.getElementById("audition-caption");
+
+      let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let denoiseMode = "clean";
+      let phase = 0.5;
+      let scrollRatio = 0.0;
+      let audioCtx = null;
+
+      function drawWave() {
+        const W = wave.width, H = wave.height;
+        ctx.fillStyle = "#0d1017";
+        ctx.fillRect(0, 0, W, H);
+
+        // Reticle grid
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+        ctx.lineWidth = 1;
+        for (let gx = 40; gx < W; gx += 64) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 30; gy < H; gy += 45) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // Background raw wind/street noise floor envelope
+        const noiseAmp = denoiseMode === "raw" ? 46 : 7;
+        ctx.strokeStyle = denoiseMode === "raw" ? "rgba(248, 113, 113, 0.72)" : "rgba(56, 189, 248, 0.34)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let x = 12; x < W - 12; x += 3) {
+          const t = x / W;
+          const n = Math.sin(t * 67 + phase * 1.9) * Math.cos(t * 41 - phase * 1.3) * noiseAmp;
+          const y = H * 0.5 + n;
+          if (x === 12) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Primary coherent vocal/instrument harmonic wave
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let x = 12; x < W - 12; x += 3) {
+          const t = x / W;
+          const env = Math.sin(t * Math.PI) * (0.55 + 0.35 * scrollRatio);
+          const sig = (Math.sin(t * 24 + phase) + 0.42 * Math.sin(t * 48 - phase * 0.6)) * (H * 0.28) * env;
+          const y = H * 0.5 + sig;
+          if (x === 12) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "11px Consolas, monospace";
+        ctx.fillText(denoiseMode === "clean" ? "FPGA BEAMFORMING ON · NOISE FLOOR -64.2 dBFS" : "RAW OMNI INPUT · WIND NOISE -18.4 dBFS", 16, 22);
+      }
+
+      function applyActState(act, pct) {
+        body.setAttribute("data-active-act", act);
+        body.setAttribute("data-progress", (pct / 100).toFixed(2));
+        const label = act === "act-1" ? "ACT 01 / 03" : act === "act-2" ? "ACT 02 / 03" : "ACT 03 / 03";
+        readout.textContent = `${label} · ${pct}%`;
+        actBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.actTarget === act)));
+      }
+
+      function syncScroll() {
+        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxS));
+        const a2Top = document.getElementById("act-2").getBoundingClientRect().top;
+        const a3Top = document.getElementById("act-3").getBoundingClientRect().top;
+        const triggerY = window.innerHeight * 0.58;
+        const act = a3Top <= triggerY || scrollRatio >= 0.62 ? "act-3" : a2Top <= triggerY || scrollRatio >= 0.28 ? "act-2" : "act-1";
+        applyActState(act, Math.round(scrollRatio * 100));
+        phase += 0.32;
+        drawWave();
+      }
+
+      window.addEventListener("scroll", syncScroll, { passive: true });
+
+      actBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.actTarget;
+          const sec = document.getElementById(id);
+          if (sec) sec.scrollIntoView({ behavior: "instant", block: "start" });
+          scrollRatio = id === "act-3" ? 0.88 : id === "act-2" ? 0.48 : 0.0;
+          applyActState(id, Math.round(scrollRatio * 100));
+          phase += 0.75;
+          drawWave();
+        });
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          denoiseMode = btn.dataset.denoiseMode;
+          modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          auditionCap.textContent = denoiseMode === "clean"
+            ? "[当前模式：双麦自适应降噪] 实测底噪 -64.2 dBFS · 户外低频风噪已剥离，人声泛音完整保留。"
+            : "[当前模式：原始街头环境] 实测底噪 -18.4 dBFS · 含阵风冲击包络，用于 A/B 对照降噪前原始拾音。";
+          phase += 0.45;
+          drawWave();
+        });
+      });
+
+      toggleBtn.addEventListener("click", () => {
+        paused = !paused;
+        toggleBtn.setAttribute("aria-pressed", String(paused));
+        toggleBtn.textContent = paused ? "恢复动态波形" : "暂停动态波形";
+      });
+
+      auditionBtn.addEventListener("click", () => {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            if (!audioCtx) audioCtx = new AC();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(denoiseMode === "clean" ? 440 : 196, now);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.35);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.36);
+          }
+        } catch (_) {}
+        auditionCap.textContent = denoiseMode === "clean"
+          ? "[样音试听已触发 · 纯净降噪轨] 440Hz 清亮谐波演示已播放（峰值 -6.0 dBFS，底噪 -64.2 dBFS）。"
+          : "[样音试听已触发 · 原始风噪轨] 低频环境底噪对比演示已播放（底噪 -18.4 dBFS）。";
+      });
+
+      const heroFft = document.getElementById("hero-fft");
+      if (heroFft) {
+        const hc = heroFft.getContext("2d");
+        const HW = heroFft.width, HH = heroFft.height;
+        hc.fillStyle = "#0e131f";
+        hc.fillRect(0, 0, HW, HH);
+        hc.strokeStyle = "rgba(148, 163, 184, 0.22)";
+        hc.lineWidth = 1;
+        for (let x = 8; x < HW; x += 12) { hc.beginPath(); hc.moveTo(x, 0); hc.lineTo(x, HH); hc.stroke(); }
+        for (let y = 10; y < HH; y += 12) { hc.beginPath(); hc.moveTo(0, y); hc.lineTo(HW, y); hc.stroke(); }
+        for (let i = 0; i < 64; i++) {
+          const bx = 10 + i * 8.1;
+          const norm = 0.28 + 0.56 * Math.pow(Math.sin((i / 63) * Math.PI), 0.72) + 0.12 * Math.sin(i * 1.7);
+          const bh = Math.round(norm * (HH - 24));
+          hc.fillStyle = i % 5 === 0 ? "#f59e0b" : "#38bdf8";
+          hc.fillRect(bx, HH - 12 - bh, 5, bh);
+          hc.fillStyle = "#fef3c7";
+          hc.fillRect(bx, HH - 15 - bh, 5, 2);
+        }
+        hc.fillStyle = "#e2e8f0";
+        hc.font = "10px Consolas, monospace";
+        hc.fillText("20Hz–20kHz MATCHED CAPSULE FFT · ±0.3dB CALIBRATION", 12, 14);
+      }
+
+      drawWave();
+      let ticks = 0;
+      function animate() {
+        if (!paused && ticks < 24) {
+          phase += 0.055;
+          drawWave();
+          ticks++;
+          requestAnimationFrame(animate);
+        }
+      }
+      if (!paused) requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

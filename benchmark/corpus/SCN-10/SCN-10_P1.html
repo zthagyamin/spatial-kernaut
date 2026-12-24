@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MODULA-01 桌面模块化合成器空间 — 基础骨架简版</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #ffffff; color: #27272a; line-height: 1.65; font-family: Arial, sans-serif; }
+    header { padding: 14px clamp(18px, 4vw, 48px); background: #ffffff; display: flex; justify-content: space-between; }
+    main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(18px, 4vw, 48px) 64px; }
+    .top-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: center; margin-bottom: 56px; }
+    h1 { font-size: 21px; font-weight: 600; letter-spacing: normal; line-height: 1.42; margin: 0 0 10px; }
+    h2 { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+    p { font-size: 15px; max-width: 640px; margin: 0; }
+    .sec { max-width: 650px; margin-bottom: 56px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #e4e4e7; }
+    button { min-block-size: 34px; padding: 6px 14px; background: #e4e4e7; color: #27272a; border: none; margin-top: 12px; }
+    @media (max-width: 760px) { .top-grid { grid-template-columns: 1fr; } }
+    
+  </style>
+</head>
+<body>
+  <header><span>MODULA-01 桌面模块化合成器空间</span><span>简版视图</span></header>
+  <main>
+    <section class="top-grid">
+      <div>
+        <h1>360° 实时旋转检视铝合金腔体、黄铜电位器与镀金滤波电路板</h1>
+        <p>能真正检查工程结构的实时产品空间：直接拖拽舞台旋转观察剪影与光影变化，点击三处部件热点同步查看尺寸材质，并可一键回到总览。</p>
+        <button type="button">查看基础说明</button>
+      </div>
+      <figure style="margin:0;" data-visual-anchor>
+        <svg width="520" height="300" viewBox="0 0 520 300" role="img" aria-label="纯几何线框示意占位图" style="width:100%;height:auto;">
+          <rect width="520" height="300" fill="#f4f4f5"/>
+          <rect x="140" y="70" width="240" height="160" fill="#e4e4e7"/>
+        </svg>
+        <figcaption style="font-size:13px;color:#52525b;margin-top:6px;">基础平面几何占位框（无真实材质细节、无三维或分幕交互）。</figcaption>
+      </figure>
+    </section>
+    <section class="sec">
+      <h2>部件级空间锚点与结构拆解说明</h2>
+      <p>通过实时 PBR 光照渲染整块阳极氧化铝切削外壳、滚花黄铜阻尼旋钮与内部双层镀金运算放大板，支持热点聚焦与总览复位。</p>
+      
+    </section>
+    <section class="sec" style="margin-bottom:0;">
+      <h2>核心机械公差与接口配置清单</h2>
+      <p>配备全尺寸平衡立体声输出、USB-C 双向音频接口与 CV/Gate 模拟时钟同步孔，整机重量 1,180 克。</p>
+    </section>
+  </main>
+</body></html>

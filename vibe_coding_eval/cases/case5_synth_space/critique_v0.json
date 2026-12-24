@@ -1,0 +1,256 @@
+{
+  "verdict": "NEEDS_HARD_FIX_AND_STRUCTURAL_REVISION",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个能360度拖动查看内部结构的桌面模块化合成器展示页，点击旋钮、铝壳和电路板热点能看清尺寸材质并一键回到总览",
+    "context_vector": [
+      0.1496,
+      0.567,
+      0.5898,
+      0.7112,
+      0.0653,
+      0.96
+    ],
+    "matched_archetype": "SCN-10",
+    "archetype_name_zh": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "nearest_archetypes": [
+      [
+        "SCN-10",
+        0.3259
+      ],
+      [
+        "SCN-11",
+        0.8985
+      ],
+      [
+        "SCN-08",
+        1.0009
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": false,
+    "no_horizontal_overflow_320": false,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": false
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.3245,
+    "posterior_std": 0.2269,
+    "effective_adequacy_score": 0.1785,
+    "exemplar_kernel_similarity": 0.1254,
+    "v1_plain_skeleton_similarity": 0.3403,
+    "ai_box_slop_similarity": 0.681,
+    "craft_over_slop_margin": -0.5556,
+    "craft_over_v1_plain_margin": -0.2148
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.4737,
+    "box_card_enclosure_rate": 1,
+    "first_fold_unit_integrity": 0.73,
+    "figure_ground_openness": 0.77,
+    "prose_measure_ratio": 0.4444,
+    "multi_width_differentiation": 0,
+    "typographic_hierarchy_span": 0.3988,
+    "section_rhythm_diversity": 0,
+    "axis_alignment_coherence": 1,
+    "media_caption_coupling": 0.86,
+    "parallel_comparison_density": 0,
+    "mobile_reflow_integrity": 0.28
+  },
+  "craft_features": {
+    "media_surface_richness": 0.0057,
+    "tonal_chromatic_tension": 0.0,
+    "display_typographic_confidence": 0.2105,
+    "surface_depth_craft": 0.0,
+    "motion_choreography_integrity": 0.26,
+    "spatial_3d_coherence": 0.04
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 18,
+    "median_inter_gap_px": 20,
+    "median_prose_width_px": 640,
+    "h1_font_px": 22,
+    "top_band_count": 3,
+    "box_card_count": 3,
+    "content_leaf_count": 6,
+    "p90_contrast_ratio": 17.85,
+    "tracked_kicker_count": 0,
+    "directional_hairline_count": 0,
+    "surface_luminance_tiers": 2,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 1380,
+      "overflow_px": 988,
+      "no_horizontal_overflow": false,
+      "median_body_font_px": 15,
+      "min_prose_width_px": 358,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 0.28,
+      "overflow_offenders": [
+        {
+          "selector": "svg",
+          "right_px": 568,
+          "viewport_px": 390
+        },
+        {
+          "selector": "rect",
+          "right_px": 568,
+          "viewport_px": 390
+        },
+        {
+          "selector": "div.card",
+          "right_px": 460,
+          "viewport_px": 390
+        },
+        {
+          "selector": "h2",
+          "right_px": 439,
+          "viewport_px": 390
+        },
+        {
+          "selector": "p",
+          "right_px": 439,
+          "viewport_px": 390
+        },
+        {
+          "selector": "div.card",
+          "right_px": 920,
+          "viewport_px": 390
+        }
+      ]
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 1380,
+      "overflow_px": 1058,
+      "no_horizontal_overflow": false,
+      "median_body_font_px": 15,
+      "min_prose_width_px": 288,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 0.28,
+      "overflow_offenders": [
+        {
+          "selector": "svg",
+          "right_px": 568,
+          "viewport_px": 320
+        },
+        {
+          "selector": "rect",
+          "right_px": 568,
+          "viewport_px": 320
+        },
+        {
+          "selector": "div.card",
+          "right_px": 460,
+          "viewport_px": 320
+        },
+        {
+          "selector": "h2",
+          "right_px": 439,
+          "viewport_px": 320
+        },
+        {
+          "selector": "p",
+          "right_px": 439,
+          "viewport_px": 320
+        },
+        {
+          "selector": "div.card",
+          "right_px": 920,
+          "viewport_px": 320
+        }
+      ]
+    },
+    "pixel_purple_slop_penalty": 0.55
+  },
+  "actionable_revisions": [
+    {
+      "priority": "P0_HARD_USABILITY_BLOCKER",
+      "dimension_group": "hard_floor",
+      "coordinate": "hard_usability_floor",
+      "label_zh": "硬性可用性、对比度与多视口/无障碍安全基线",
+      "expected_adequacy_gain": 0.146,
+      "current_value": 0.0,
+      "counterfactual_target": 1.0,
+      "where": "svg(right=568px), rect(right=568px), div.card(right=460px), h2(right=439px)",
+      "against_goal": "保障「能检查结构的实时3D产品空间」在桌面与手机端的真实可用性与无障碍底线",
+      "change_relation": "未通过硬性检查：no_horizontal_overflow_390, no_horizontal_overflow_320。必须先消除横向滚动溢出、低对比度文字、小于 24px 的触控目标、未静音自动播放或减弱动态模式故障，禁止用整页缩放或 `overflow: hidden` 掩盖问题。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "box_card_enclosure_rate",
+      "label_zh": "卡片边框套壳率 (g1)",
+      "expected_adequacy_gain": 0.0525,
+      "current_value": 1.0,
+      "counterfactual_target": 0.04,
+      "where": "div.card, div.card, div.card",
+      "against_goal": "服务于「能检查结构的实时3D产品空间（SCN-10 · realtime-spatial）」的核心用户任务，避免均质 AI 卡片盒子割裂阅读与观看动线",
+      "change_relation": "当前卡片套壳率高达 1.00（目标约为 0.04）。请拆掉非交互容器的四周边框、圆角背景与均质阴影，改用顶部/底部 1px 单向细分割线与分阶表面留白承载内容，仅对真实交互控件或语义表格保留边界。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "media_surface_richness",
+      "label_zh": "视觉媒材与像素微纹理丰富度 (p0)",
+      "expected_adequacy_gain": 0.0165,
+      "current_value": 0.0057,
+      "counterfactual_target": 0.96,
+      "where": "首屏主视觉 <picture>/<img>、程序化声学 <canvas> 或 PBR 3D 舞台",
+      "against_goal": "服务于「能检查结构的实时3D产品空间（SCN-10 · realtime-spatial）」的核心用户任务，用真实光影材质证据取代简陋几何占位块（R06-ADV-AS-05）",
+      "change_relation": "当前视觉媒材丰富度仅 0.01（像素熵 0.00 bits，目标 0.96）。请将纯色块或单薄线框 `<svg>` 升级为具定向光影与材质肌理的 `<picture>` 实拍级图像（`.webp` + `.jpg` 回退，首屏图加 `fetchpriority=\"high\"` 与明确宽高比，勿混用 `loading=\"lazy\"`）、高密度程序化波形画布或真实 Three.js PBR 金属/木作几何。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "surface_depth_craft",
+      "label_zh": "去卡片化表面层次与细线质感 (p3)",
+      "expected_adequacy_gain": 0.0129,
+      "current_value": 0.0,
+      "counterfactual_target": 0.96,
+      "where": "区块边界、粘性表头、数据读数条与材质表面分层",
+      "against_goal": "服务于「能检查结构的实时3D产品空间（SCN-10 · realtime-spatial）」的核心用户任务，用建筑感细分割线与分阶亮度层取代圆角阴影盒子",
+      "change_relation": "当前表面层次工艺得分为 0.00（目标 0.96）。请用 1px 单向细线（`border-top` / `border-bottom`）、底色与次级托盘的微差明度阶梯以及克制的局部高光，替代四面封闭的厚重圆角阴影卡片。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "spatial_3d_coherence",
+      "label_zh": "实时 3D 空间交互与热点回位完整度 (p5)",
+      "expected_adequacy_gain": 0.0099,
+      "current_value": 0.04,
+      "counterfactual_target": 0.96,
+      "where": "Three.js WebGL `<canvas>` 舞台、`[data-hotspot]` 热点按钮、`[data-inspector-readout]` 与 `[data-reset-view]`",
+      "against_goal": "服务于「能检查结构的实时3D产品空间（SCN-10 · realtime-spatial）」的核心用户任务，让用户通过真实三维视角旋转、拆解与热点读数看清结构关系",
+      "change_relation": "当前实时 3D 空间完整度仅 0.04（目标 0.96）。请接入真实 Three.js PBR 三维舞台（桌面高度限制在 `min(470px, 55dvh)`、手机端 `<= 45dvh` 以免锁死页面滚动），支持指针拖拽旋转与爆炸拆解行程，提供语义化 `<button data-hotspot>` 联动同屏尺寸材质读数面板，并配备显式 `<button data-reset-view>` 一键回到总览。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "intra_inter_gap_ratio",
+      "label_zh": "组内/组间留白对比度 (g0)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.4737,
+      "counterfactual_target": 0.12,
+      "where": "章节容器与内部标题-段落栈",
+      "against_goal": "服务于「能检查结构的实时3D产品空间（SCN-10 · realtime-spatial）」的核心用户任务，建立一眼可辨的格式塔（Gestalt）语义分组",
+      "change_relation": "当前组内间距（约 18px）与组间间距（约 20px）过近（比值 0.47 -> 目标 0.12）。请将小标题与紧随段落/图注的组内间距收紧至 8–12px，同时将大章节之间的 margin-block-end 拉开至 48–76px（至少达到组内间距 3 倍以上）。"
+    }
+  ],
+  "preserve_constraints": [
+    "保留 连续正文行宽比例 (g4)（当前 0.44，处于健康区间 [0.32, 0.58]）",
+    "保留 纵向对齐轴一致性 (g8)（当前 1.00，处于健康区间 [0.74, 1.00]）",
+    "保留 视觉锚点与图注/控件耦合度 (g9)（当前 0.86，处于健康区间 [0.80, 1.00]）",
+    "保留 分幕动效编排与减弱动态等价度 (p4)（当前 0.26，处于健康区间 [0.24, 0.88]）"
+  ],
+  "sibling_structural_diversity": []
+}

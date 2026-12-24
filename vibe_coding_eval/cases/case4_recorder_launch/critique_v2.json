@@ -1,0 +1,132 @@
+{
+  "verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个新款钛金属便携录音机的发布专题页，随着滚动分幕展示双麦克风声学结构、动态降噪波形和实录样音试听",
+    "context_vector": [
+      0.1496,
+      0.1263,
+      0.8448,
+      0.3681,
+      0.96,
+      0.0266
+    ],
+    "matched_archetype": "SCN-09",
+    "archetype_name_zh": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "nearest_archetypes": [
+      [
+        "SCN-09",
+        0.2862
+      ],
+      [
+        "SCN-06",
+        0.645
+      ],
+      [
+        "SCN-07",
+        0.7612
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": true,
+    "no_horizontal_overflow_320": true,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": true
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.8828,
+    "posterior_std": 0.0785,
+    "effective_adequacy_score": 0.8828,
+    "exemplar_kernel_similarity": 0.8872,
+    "v1_plain_skeleton_similarity": 0.5478,
+    "ai_box_slop_similarity": 0.2946,
+    "craft_over_slop_margin": 0.5926,
+    "craft_over_v1_plain_margin": 0.3393
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.1351,
+    "box_card_enclosure_rate": 0,
+    "first_fold_unit_integrity": 1,
+    "figure_ground_openness": 0.6164,
+    "prose_measure_ratio": 0.3578,
+    "multi_width_differentiation": 0.5604,
+    "typographic_hierarchy_span": 0.9352,
+    "section_rhythm_diversity": 0.6198,
+    "axis_alignment_coherence": 0.8889,
+    "media_caption_coupling": 0.98,
+    "parallel_comparison_density": 0.4,
+    "mobile_reflow_integrity": 1
+  },
+  "craft_features": {
+    "media_surface_richness": 0.6889,
+    "tonal_chromatic_tension": 1.0,
+    "display_typographic_confidence": 1.0,
+    "surface_depth_craft": 0.838,
+    "motion_choreography_integrity": 0.92,
+    "spatial_3d_coherence": 0.04
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 10,
+    "median_inter_gap_px": 64,
+    "median_prose_width_px": 515.2,
+    "h1_font_px": 55.2,
+    "top_band_count": 4,
+    "box_card_count": 1,
+    "content_leaf_count": 9,
+    "p90_contrast_ratio": 17.76,
+    "tracked_kicker_count": 6,
+    "directional_hairline_count": 12,
+    "surface_luminance_tiers": 2,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 390,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 16,
+      "min_prose_width_px": 355,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0.091,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 16,
+      "min_prose_width_px": 288,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0.1068,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "pixel_purple_slop_penalty": 0.0
+  },
+  "actionable_revisions": [],
+  "preserve_constraints": [
+    "保留 组内/组间留白对比度 (g0)（当前 0.14，处于健康区间 [0.12, 0.38]）",
+    "保留 卡片边框套壳率 (g1)（当前 0.00，处于健康区间 [0.00, 0.32]）",
+    "保留 首屏核心单元完整到达度 (g2)（当前 1.00，处于健康区间 [0.74, 1.00]）",
+    "保留 图底留白开放度 (g3)（当前 0.62，处于健康区间 [0.36, 0.68]）",
+    "保留 连续正文行宽比例 (g4)（当前 0.36，处于健康区间 [0.32, 0.56]）",
+    "保留 多内容角色宽度分层 (g5)（当前 0.56，处于健康区间 [0.26, 0.74]）",
+    "保留 字号与字重层级跨度 (g6)（当前 0.94，处于健康区间 [0.56, 0.96]）",
+    "保留 章节结构与密度节奏变化 (g7)（当前 0.62，处于健康区间 [0.26, 0.94]）"
+  ],
+  "sibling_structural_diversity": [
+    {
+      "sibling_id": "sibling_0_v0_naive",
+      "kernel_similarity": 0.1735,
+      "structural_distance": 1.2857,
+      "status": "GENUINELY_DISTINCT_DESIGN"
+    }
+  ]
+}

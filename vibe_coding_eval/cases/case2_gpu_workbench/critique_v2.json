@@ -1,0 +1,163 @@
+{
+  "verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个对比不同云端 GPU 实例价格、显存和适用场景的选型小工具",
+    "context_vector": [
+      0.1496,
+      0.9397,
+      0.1024,
+      0.7337,
+      0.0653,
+      0.0266
+    ],
+    "matched_archetype": "SCN-04",
+    "archetype_name_zh": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "nearest_archetypes": [
+      [
+        "SCN-04",
+        0.0812
+      ],
+      [
+        "SCN-05",
+        0.6784
+      ],
+      [
+        "SCN-01",
+        0.7962
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": true,
+    "no_horizontal_overflow_320": true,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": true
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.9353,
+    "posterior_std": 0.0447,
+    "effective_adequacy_score": 0.9353,
+    "exemplar_kernel_similarity": 0.9816,
+    "v1_plain_skeleton_similarity": 0.5433,
+    "ai_box_slop_similarity": 0.3054,
+    "craft_over_slop_margin": 0.6762,
+    "craft_over_v1_plain_margin": 0.4384
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.2,
+    "box_card_enclosure_rate": 0,
+    "first_fold_unit_integrity": 1,
+    "figure_ground_openness": 0.5436,
+    "prose_measure_ratio": 0.371,
+    "multi_width_differentiation": 0.5866,
+    "typographic_hierarchy_span": 0.7397,
+    "section_rhythm_diversity": 0.7116,
+    "axis_alignment_coherence": 0.7857,
+    "media_caption_coupling": 0.97,
+    "parallel_comparison_density": 1,
+    "mobile_reflow_integrity": 1
+  },
+  "craft_features": {
+    "media_surface_richness": 0.508,
+    "tonal_chromatic_tension": 1.0,
+    "display_typographic_confidence": 1.0,
+    "surface_depth_craft": 0.838,
+    "motion_choreography_integrity": 0.26,
+    "spatial_3d_coherence": 0.04
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 6,
+    "median_inter_gap_px": 24,
+    "median_prose_width_px": 534.2,
+    "h1_font_px": 39.2,
+    "top_band_count": 3,
+    "box_card_count": 0,
+    "content_leaf_count": 9,
+    "p90_contrast_ratio": 14.03,
+    "tracked_kicker_count": 3,
+    "directional_hairline_count": 7,
+    "surface_luminance_tiers": 2,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 390,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 15.12,
+      "min_prose_width_px": 358,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0.114,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 15.12,
+      "min_prose_width_px": 288,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0.1343,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "pixel_purple_slop_penalty": 0.0
+  },
+  "actionable_revisions": [
+    {
+      "priority": "P2_REFINEMENT",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "axis_alignment_coherence",
+      "label_zh": "纵向对齐轴一致性 (g8)",
+      "expected_adequacy_gain": 0.0133,
+      "current_value": 0.7857,
+      "counterfactual_target": 0.96,
+      "where": "header、section 标题、正文起点与表格左缘纵向轴",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，建立瑞士网格级的共享纵向对齐轨（FND-03/05）",
+      "change_relation": "当前纵向对齐轴凝聚度仅 0.79（目标 0.96）。请统一版心水平内边距（如 `clamp(18px, 5vw, 88px)`），避免标题居中与零散缩进混用，让主标题、章节标题与表格/图注共享清晰的起始对齐轨。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "figure_ground_openness",
+      "label_zh": "图底留白开放度 (g3)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.5436,
+      "counterfactual_target": 0.2,
+      "where": "main 页面级版心与主要区块留白带",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，匹配该路线所需的图底疏密张力",
+      "change_relation": "当前图底开放度为 0.54，该任务理想区间在 0.20 附近（需收紧冗余空旷留白、提高首屏有效信息密度）。参数对比与行动工作台不宜做成空旷海报，请压缩头部上下留白并将对比矩阵/操作台上移。"
+    }
+  ],
+  "preserve_constraints": [
+    "保留 组内/组间留白对比度 (g0)（当前 0.20，处于健康区间 [0.15, 0.40]）",
+    "保留 卡片边框套壳率 (g1)（当前 0.00，处于健康区间 [0.00, 0.42]）",
+    "保留 首屏核心单元完整到达度 (g2)（当前 1.00，处于健康区间 [0.78, 1.00]）",
+    "保留 连续正文行宽比例 (g4)（当前 0.37，处于健康区间 [0.34, 0.66]）",
+    "保留 多内容角色宽度分层 (g5)（当前 0.59，处于健康区间 [0.22, 0.68]）",
+    "保留 字号与字重层级跨度 (g6)（当前 0.74，处于健康区间 [0.34, 0.74]）",
+    "保留 章节结构与密度节奏变化 (g7)（当前 0.71，处于健康区间 [0.18, 0.92]）",
+    "保留 视觉锚点与图注/控件耦合度 (g9)（当前 0.97，处于健康区间 [0.78, 1.00]）"
+  ],
+  "sibling_structural_diversity": [
+    {
+      "sibling_id": "sibling_0_v0_naive",
+      "kernel_similarity": 0.2005,
+      "structural_distance": 1.2645,
+      "status": "GENUINELY_DISTINCT_DESIGN"
+    },
+    {
+      "sibling_id": "sibling_1_v1_revised",
+      "kernel_similarity": 0.7243,
+      "structural_distance": 0.7426,
+      "status": "GENUINELY_DISTINCT_DESIGN"
+    }
+  ]
+}

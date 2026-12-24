@@ -1,0 +1,174 @@
+{
+  "verdict": "NEEDS_SPATIAL_AND_CRAFT_REVISION",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个讲解现代网格排版史与中英混排行长比例的图文科普页",
+    "context_vector": [
+      0.96,
+      0.1263,
+      0.1024,
+      0.1496,
+      0.0653,
+      0.0266
+    ],
+    "matched_archetype": "SCN-02",
+    "archetype_name_zh": "可追溯中英混排深度长文与版式专论",
+    "route": "functional-reading",
+    "nearest_archetypes": [
+      [
+        "SCN-02",
+        0.2735
+      ],
+      [
+        "SCN-03",
+        0.8031
+      ],
+      [
+        "SCN-01",
+        0.8973
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": true,
+    "no_horizontal_overflow_320": true,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": true
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.8496,
+    "posterior_std": 0.0653,
+    "effective_adequacy_score": 0.8496,
+    "exemplar_kernel_similarity": 0.9217,
+    "v1_plain_skeleton_similarity": 0.693,
+    "ai_box_slop_similarity": 0.3803,
+    "craft_over_slop_margin": 0.5415,
+    "craft_over_v1_plain_margin": 0.2287
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.1955,
+    "box_card_enclosure_rate": 0.1111,
+    "first_fold_unit_integrity": 1,
+    "figure_ground_openness": 0.6784,
+    "prose_measure_ratio": 0.4008,
+    "multi_width_differentiation": 0.747,
+    "typographic_hierarchy_span": 0.8335,
+    "section_rhythm_diversity": 0.9231,
+    "axis_alignment_coherence": 0.8333,
+    "media_caption_coupling": 0.97,
+    "parallel_comparison_density": 0.4,
+    "mobile_reflow_integrity": 1
+  },
+  "craft_features": {
+    "media_surface_richness": 0.3305,
+    "tonal_chromatic_tension": 1.0,
+    "display_typographic_confidence": 0.83,
+    "surface_depth_craft": 0.5968,
+    "motion_choreography_integrity": 0.26,
+    "spatial_3d_coherence": 0.04
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 14,
+    "median_inter_gap_px": 57.6,
+    "median_prose_width_px": 577.2,
+    "h1_font_px": 47.2,
+    "top_band_count": 2,
+    "box_card_count": 2,
+    "content_leaf_count": 9,
+    "p90_contrast_ratio": 16.97,
+    "tracked_kicker_count": 3,
+    "directional_hairline_count": 5,
+    "surface_luminance_tiers": 2,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 390,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 16,
+      "min_prose_width_px": 291,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 16,
+      "min_prose_width_px": 230,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "pixel_purple_slop_penalty": 0.0
+  },
+  "actionable_revisions": [
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "media_surface_richness",
+      "label_zh": "视觉媒材与像素微纹理丰富度 (p0)",
+      "expected_adequacy_gain": 0.1039,
+      "current_value": 0.3305,
+      "counterfactual_target": 0.96,
+      "where": "首屏主视觉 <picture>/<img>、程序化声学 <canvas> 或 PBR 3D 舞台",
+      "against_goal": "服务于「可追溯中英混排深度长文与版式专论（SCN-02 · functional-reading）」的核心用户任务，用真实光影材质证据取代简陋几何占位块（R06-ADV-AS-05）",
+      "change_relation": "当前视觉媒材丰富度仅 0.33（像素熵 0.00 bits，目标 0.96）。请将纯色块或单薄线框 `<svg>` 升级为具定向光影与材质肌理的 `<picture>` 实拍级图像（`.webp` + `.jpg` 回退，首屏图加 `fetchpriority=\"high\"` 与明确宽高比，勿混用 `loading=\"lazy\"`）、高密度程序化波形画布或真实 Three.js PBR 金属/木作几何。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "surface_depth_craft",
+      "label_zh": "去卡片化表面层次与细线质感 (p3)",
+      "expected_adequacy_gain": 0.0094,
+      "current_value": 0.5968,
+      "counterfactual_target": 0.88,
+      "where": "区块边界、粘性表头、数据读数条与材质表面分层",
+      "against_goal": "服务于「可追溯中英混排深度长文与版式专论（SCN-02 · functional-reading）」的核心用户任务，用建筑感细分割线与分阶亮度层取代圆角阴影盒子",
+      "change_relation": "当前表面层次工艺得分为 0.60（目标 0.88）。请用 1px 单向细线（`border-top` / `border-bottom`）、底色与次级托盘的微差明度阶梯以及克制的局部高光，替代四面封闭的厚重圆角阴影卡片。"
+    },
+    {
+      "priority": "P2_REFINEMENT",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "figure_ground_openness",
+      "label_zh": "图底留白开放度 (g3)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.6784,
+      "counterfactual_target": 0.4,
+      "where": "main 页面级版心与主要区块留白带",
+      "against_goal": "服务于「可追溯中英混排深度长文与版式专论（SCN-02 · functional-reading）」的核心用户任务，匹配该路线所需的图底疏密张力",
+      "change_relation": "当前图底开放度为 0.68，该任务理想区间在 0.40 附近（需收紧冗余空旷留白、提高首屏有效信息密度）。参数对比与行动工作台不宜做成空旷海报，请压缩头部上下留白并将对比矩阵/操作台上移。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "multi_width_differentiation",
+      "label_zh": "多内容角色宽度分层 (g5)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.747,
+      "counterfactual_target": 0.24,
+      "where": "main 内正文容器 vs 宽幅视觉舞台/表格/侧边元数据栏",
+      "against_goal": "服务于「可追溯中英混排深度长文与版式专论（SCN-02 · functional-reading）」的核心用户任务，打破单一固定列宽的套壳感（FND-04）",
+      "change_relation": "当前多角色宽度分化度仅 0.75（目标 0.24）。请让连续正文保持 ~65ch 舒适阅读带，同时允许实拍大图、分幕声学画布、3D 检查舞台或对比表格扩展至 1040–1240px，并以紧凑侧栏（220–320px）承载目录或规格读数。"
+    }
+  ],
+  "preserve_constraints": [
+    "保留 组内/组间留白对比度 (g0)（当前 0.20，处于健康区间 [0.14, 0.38]）",
+    "保留 卡片边框套壳率 (g1)（当前 0.11，处于健康区间 [0.00, 0.26]）",
+    "保留 首屏核心单元完整到达度 (g2)（当前 1.00，处于健康区间 [0.72, 1.00]）",
+    "保留 连续正文行宽比例 (g4)（当前 0.40，处于健康区间 [0.38, 0.56]）",
+    "保留 字号与字重层级跨度 (g6)（当前 0.83，处于健康区间 [0.48, 0.88]）",
+    "保留 章节结构与密度节奏变化 (g7)（当前 0.92，处于健康区间 [0.20, 0.94]）",
+    "保留 纵向对齐轴一致性 (g8)（当前 0.83，处于健康区间 [0.74, 1.00]）",
+    "保留 视觉锚点与图注/控件耦合度 (g9)（当前 0.97，处于健康区间 [0.76, 1.00]）"
+  ],
+  "sibling_structural_diversity": []
+}

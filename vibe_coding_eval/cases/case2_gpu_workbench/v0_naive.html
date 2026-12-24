@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>云端 GPU 选型工具</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: sans-serif; background: #f1f5f9; color: #0f172a; }
+    .big-hero { height: 560px; background: linear-gradient(120deg, #3b82f6, #9333ea); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; }
+    .big-hero h1 { font-size: 24px; margin: 0 0 18px; }
+    main { padding: 18px; max-width: 1360px; margin: 0 auto; }
+    .gpu-cards { display: grid; grid-template-columns: repeat(3, 440px); gap: 18px; }
+    .gpu-card { background: white; border: 1px solid #cbd5e1; border-radius: 16px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .gpu-card h2 { font-size: 18px; margin: 0 0 18px; }
+    .gpu-card p { font-size: 15px; margin: 0 0 18px; }
+  </style>
+</head>
+<body>
+  <header class="big-hero">
+    <h1>新一代智能算力云实例选型中心</h1>
+    <p>赋能开发者高效对比云端显卡，轻松开启大模型训练与推理之旅</p>
+  </header>
+  <main>
+    <div class="gpu-cards">
+      <div class="gpu-card"><h2>RTX 4090 实例</h2><p>24GB 显存，按需价格每小时 2.4 元，适合个人轻量推理与生图实验。</p></div>
+      <div class="gpu-card"><h2>L40S 实例</h2><p>48GB 显存，按需价格每小时 9.6 元，适合中等规模模型推理与渲染任务。</p></div>
+      <div class="gpu-card"><h2>A100 80GB 实例</h2><p>80GB 显存，按需价格每小时 15.2 元，适合微调与批量离线推理。</p></div>
+      <div class="gpu-card"><h2>H100 80GB SXM</h2><p>80GB 显存，按需价格每小时 23.5 元，适合高并发大模型在线生产服务。</p></div>
+      <div class="gpu-card"><h2>H200 141GB 实例</h2><p>141GB 显存，按需价格每小时 29.8 元，适合超长上下文与 70B 单卡部署。</p></div>
+      <div class="gpu-card"><h2>MI300X 192GB</h2><p>192GB 显存，按需价格每小时 26.0 元，适合超大参数模型单卡驻留推理。</p></div>
+    </div>
+  </main>
+</body>
+</html>

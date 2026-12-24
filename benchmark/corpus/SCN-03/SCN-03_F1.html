@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAVELAB 交互物理讲义 — 均质卡片套壳退化样本</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #f8fafc; color: #0f172a; line-height: 1.55; }
+    header { padding: 20px 24px; background: linear-gradient(135deg, #6366f1, #9333ea); color: #ffffff; }
+    main { padding: 18px 24px; max-width: 1380px; margin: 0 auto; }
+    .slop-banner { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #ffffff; border-radius: 20px; padding: 24px; margin-bottom: 18px; }
+    .card-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .slop-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 18px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14); }
+    h1 { font-size: 19px; font-weight: 600; margin: 0 0 16px; }
+    h2 { font-size: 17px; font-weight: 600; margin: 0 0 16px; }
+    p { font-size: 15px; margin: 0 0 16px; }
+    @media (max-width: 760px) { .card-row { grid-template-columns: 1fr; } }
+    
+  </style>
+</head>
+<body>
+  <header><strong>WAVELAB 交互物理讲义</strong></header>
+  <main>
+    <div class="slop-banner"><h1>傅里叶级数方波合成实验：调节奇次谐波观察吉布斯过冲</h1><p>交互解释界面需要让参数滑块与实时波形反馈同屏并置：左侧调节谐波阶数与阻尼核，右侧即时观察过冲收敛轨迹。</p></div>
+    <div class="card-row">
+      <div class="slop-card"><h2>实验观察要点：为什么间断点过冲峰值收敛于 8.95%</h2><p>随着奇次谐波项数从三阶增至十九阶，平顶段迅速逼近理想阶跃，但跳变沿两侧始终保留固有的威尔布拉汉-吉布斯常数峰值。</p></div>
+      <div class="slop-card"><h2>谱衰减阶数与平滑度对照记录</h2><p>结合下方各阶谐波幅值表比较方波与三角波的衰减速率差异，直观验证函数连续阶数与频谱包络斜率的对应关系。</p></div>
+      <div class="slop-card"><h2>均质圆角卡片三</h2><p>所有内容均被塞入相同圆角阴影卡片，组内与组间间距完全相等。</p></div>
+    </div>
+    <div class="card-row">
+      <div class="slop-card"><h2>均质圆角卡片四</h2><p>缺少阅读行宽约束与视觉宽度分化，紫粉渐变占据顶部大面积背景。</p></div>
+      <div class="slop-card"><h2>均质圆角卡片五</h2><p>没有任何真实参数对比表格、分幕编排或可检视的三维结构空间。</p></div>
+      <div class="slop-card"><h2>均质圆角卡片六</h2><p>标题字阶扁平，读者无法建立清晰的信息主次扫描路径。</p></div>
+    </div>
+  </main>
+</body></html>

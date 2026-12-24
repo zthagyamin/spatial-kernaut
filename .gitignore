@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+benchmark/results/screenshots/
+vibe_coding_eval/results/screenshots/
+.DS_Store
+Thumbs.db

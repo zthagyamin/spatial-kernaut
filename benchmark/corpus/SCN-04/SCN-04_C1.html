@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLOUDBENCH 算力选型工作台 — 工业边缘视觉模组选型台：算力密度、热设计功耗与接口对照</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #f4f6f8; color: #0f172a; line-height: 1.68; }
+    header { border-bottom: 1px solid rgba(15, 23, 42, 0.15); background: #e8edf2; padding: 14px clamp(18px, 4vw, 48px); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.03em; }
+    .kicker { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #0f766e; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; }
+    .eyebrow-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #dde5ec; color: #0f766e; border: 1px solid rgba(15, 23, 42, 0.15); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; }
+    main { max-width: 1140px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) 72px; }
+    .lead-band { max-width: 670px; margin-bottom: 34px; }
+    h1 { font-family: "Inter", "PingFang SC", system-ui, sans-serif; font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.35rem); line-height: 1.16; letter-spacing: -0.024em; margin: 10px 0 12px; font-weight: 750; text-wrap: balance; }
+    .lead { font-size: 1.04rem; color: #475569; margin: 0; text-wrap: pretty; }
+    .wide-artifact { margin: 0 0 56px; background: #e8edf2; border-top: 2px solid #0f172a; border-bottom: 1px solid rgba(15, 23, 42, 0.15); padding: clamp(16px, 2.6vw, 26px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+    .caption { font-size: 0.85rem; color: #475569; margin-top: 10px; }
+    .prose-section { max-width: 650px; margin-bottom: 58px; padding-top: 18px; border-top: 1px solid rgba(15, 23, 42, 0.15); }
+    .prose-section h2 { font-size: clamp(1.22rem, 1rem + 0.9vw, 1.48rem); line-height: 1.28; letter-spacing: -0.015em; margin: 0 0 10px; text-wrap: balance; }
+    .prose-section p { font-size: 1rem; margin: 0; text-wrap: pretty; }
+    .toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(15, 23, 42, 0.15); }
+    select, input[type="text"], input[type="number"] { min-block-size: 36px; padding: 6px 12px; background: #f4f6f8; color: #0f172a; border: 1px solid rgba(15, 23, 42, 0.15);  font-size: 0.92rem; }
+    .btn-primary { min-block-size: 36px; padding: 8px 18px; background: #0f766e; color: #ffffff; border: none;  font-weight: 600; cursor: pointer; }
+    .btn-ghost { min-block-size: 36px; padding: 8px 18px; background: transparent; color: #0f172a; border: 1px solid rgba(15, 23, 42, 0.15);  font-weight: 600; cursor: pointer; }
+    .action-panel { max-width: 760px; margin-bottom: 56px; border-top: 2px solid #0f172a; }
+    .action-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.15); flex-wrap: wrap; }
+    .meta { font-size: 0.86rem; color: #475569; display: block; margin-top: 3px; }
+    .lab-grid, .form-split { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.35fr); gap: 24px; align-items: start; }
+    .clean-form { display: grid; gap: 12px; }
+    .clean-form label { display: grid; gap: 5px; font-size: 0.9rem; font-weight: 600; }
+    .check-rail { padding: 0 0 0 18px; background: transparent; border-left: 2px solid #0f766e; }
+    
+    .table-region { container-type: inline-size; inline-size: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; padding-bottom: 10px; font-weight: 600; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(15, 23, 42, 0.15); text-align: left; }
+    th { font-weight: 600; background: #e8edf2; position: sticky; top: 0; }
+    @container (max-width: 600px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      tr { padding: 12px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.15); }
+      td { border: none; padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
+      td::before { content: attr(data-label); font-weight: 600; color: #475569; }
+    }
+    
+    @media (max-width: 760px) {
+      .lab-grid, .form-split { grid-template-columns: 1fr; }
+      .check-rail { padding-left: 0; padding-top: 14px; border-left: none; border-top: 1px solid rgba(15, 23, 42, 0.15); }
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">CLOUDBENCH 算力选型工作台</span>
+    <span class="kicker">TELEMETRY MATRIX · LIVE FP16 BENCHMARK</span>
+  </header>
+  <main>
+    <section class="lead-band">
+      <span class="kicker">TELEMETRY MATRIX · LIVE FP16 BENCHMARK</span>
+      <h1>工业边缘视觉模组选型台：算力密度、热设计功耗与接口对照</h1>
+      <p class="lead">精密参数比对工作台：保持首屏多列对齐属性表与实时预算筛选栏同屏可见，窄屏通过容器查询平稳转为键值条目。</p>
+    </section>
+    
+        <section class="wide-artifact" aria-label="筛选与实例对比矩阵">
+          <div class="toolbar">
+            <label>最低显存 <select aria-label="最低显存"><option>全部规格 (24GB–141GB)</option><option>80GB+ 大模型档</option></select></label>
+            <label>互联拓扑 <select aria-label="互联拓扑"><option>NVLink / PCIe 全部</option><option>仅 NVLink 900GB/s</option></select></label>
+            <button type="button" class="btn-primary">导出 CSV 基准单</button>
+          </div>
+          <div class="table-region">
+            <table>
+              <caption>云端 GPU 实例实测吞吐、显存带宽与每百万词元成本矩阵</caption>
+              <thead><tr><th scope="col">实例型号</th><th scope="col">显存容量</th><th scope="col">显存带宽</th><th scope="col">FP16 吞吐</th><th scope="col">单时租价</th><th scope="col">百万词元成本</th></tr></thead>
+              <tbody>
+                <tr><td data-label="实例型号"><strong>H200-SXM-141G</strong></td><td data-label="显存容量">141 GB</td><td data-label="显存带宽">4,800 GB/s</td><td data-label="FP16 吞吐">6,420 tok/s</td><td data-label="单时租价">$4.60/h</td><td data-label="百万词元成本">$0.199</td></tr>
+                <tr><td data-label="实例型号"><strong>H100-SXM-80G</strong></td><td data-label="显存容量">80 GB</td><td data-label="显存带宽">3,350 GB/s</td><td data-label="FP16 吞吐">4,890 tok/s</td><td data-label="单时租价">$3.40/h</td><td data-label="百万词元成本">$0.193</td></tr>
+                <tr><td data-label="实例型号"><strong>A100-SXM-80G</strong></td><td data-label="显存容量">80 GB</td><td data-label="显存带宽">2,039 GB/s</td><td data-label="FP16 吞吐">2,310 tok/s</td><td data-label="单时租价">$1.85/h</td><td data-label="百万词元成本">$0.222</td></tr>
+                <tr><td data-label="实例型号"><strong>L40S-PCIe-48G</strong></td><td data-label="显存容量">48 GB</td><td data-label="显存带宽">864 GB/s</td><td data-label="FP16 吞吐">1,640 tok/s</td><td data-label="单时租价">$1.12/h</td><td data-label="百万词元成本">$0.190</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+    <article class="prose-section">
+      <h2>筛选基准与实测批次说明</h2>
+      <p>全部吞吐与延迟指标均在 FP16 批次大小 32 条件下三次复测取中位数，数值列统一启用等宽对齐数字（tabular-nums）。</p>
+    </article>
+    <article class="prose-section" style="margin-bottom:0;">
+      <h2>多卡互联与单机性价比建议</h2>
+      <p>当模型权重超过 70B 且并发请求高于 32 路时，优先核对 NVLink 互联带宽；中小规模微调则以每百万词元综合成本为主。</p>
+    </article>
+  </main>
+</body></html>

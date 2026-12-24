@@ -1,0 +1,258 @@
+{
+  "verdict": "NEEDS_HARD_FIX_AND_STRUCTURAL_REVISION",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个对比不同云端 GPU 实例价格、显存和适用场景的选型小工具",
+    "context_vector": [
+      0.1496,
+      0.9397,
+      0.1024,
+      0.7337,
+      0.0653,
+      0.0266
+    ],
+    "matched_archetype": "SCN-04",
+    "archetype_name_zh": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "nearest_archetypes": [
+      [
+        "SCN-04",
+        0.0812
+      ],
+      [
+        "SCN-05",
+        0.6784
+      ],
+      [
+        "SCN-01",
+        0.7962
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": false,
+    "no_horizontal_overflow_320": false,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": false
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.2723,
+    "posterior_std": 0.0798,
+    "effective_adequacy_score": 0.1498,
+    "exemplar_kernel_similarity": 0.2795,
+    "v1_plain_skeleton_similarity": 0.4261,
+    "ai_box_slop_similarity": 0.9541,
+    "craft_over_slop_margin": -0.6746,
+    "craft_over_v1_plain_margin": -0.1466
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.5,
+    "box_card_enclosure_rate": 1,
+    "first_fold_unit_integrity": 0.57,
+    "figure_ground_openness": 0.7574,
+    "prose_measure_ratio": 0.2792,
+    "multi_width_differentiation": 0,
+    "typographic_hierarchy_span": 0.4486,
+    "section_rhythm_diversity": 0,
+    "axis_alignment_coherence": 0.8571,
+    "media_caption_coupling": 0.86,
+    "parallel_comparison_density": 0,
+    "mobile_reflow_integrity": 0.28
+  },
+  "craft_features": {
+    "media_surface_richness": 0.12,
+    "tonal_chromatic_tension": 0.0,
+    "display_typographic_confidence": 0.2381,
+    "surface_depth_craft": 0.0,
+    "motion_choreography_integrity": 0.26,
+    "spatial_3d_coherence": 0.04
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 18,
+    "median_inter_gap_px": 18,
+    "median_prose_width_px": 402,
+    "h1_font_px": 24,
+    "top_band_count": 6,
+    "box_card_count": 6,
+    "content_leaf_count": 12,
+    "p90_contrast_ratio": 17.85,
+    "tracked_kicker_count": 0,
+    "directional_hairline_count": 0,
+    "surface_luminance_tiers": 2,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 1374,
+      "overflow_px": 982,
+      "no_horizontal_overflow": false,
+      "median_body_font_px": 15,
+      "min_prose_width_px": 402,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 0.28,
+      "overflow_offenders": [
+        {
+          "selector": "div.gpu-card",
+          "right_px": 458,
+          "viewport_px": 390
+        },
+        {
+          "selector": "h2",
+          "right_px": 439,
+          "viewport_px": 390
+        },
+        {
+          "selector": "p",
+          "right_px": 439,
+          "viewport_px": 390
+        },
+        {
+          "selector": "div.gpu-card",
+          "right_px": 916,
+          "viewport_px": 390
+        },
+        {
+          "selector": "h2",
+          "right_px": 897,
+          "viewport_px": 390
+        },
+        {
+          "selector": "p",
+          "right_px": 897,
+          "viewport_px": 390
+        }
+      ]
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 1374,
+      "overflow_px": 1052,
+      "no_horizontal_overflow": false,
+      "median_body_font_px": 15,
+      "min_prose_width_px": 402,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 0.28,
+      "overflow_offenders": [
+        {
+          "selector": "div.gpu-card",
+          "right_px": 458,
+          "viewport_px": 320
+        },
+        {
+          "selector": "h2",
+          "right_px": 439,
+          "viewport_px": 320
+        },
+        {
+          "selector": "p",
+          "right_px": 439,
+          "viewport_px": 320
+        },
+        {
+          "selector": "div.gpu-card",
+          "right_px": 916,
+          "viewport_px": 320
+        },
+        {
+          "selector": "h2",
+          "right_px": 897,
+          "viewport_px": 320
+        },
+        {
+          "selector": "p",
+          "right_px": 897,
+          "viewport_px": 320
+        }
+      ]
+    },
+    "pixel_purple_slop_penalty": 0.55
+  },
+  "actionable_revisions": [
+    {
+      "priority": "P0_HARD_USABILITY_BLOCKER",
+      "dimension_group": "hard_floor",
+      "coordinate": "hard_usability_floor",
+      "label_zh": "硬性可用性、对比度与多视口/无障碍安全基线",
+      "expected_adequacy_gain": 0.1225,
+      "current_value": 0.0,
+      "counterfactual_target": 1.0,
+      "where": "div.gpu-card(right=458px), h2(right=439px), p(right=439px), div.gpu-card(right=916px)",
+      "against_goal": "保障「精密紧凑的高对比参数对比与工作台」在桌面与手机端的真实可用性与无障碍底线",
+      "change_relation": "未通过硬性检查：no_horizontal_overflow_390, no_horizontal_overflow_320。必须先消除横向滚动溢出、低对比度文字、小于 24px 的触控目标、未静音自动播放或减弱动态模式故障，禁止用整页缩放或 `overflow: hidden` 掩盖问题。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "box_card_enclosure_rate",
+      "label_zh": "卡片边框套壳率 (g1)",
+      "expected_adequacy_gain": 0.0873,
+      "current_value": 1.0,
+      "counterfactual_target": 0.04,
+      "where": "div.gpu-card, div.gpu-card, div.gpu-card, div.gpu-card",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，避免均质 AI 卡片盒子割裂阅读与观看动线",
+      "change_relation": "当前卡片套壳率高达 1.00（目标约为 0.04）。请拆掉非交互容器的四周边框、圆角背景与均质阴影，改用顶部/底部 1px 单向细分割线与分阶表面留白承载内容，仅对真实交互控件或语义表格保留边界。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "parallel_comparison_density",
+      "label_zh": "多规格并置对比密度 (g10)",
+      "expected_adequacy_gain": 0.0546,
+      "current_value": 0.0,
+      "counterfactual_target": 0.96,
+      "where": "核心参数对比区 / 选型矩阵容器",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，让用户在同一视线平面横向比对关键指标而非翻找分散卡片",
+      "change_relation": "当前并置对比密度仅 0.00（目标约 0.96）。请将分散在独立卡片里的型号规格整合为语义化 `<table>`（含 `<caption>`、粘性表头与 `tabular-nums` 对齐数值列），并在 `< 580px` 容器宽度下折叠为带标签条目。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "surface_depth_craft",
+      "label_zh": "去卡片化表面层次与细线质感 (p3)",
+      "expected_adequacy_gain": 0.0372,
+      "current_value": 0.0,
+      "counterfactual_target": 0.96,
+      "where": "区块边界、粘性表头、数据读数条与材质表面分层",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，用建筑感细分割线与分阶亮度层取代圆角阴影盒子",
+      "change_relation": "当前表面层次工艺得分为 0.00（目标 0.96）。请用 1px 单向细线（`border-top` / `border-bottom`）、底色与次级托盘的微差明度阶梯以及克制的局部高光，替代四面封闭的厚重圆角阴影卡片。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "intra_inter_gap_ratio",
+      "label_zh": "组内/组间留白对比度 (g0)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.5,
+      "counterfactual_target": 0.16,
+      "where": "章节容器与内部标题-段落栈",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，建立一眼可辨的格式塔（Gestalt）语义分组",
+      "change_relation": "当前组内间距（约 18px）与组间间距（约 18px）过近（比值 0.50 -> 目标 0.16）。请将小标题与紧随段落/图注的组内间距收紧至 8–12px，同时将大章节之间的 margin-block-end 拉开至 48–76px（至少达到组内间距 3 倍以上）。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "first_fold_unit_integrity",
+      "label_zh": "首屏核心单元完整到达度 (g2)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.57,
+      "counterfactual_target": 0.96,
+      "where": "header 与首屏主舞台（y <= 900px）",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，确保用户在 1440x900 首屏无需盲滚即可看到完整主任务单元",
+      "change_relation": "首屏完整度仅 0.57（目标 0.96）。请压缩顶部导航冗余高度（<= 72px），将首屏主视觉或 3D 舞台限制在 `min(460px, 55dvh)` 或采用左右非对称并置构图，保证主标题、核心导语/筛选或热点读数完整落在 y <= 880px 内。"
+    }
+  ],
+  "preserve_constraints": [
+    "保留 字号与字重层级跨度 (g6)（当前 0.45，处于健康区间 [0.34, 0.74]）",
+    "保留 纵向对齐轴一致性 (g8)（当前 0.86，处于健康区间 [0.80, 1.00]）",
+    "保留 视觉锚点与图注/控件耦合度 (g9)（当前 0.86，处于健康区间 [0.78, 1.00]）",
+    "保留 视觉媒材与像素微纹理丰富度 (p0)（当前 0.12，处于健康区间 [0.10, 0.78]）",
+    "保留 分幕动效编排与减弱动态等价度 (p4)（当前 0.26，处于健康区间 [0.12, 0.52]）",
+    "保留 实时 3D 空间交互与热点回位完整度 (p5)（当前 0.04，处于健康区间 [0.00, 0.25]）"
+  ],
+  "sibling_structural_diversity": []
+}

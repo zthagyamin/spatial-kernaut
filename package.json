@@ -1,0 +1,25 @@
+{
+  "name": "spatial-kernaut",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Task-Conditioned 24-D Spatial/Craft Kernel Autoresearch & Zero-LLM Vibe-Coding Critic Prototype for Coding Agents.",
+  "license": "Apache-2.0",
+  "author": "zthagyamin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zthagyamin/spatial-kernaut.git"
+  },
+  "keywords": [
+    "gaussian-processes",
+    "kernel-discovery",
+    "vibe-coding",
+    "web-design",
+    "playwright",
+    "ai-agents",
+    "zero-llm"
+  ],
+  "dependencies": {
+    "playwright-core": "^1.64.1",
+    "three": "0.187.0"
+  }
+}

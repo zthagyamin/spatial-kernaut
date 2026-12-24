@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAVELAB 交互物理讲义 — 炫目表面但骨架失控样本</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #0b0d11; color: #f4f1ea; line-height: 1.6; }
+    header { height: 140px; padding: 36px; border-bottom: 1px solid rgba(255,255,255,0.16); }
+    main { padding: 24px; }
+    .flashy-oversized { width: 1360px; margin-bottom: 24px; }
+    .flashy-frame { width: 1360px; height: 840px; overflow: hidden; border: 1px solid #d97706; }
+    .flashy-frame img { width: 1360px; height: 840px; object-fit: cover; max-inline-size: none; }
+    h1 { font-family: Georgia, serif; font-size: 46px; letter-spacing: -0.03em; line-height: 1.08; margin: 18px 0; }
+    p { width: 1350px; max-width: none; font-size: 16px; margin: 0 0 18px; color: #cbd5e1; }
+    .fixed-row { display: grid; grid-template-columns: repeat(4, 330px); gap: 16px; }
+    
+  </style>
+</head>
+<body>
+  <header><span style="letter-spacing:0.12em;font-size:12px;color:#d97706;">FLASHY SURFACE · BROKEN SKELETON</span></header>
+  <main>
+    <figure class="flashy-oversized" data-visual-anchor>
+      <div class="flashy-frame">
+        <img src="/assets/generated/aether_recorder_cinema_wide.jpg" width="1376" height="768" alt="超宽失控横幅图">
+      </div>
+      <figcaption>虽然使用了高熵棚拍图像与大字号标题，但 840px 巨型画幅将标题与说明彻底推挤出 900px 首屏，且移动端严重横向溢出。</figcaption>
+    </figure>
+    <h1>傅里叶级数方波合成实验：调节奇次谐波观察吉布斯过冲</h1>
+    <p>交互解释界面需要让参数滑块与实时波形反馈同屏并置：左侧调节谐波阶数与阻尼核，右侧即时观察过冲收敛轨迹。 随着奇次谐波项数从三阶增至十九阶，平顶段迅速逼近理想阶跃，但跳变沿两侧始终保留固有的威尔布拉汉-吉布斯常数峰值。 结合下方各阶谐波幅值表比较方波与三角波的衰减速率差异，直观验证函数连续阶数与频谱包络斜率的对应关系。 超宽 1350 像素正文没有任何行宽约束，在 390px 与 320px 手机视口产生高达近千像素的横向截断。</p>
+    <div class="fixed-row">
+      <div>固定 330px 列一</div><div>固定 330px 列二</div><div>固定 330px 列三</div><div>固定 330px 列四</div>
+    </div>
+  </main>
+</body></html>

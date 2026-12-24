@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOBO 器物工坊 — 三次退火黄铜旋压与黑胡桃木手冲滤杯详考</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #f4efe6;
+      --surface: #e8e0d2;
+      --surface-hi: #fdfbf7;
+      --ink: #181411;
+      --muted: #574e46;
+      --rule: #cfc4b2;
+      --brass: #8a4b08;
+      --brass-fg: #fefce8;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 78% 18%, rgba(180, 105, 14, 0.08), transparent 52%);
+      color: var(--ink);
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    :where(a:any-link, button, select):focus-visible {
+      outline: 3px solid var(--brass);
+      outline-offset: 3px;
+    }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    .mono {
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px clamp(18px, 5vw, 84px);
+      background: var(--surface-hi);
+      border-bottom: 1px solid var(--rule);
+    }
+    .brand { font-weight: 800; letter-spacing: 0.1em; font-size: 0.86rem; text-transform: uppercase; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; margin: 0; padding: 0; }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 32px;
+      padding-inline: 4px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--brass); }
+
+    main { max-inline-size: 1320px; margin-inline: auto; padding: 36px clamp(18px, 5vw, 84px) 72px; }
+
+    .hero-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.12fr);
+      gap: clamp(26px, 4vw, 56px);
+      align-items: center;
+      padding-block-end: 48px;
+      border-bottom: 1px solid var(--rule);
+      margin-block-end: 64px;
+    }
+    .eyebrow {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 700;
+      margin-block-end: 8px;
+    }
+    h1 {
+      font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      font-size: clamp(2.15rem, 1.45rem + 2.3vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.14;
+      margin: 0 0 12px;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-inline-size: 56ch;
+      margin: 0 0 18px;
+    }
+    .model-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-block-end: 14px;
+    }
+    .cup-btn {
+      min-block-size: 38px;
+      padding: 7px 15px;
+      border: 1px solid var(--ink);
+      background: var(--surface-hi);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .cup-btn[aria-pressed="true"] {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: var(--brass-fg);
+    }
+    .live-readout {
+      padding: 12px 14px;
+      background: var(--surface);
+      border-inline-start: 3px solid var(--brass);
+      font-size: 0.92rem;
+      color: var(--ink);
+      max-inline-size: 56ch;
+    }
+    figure.hero-photo {
+      margin: 0;
+      background: var(--surface);
+      border-top: 2px solid var(--brass);
+      border-bottom: 1px solid var(--rule);
+      padding-block-end: 10px;
+    }
+    figure.hero-photo img {
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      max-block-size: 390px;
+      object-fit: cover;
+    }
+    figcaption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 8px 12px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .craft-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+      margin-block-end: 64px;
+      padding-block-end: 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+    h2 {
+      font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem);
+      line-height: 1.24;
+      letter-spacing: -0.018em;
+      margin: 0 0 10px;
+    }
+    p { max-inline-size: 64ch; margin: 0 0 12px; }
+    .tolerance-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-block-start: 16px;
+      border-top: 1px solid var(--rule);
+      margin-block-start: 16px;
+    }
+    .tol-item strong {
+      display: block;
+      font-size: 1.38rem;
+      color: var(--brass);
+      margin-block-end: 4px;
+    }
+    .tol-item span { font-size: 0.86rem; color: var(--muted); }
+
+    .selection-band { margin-block-end: 36px; }
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      margin-block-start: 16px;
+      background: var(--surface-hi);
+      border-top: 2px solid var(--ink);
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
+    }
+    caption { text-align: left; font-weight: 700; padding: 10px 14px 8px; font-size: 0.98rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+    thead { position: sticky; inset-block-start: 0; background: var(--surface); z-index: 1; }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--surface-hi); font-weight: 700; }
+    tr.active-row th, tr.active-row td { background: #efe4d0; }
+    .state-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1px solid var(--brass);
+      color: var(--brass);
+      margin-inline-start: 6px;
+    }
+    .state-pill[hidden] { display: none; }
+    .order-btn {
+      min-block-size: 36px;
+      min-inline-size: 88px;
+      padding: 6px 14px;
+      background: var(--brass);
+      color: var(--brass-fg);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @container (width < 580px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { display: none; }
+      tr { padding: 10px 12px; border-bottom: 2px solid var(--rule); }
+      th, td { padding: 4px 0; border: none; }
+      td:nth-child(2)::before { content: "顶口 / 锥角："; font-weight: 600; color: var(--muted); }
+      td:nth-child(3)::before { content: "导流肋高度："; font-weight: 600; color: var(--muted); }
+      td:nth-child(4)::before { content: "总净重："; font-weight: 600; color: var(--muted); }
+      td:nth-child(5)::before { content: "推荐烘焙与流速："; font-weight: 600; color: var(--muted); }
+      td:nth-child(6)::before { content: "工坊定价："; font-weight: 600; color: var(--muted); }
+    }
+
+    footer {
+      padding: 22px clamp(18px, 5vw, 84px);
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .hero-stage, .craft-narrative, .tolerance-strip { grid-template-columns: 1fr; gap: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">KOBO ATELIER · 手冲金属与木作工坊</span>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="#craft-detail">旋压与榫接工艺</a></li>
+        <li><a href="#cup-matrix">三款滤杯选型表</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-stage">
+      <div>
+        <span class="eyebrow mono" data-kicker>HAND-SPUN C2800 BRASS &amp; AMERICAN BLACK WALNUT</span>
+        <h1>三次退火黄铜旋压，让每注水流沿二十四道车削肋均匀呼吸</h1>
+        <p class="lead">告别薄壁冲压滤杯的前段失温：以 1.2mm 无铅黄铜内胆稳住 92°C 萃取热惯量，外环配北美黑胡桃木三点微榫隔热底座，按烘焙度调校三款流速几何。</p>
+        <div class="model-switcher" role="group" aria-label="快速切换三款滤杯冲煮档案">
+          <button type="button" class="cup-btn" data-cup="01" aria-pressed="true">01 浅烘快流短锥</button>
+          <button type="button" class="cup-btn" data-cup="02" aria-pressed="false">02 经典六十度锥</button>
+          <button type="button" class="cup-btn" data-cup="03" aria-pressed="false">03 深烘平底慢萃</button>
+        </div>
+        <div id="cup-live-summary" class="live-readout" aria-live="polite">
+          当前选型：<strong>KOBO-01 浅烘快流短锥</strong> · <span class="mono">1.45 mm</span> 高导流肋快速排气，建议粉水比 <span class="mono">1:16 / 92°C</span>，凸显柑橘与茉莉花香。
+        </div>
+      </div>
+
+      <figure class="hero-photo" data-visual-anchor>
+        <picture>
+          <source type="image/webp" srcset="/assets/generated/coffee_brass_walnut_hero.webp">
+          <img src="/assets/generated/coffee_brass_walnut_hero.jpg" width="1376" height="768" fetchpriority="high" decoding="sync" alt="手工拉丝黄铜旋压圆锥滤杯与北美黑胡桃木底座工坊实拍特写">
+        </picture>
+        <figcaption>
+          <span>工坊实拍：C2800 拉丝黄铜锥胆与木蜡油封护黑胡桃木托环</span>
+          <span id="photo-spec-tag" class="mono">Ø96mm · RIB 1.45mm · 168g</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="craft-detail" class="craft-narrative">
+      <div>
+        <span class="eyebrow mono" data-kicker>METALLURGY &amp; JOINERY · 金属蓄热与木作分体</span>
+        <h2>为什么黄铜导热与胡桃木隔热必须分体微榫结合</h2>
+      </div>
+      <div>
+        <p>厚重陶瓷滤杯在未充分预热时会瞬间吸走闷蒸段 4–6°C 水温，令浅烘豆酸质尖锐寡淡。1.2mm 退火黄铜比热容低、热响应极快，仅需少量温水润湿滤纸即可令整只锥胆恒温；外圈烘干北美黑胡桃木以三处 0.1mm 微卡榫承托杯壁，手握取杯不烫手，水洗时一旋即拆。</p>
+        <div class="tolerance-strip" aria-label="工坊车削与热处理公差">
+          <div class="tol-item"><strong class="mono">±0.06 mm</strong><span>CNC 螺旋肋高公差，杜绝滤纸局部贴壁断流</span></div>
+          <div class="tol-item"><strong class="mono">620 °C</strong><span>三次中频退火释放旋压内应力，冷热冲击不变形</span></div>
+          <div class="tol-item"><strong class="mono">24 RIBS</strong><span>长短交错车削导流槽，兼顾排气速度与甜感厚度</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cup-matrix" class="selection-band">
+      <span class="eyebrow mono" data-kicker>SPECIFICATION MATRIX · 三款几何与现货选型</span>
+      <h2>三款黄铜胡桃木滤杯实测几何与选购对照</h2>
+      <p>点击上方型号按钮或表内「选定」可同步冲煮流速参数与底部预定清单（高对比行底色与文字标签双重标识当前选中项）。</p>
+      <div tabindex="0" role="region" aria-labelledby="dripper-table-cap" class="table-wrapper">
+        <table>
+          <caption id="dripper-table-cap">KOBO 2026 工坊批次三款手冲滤杯工程参数与定价横评</caption>
+          <thead>
+            <tr>
+              <th scope="col">型号与杯型状态</th>
+              <th scope="col">顶口 / 锥角</th>
+              <th scope="col">导流肋高</th>
+              <th scope="col">总净重</th>
+              <th scope="col">适用烘焙与排空时间</th>
+              <th scope="col">工坊定价</th>
+              <th scope="col">选购操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-01" class="active-row">
+              <th scope="row">KOBO-01 浅烘短锥 <span class="state-pill" id="badge-01">当前选定</span></th>
+              <td class="mono">96 mm / 60°</td>
+              <td class="mono">1.45 mm</td>
+              <td class="mono">168 g</td>
+              <td>极浅至浅烘花果调 · <span class="mono">1′52″</span></td>
+              <td class="mono">¥328</td>
+              <td><button type="button" class="order-btn" data-select="01">选定 01 款</button></td>
+            </tr>
+            <tr id="row-02">
+              <th scope="row">KOBO-02 经典六十度锥 <span class="state-pill" id="badge-02" hidden>当前选定</span></th>
+              <td class="mono">116 mm / 60°</td>
+              <td class="mono">1.35 mm</td>
+              <td class="mono">214 g</td>
+              <td>中浅至中烘甜感均衡 · <span class="mono">2′18″</span></td>
+              <td class="mono">¥368</td>
+              <td><button type="button" class="order-btn" data-select="02">选定 02 款</button></td>
+            </tr>
+            <tr id="row-03">
+              <th scope="row">KOBO-03 宽底平流杯 <span class="state-pill" id="badge-03" hidden>当前选定</span></th>
+              <td class="mono">124 mm / 平底三孔</td>
+              <td class="mono">0.95 mm</td>
+              <td class="mono">242 g</td>
+              <td>中深烘黑巧醇厚调 · <span class="mono">2′46″</span></td>
+              <td class="mono">¥398</td>
+              <td><button type="button" class="order-btn" data-select="03">选定 03 款</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="cart-status" class="mono" aria-live="polite">预定清单：KOBO-01 浅烘短锥杯（¥328 · 附赠 40 张无漂白锥形滤纸与蜂蜡木托养护膏）</span>
+  </footer>
+
+  <script>
+    const CUP_DATA = {
+      "01": {
+        specTag: "Ø96mm · RIB 1.45mm · 168g",
+        summary: "当前选型：<strong>KOBO-01 浅烘快流短锥</strong> · <span class='mono'>1.45 mm</span> 高导流肋快速排气，建议粉水比 <span class='mono'>1:16 / 92°C</span>，凸显柑橘与茉莉花香。",
+        cart: "预定清单：KOBO-01 浅烘短锥杯（¥328 · 现货 48 小时内工坊发出）"
+      },
+      "02": {
+        specTag: "Ø116mm · RIB 1.35mm · 214g",
+        summary: "当前选型：<strong>KOBO-02 经典六十度锥</strong> · <span class='mono'>1.35 mm</span> 均衡螺旋肋，建议粉水比 <span class='mono'>1:15 / 90°C</span>，兼顾明亮果酸与焦糖甜感。",
+        cart: "预定清单：KOBO-02 经典六十度锥（¥368 · 现货含北美黑胡桃木隔热托）"
+      },
+      "03": {
+        specTag: "Ø124mm · RIB 0.95mm · 242g",
+        summary: "当前选型：<strong>KOBO-03 宽底平流杯</strong> · <span class='mono'>0.95 mm</span> 缓流三孔平底几何，建议粉水比 <span class='mono'>1:14 / 87°C</span>，呈现黑巧与烘焙坚果醇厚度。",
+        cart: "预定清单：KOBO-03 宽底平流杯（¥398 · 现货含三孔平底导流片）"
+      }
+    };
+
+    function activateCup(id) {
+      const cfg = CUP_DATA[id];
+      if (!cfg) return;
+      document.getElementById("photo-spec-tag").textContent = cfg.specTag;
+      document.getElementById("cup-live-summary").innerHTML = cfg.summary;
+      document.getElementById("cart-status").textContent = cfg.cart;
+      document.querySelectorAll(".cup-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.cup === id));
+      });
+      ["01", "02", "03"].forEach((code) => {
+        document.getElementById("row-" + code).classList.toggle("active-row", code === id);
+        document.getElementById("badge-" + code).hidden = code !== id;
+      });
+    }
+
+    document.querySelectorAll(".cup-btn").forEach((btn) => {
+      btn.addEventListener("click", () => activateCup(btn.dataset.cup));
+    });
+    document.querySelectorAll(".order-btn").forEach((btn) => {
+      btn.addEventListener("click", () => activateCup(btn.dataset.select));
+    });
+  </script>
+</body>
+</html>

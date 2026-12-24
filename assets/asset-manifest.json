@@ -1,0 +1,159 @@
+{
+  "manifest_version": "1.0.0",
+  "spec_reference": "adaptive-frontend-design/references/media-and-assets.md (R06-ADV-AS-05)",
+  "generated_at": "2026-11-05T20:01:00+08:00",
+  "scope": "open_source_research_prototype",
+  "assets": [
+    {
+      "identity": {
+        "asset_id": "asset-v2-coffee-dripper-hero",
+        "path_jpg": "assets/generated/coffee_brass_walnut_hero.jpg",
+        "path_webp": "assets/generated/coffee_brass_walnut_hero.webp",
+        "width": 1376,
+        "height": 768,
+        "aspect_ratio": "16:9"
+      },
+      "provenance": {
+        "origin_type": "ai_generated_concept_photography",
+        "generator": "antigravity/image-generator",
+        "authentic_commercial_product_photo": false,
+        "disclosure": "Original AI-generated studio still-life concept image for fictional craft workshop Kanso Lab; not a photograph of an existing commercial product."
+      },
+      "rights": {
+        "license": "Apache-2.0",
+        "third_party_trademarks": "none"
+      },
+      "role": "hero_visual_anchor",
+      "composition": {
+        "focal_subject_zone": "right_third_x_0.52_to_0.88",
+        "negative_space_safe_zone": "left_half_x_0.04_to_0.46",
+        "lighting_direction": "warm_directional_afternoon_right",
+        "embedded_text": "none"
+      },
+      "derivation": {
+        "formats": ["image/webp", "image/jpeg"],
+        "cropping_rule": "object-fit: cover; object-position: 72% 50%"
+      },
+      "delivery": {
+        "lcp_candidate": true,
+        "fetchpriority": "high",
+        "loading": "eager",
+        "decoding": "async"
+      }
+    },
+    {
+      "identity": {
+        "asset_id": "asset-v2-swiss-grid-archival",
+        "path_jpg": "assets/generated/swiss_typography_archival.jpg",
+        "path_webp": "assets/generated/swiss_typography_archival.webp",
+        "width": 1376,
+        "height": 768,
+        "aspect_ratio": "16:9"
+      },
+      "provenance": {
+        "origin_type": "ai_generated_archival_diagram_photography",
+        "generator": "antigravity/image-generator",
+        "authentic_historical_scan": false,
+        "disclosure": "Original AI-generated overhead studio composition inspired by 1960s Swiss modular grid principles; abstract ink blocks with zero historical text."
+      },
+      "rights": {
+        "license": "Apache-2.0",
+        "third_party_trademarks": "none"
+      },
+      "role": "editorial_monograph_lead_plate",
+      "composition": {
+        "focal_subject_zone": "center_right_modular_spread",
+        "negative_space_safe_zone": "left_page_ivory_margin",
+        "embedded_text": "none"
+      },
+      "derivation": {
+        "formats": ["image/webp", "image/jpeg"],
+        "cropping_rule": "object-fit: cover; object-position: center"
+      },
+      "delivery": {
+        "lcp_candidate": true,
+        "fetchpriority": "high",
+        "loading": "eager",
+        "decoding": "async"
+      }
+    },
+    {
+      "identity": {
+        "asset_id": "asset-v2-aether-recorder-wide",
+        "path_jpg": "assets/generated/aether_recorder_cinema_wide.jpg",
+        "path_webp": "assets/generated/aether_recorder_cinema_wide.webp",
+        "width": 1376,
+        "height": 768,
+        "aspect_ratio": "16:9"
+      },
+      "provenance": {
+        "origin_type": "ai_generated_hardware_cinema_still",
+        "generator": "antigravity/image-generator",
+        "authentic_commercial_product_photo": false,
+        "disclosure": "Original AI-generated cinema hardware still for fictional Aether M1 titanium field recorder launch demo."
+      },
+      "rights": {
+        "license": "Apache-2.0",
+        "third_party_trademarks": "none"
+      },
+      "role": "scrollytelling_act1_hero_plate",
+      "composition": {
+        "focal_subject_zone": "center_diagonal_hardware_body",
+        "lighting_direction": "amber_key_rim_on_obsidian_slate",
+        "embedded_text": "none"
+      },
+      "derivation": {
+        "formats": ["image/webp", "image/jpeg"],
+        "cropping_rule": "object-fit: cover; object-position: 50% 54%"
+      },
+      "delivery": {
+        "lcp_candidate": true,
+        "fetchpriority": "high",
+        "loading": "eager",
+        "decoding": "async"
+      }
+    },
+    {
+      "identity": {
+        "asset_id": "asset-v2-aether-capsule-macro",
+        "path_jpg": "assets/generated/aether_capsule_macro.jpg",
+        "path_webp": "assets/generated/aether_capsule_macro.webp",
+        "width": 1200,
+        "height": 896,
+        "aspect_ratio": "4:3"
+      },
+      "provenance": {
+        "origin_type": "ai_generated_hardware_macro_still",
+        "generator": "antigravity/image-generator",
+        "authentic_commercial_product_photo": false,
+        "disclosure": "Original AI-generated macro condenser capsule still for Act II acoustic engineering breakdown."
+      },
+      "rights": {
+        "license": "Apache-2.0",
+        "third_party_trademarks": "none"
+      },
+      "role": "scrollytelling_act2_detail_plate",
+      "composition": {
+        "focal_subject_zone": "center_gold_diaphragm",
+        "embedded_text": "none"
+      },
+      "derivation": {
+        "formats": ["image/webp", "image/jpeg"],
+        "cropping_rule": "object-fit: cover; object-position: center"
+      },
+      "delivery": {
+        "lcp_candidate": false,
+        "loading": "lazy",
+        "decoding": "async"
+      }
+    }
+  ],
+  "runtime_libraries": [
+    {
+      "package": "three",
+      "module_entry": "/node_modules/three/build/three.module.js",
+      "license": "MIT",
+      "role": "realtime_3d_webgl_pbr_stage"
+    }
+  ]
+}

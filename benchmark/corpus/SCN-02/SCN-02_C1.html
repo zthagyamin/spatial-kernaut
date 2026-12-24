@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字距研究室 TYPEGRID ARCHIVE — 银盐暗房显影档案：反差控制、药液温度与灰雾度校准</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #f4f6f8; color: #0f172a; line-height: 1.68; }
+    header { border-bottom: 1px solid rgba(15, 23, 42, 0.15); background: #e8edf2; padding: 14px clamp(18px, 4vw, 48px); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.03em; }
+    .kicker { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #0f766e; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; }
+    .eyebrow-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #dde5ec; color: #0f766e; border: 1px solid rgba(15, 23, 42, 0.15); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; }
+    main { max-width: 1140px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) 72px; }
+    .lead-band { max-width: 670px; margin-bottom: 34px; }
+    h1 { font-family: "Songti SC", "Noto Serif SC", Georgia, serif; font-size: clamp(2.15rem, 1.5rem + 2.4vw, 3.1rem); line-height: 1.16; letter-spacing: -0.024em; margin: 10px 0 12px; font-weight: 750; text-wrap: balance; }
+    .lead { font-size: 1.04rem; color: #475569; margin: 0; text-wrap: pretty; }
+    .wide-artifact { margin: 0 0 56px; background: #e8edf2; border-top: 2px solid #0f172a; border-bottom: 1px solid rgba(15, 23, 42, 0.15); padding: clamp(16px, 2.6vw, 26px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+    .caption { font-size: 0.85rem; color: #475569; margin-top: 10px; }
+    .prose-section { max-width: 650px; margin-bottom: 58px; padding-top: 18px; border-top: 1px solid rgba(15, 23, 42, 0.15); }
+    .prose-section h2 { font-size: clamp(1.22rem, 1rem + 0.9vw, 1.48rem); line-height: 1.28; letter-spacing: -0.015em; margin: 0 0 10px; text-wrap: balance; }
+    .prose-section p { font-size: 1rem; margin: 0; text-wrap: pretty; }
+    .toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(15, 23, 42, 0.15); }
+    select, input[type="text"], input[type="number"] { min-block-size: 36px; padding: 6px 12px; background: #f4f6f8; color: #0f172a; border: 1px solid rgba(15, 23, 42, 0.15);  font-size: 0.92rem; }
+    .btn-primary { min-block-size: 36px; padding: 8px 18px; background: #0f766e; color: #ffffff; border: none;  font-weight: 600; cursor: pointer; }
+    .btn-ghost { min-block-size: 36px; padding: 8px 18px; background: transparent; color: #0f172a; border: 1px solid rgba(15, 23, 42, 0.15);  font-weight: 600; cursor: pointer; }
+    .action-panel { max-width: 760px; margin-bottom: 56px; border-top: 2px solid #0f172a; }
+    .action-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.15); flex-wrap: wrap; }
+    .meta { font-size: 0.86rem; color: #475569; display: block; margin-top: 3px; }
+    .lab-grid, .form-split { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.35fr); gap: 24px; align-items: start; }
+    .clean-form { display: grid; gap: 12px; }
+    .clean-form label { display: grid; gap: 5px; font-size: 0.9rem; font-weight: 600; }
+    .check-rail { padding: 0 0 0 18px; background: transparent; border-left: 2px solid #0f766e; }
+    
+    .table-region { container-type: inline-size; inline-size: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; padding-bottom: 10px; font-weight: 600; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(15, 23, 42, 0.15); text-align: left; }
+    th { font-weight: 600; background: #e8edf2; position: sticky; top: 0; }
+    @container (max-width: 600px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      tr { padding: 12px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.15); }
+      td { border: none; padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
+      td::before { content: attr(data-label); font-weight: 600; color: #475569; }
+    }
+    
+    @media (max-width: 760px) {
+      .lab-grid, .form-split { grid-template-columns: 1fr; }
+      .check-rail { padding-left: 0; padding-top: 14px; border-left: none; border-top: 1px solid rgba(15, 23, 42, 0.15); }
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">字距研究室 TYPEGRID ARCHIVE</span>
+    <span class="kicker">MONOGRAPH NO. 14 · SWISS & CJK TYPOGRAPHY</span>
+  </header>
+  <main>
+    <section class="lead-band">
+      <span class="kicker">MONOGRAPH NO. 14 · SWISS & CJK TYPOGRAPHY</span>
+      <h1>银盐暗房显影档案：反差控制、药液温度与灰雾度校准</h1>
+      <p class="lead">技术长文专论的核心在于连续阅读与实测图版交叉核对：保持克制单栏行宽，让密度曲线图突破正文容器自然呼吸。</p>
+    </section>
+    
+        <figure class="wide-artifact" data-visual-anchor>
+          <picture>
+            <source type="image/webp" srcset="/assets/generated/swiss_typography_archival.webp">
+            <img src="/assets/generated/swiss_typography_archival.jpg" width="1376" height="768" fetchpriority="high" decoding="async" alt="四栏瑞士模块网格与活字间距规归档图版" style="aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid rgba(15, 23, 42, 0.15);">
+          </picture>
+          <figcaption class="caption">图 1 · 四栏基线模块与行宽约束实测图版（正文 65ch 黄金阅读区 vs 1040px 跨栏文献图版）。</figcaption>
+        </figure>
+    <article class="prose-section">
+      <h2>一、为什么 1280px 通栏正文会摧毁扫视回行定位</h2>
+      <p>当段落行宽超过八十五个西文字符或五十个汉字时，读者换行回扫极易串行。将正文约束在 650px 左右，同时允许归档图版扩展至 1040px，才能兼顾沉浸阅读与全局对照。</p>
+    </article>
+    <article class="prose-section" style="margin-bottom:0;">
+      <h2>二、组内紧致与章节断层的格式塔间距比值</h2>
+      <p>小标题与其紧随的首段属于同一语义单元，间距控制在 10px；独立论点章节之间则留出 64px 以上的明确呼吸带，无需套入多余的圆角卡片盒。</p>
+    </article>
+  </main>
+</body></html>

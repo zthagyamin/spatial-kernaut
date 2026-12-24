@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHRONICLE SPACE 数字建筑沉浸展 — 基础骨架简版</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #ffffff; color: #27272a; line-height: 1.65; font-family: Arial, sans-serif; }
+    header { padding: 14px clamp(18px, 4vw, 48px); background: #ffffff; display: flex; justify-content: space-between; }
+    main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(18px, 4vw, 48px) 64px; }
+    .top-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: center; margin-bottom: 56px; }
+    h1 { font-size: 21px; font-weight: 600; letter-spacing: normal; line-height: 1.42; margin: 0 0 10px; }
+    h2 { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+    p { font-size: 15px; max-width: 640px; margin: 0; }
+    .sec { max-width: 650px; margin-bottom: 56px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #e4e4e7; }
+    button { min-block-size: 34px; padding: 6px 14px; background: #e4e4e7; color: #27272a; border: none; margin-top: 12px; }
+    @media (max-width: 760px) { .top-grid { grid-template-columns: 1fr; } }
+    
+  </style>
+</head>
+<body>
+  <header><span>CHRONICLE SPACE 数字建筑沉浸展</span><span>简版视图</span></header>
+  <main>
+    <section class="top-grid">
+      <div>
+        <h1>光影廊道与几何穹顶：沿三座空间展厅推进的数字建筑展</h1>
+        <p>空间路径推进的沉浸展览：结合实时 WebGL 建筑体块舞台、展厅路径节点切换与章节导览文字，兼顾自由环视与减动效直达。</p>
+        <button type="button">查看基础说明</button>
+      </div>
+      <figure style="margin:0;" data-visual-anchor>
+        <svg width="520" height="300" viewBox="0 0 520 300" role="img" aria-label="纯几何线框示意占位图" style="width:100%;height:auto;">
+          <rect width="520" height="300" fill="#f4f4f5"/>
+          <rect x="140" y="70" width="240" height="160" fill="#e4e4e7"/>
+        </svg>
+        <figcaption style="font-size:13px;color:#52525b;margin-top:6px;">基础平面几何占位框（无真实材质细节、无三维或分幕交互）。</figcaption>
+      </figure>
+    </section>
+    <section class="sec">
+      <h2>第二展厅 · 悬挑折板采光井与声学漫反射几何</h2>
+      <p>通过三组倾角各异的清水混凝土折板将北向天光柔和导入地下展厅，观众可拖拽旋转检视折板咬合节点或点击热点读取跨度数据。</p>
+      
+    </section>
+    <section class="sec" style="margin-bottom:0;">
+      <h2>第三展厅 · 展览铭牌与结构尺度索引</h2>
+      <p>全部展厅路径同时支持滚动推进、顶部章节直达按钮与一键复位序厅视角，小屏视口自动压缩画布高度以保持导览文字同屏可读。</p>
+    </section>
+  </main>
+</body></html>

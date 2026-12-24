@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU 算力选型工作台 — 显存、带宽、单价与模型适配实时横评</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --header-bg: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0369a1;
+      --accent-fg: #ffffff;
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a:any-link, button, select, input):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 4vw, 56px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 750; font-size: 0.96rem; letter-spacing: 0.01em; }
+    .meta-note { font-size: 0.85rem; color: var(--muted); }
+
+    main { max-inline-size: 1380px; margin-inline: auto; padding: 24px clamp(16px, 4vw, 56px); }
+
+    .workbench-head { margin-block-end: 20px; }
+    h1 {
+      font-size: clamp(1.45rem, 1.1rem + 1.1vw, 1.95rem);
+      line-height: 1.24;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+    .lead { margin: 0; color: var(--muted); max-inline-size: 68ch; font-size: 0.96rem; }
+
+    /* Compact Filter & Estimation Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 14px 20px;
+      padding-block: 14px;
+      border-block: 1px solid var(--border);
+      margin-block-end: 18px;
+    }
+    .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+    select {
+      min-block-size: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+    .reset-btn {
+      min-block-size: 36px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .summary-pill {
+      margin-inline-start: auto;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* High-Density Comparison Table */
+    .table-section { margin-block-end: 40px; }
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      background: var(--surface);
+      border-top: 2px solid var(--ink);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.93rem; }
+    caption { text-align: left; font-weight: 700; padding-block: 8px; color: var(--ink); }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    thead { position: sticky; inset-block-start: 0; background: var(--header-bg); z-index: 1; }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--surface); font-weight: 700; }
+    .fit-ok { color: var(--ok); font-weight: 700; }
+    .fit-need-multi { color: var(--warn); font-weight: 600; }
+
+    @container (width < 620px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { display: none; }
+      tr { padding: 10px 12px; border-bottom: 2px solid var(--border); }
+      th, td { padding: 3px 0; border: none; }
+      td:nth-child(2)::before { content: "显存容量："; font-weight: 600; color: var(--muted); }
+      td:nth-child(3)::before { content: "显存带宽："; font-weight: 600; color: var(--muted); }
+      td:nth-child(4)::before { content: "FP16 吞吐："; font-weight: 600; color: var(--muted); }
+      td:nth-child(5)::before { content: "按需单价："; font-weight: 600; color: var(--muted); }
+      td:nth-child(6)::before { content: "百万词元成本："; font-weight: 600; color: var(--muted); }
+      td:nth-child(7)::before { content: "当前模型适配："; font-weight: 600; color: var(--muted); }
+      td:nth-child(8)::before { content: "主力适用场景："; font-weight: 600; color: var(--muted); }
+    }
+
+    /* Engineering Guidance Two-Column Footer Band */
+    .guidance-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.75fr);
+      gap: 36px;
+      padding-block-start: 24px;
+      border-top: 1px solid var(--border);
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 8px; }
+    p { max-inline-size: 64ch; margin: 0 0 10px; font-size: 0.95rem; }
+    dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.9rem; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 600; }
+
+    footer {
+      padding: 18px clamp(16px, 4vw, 56px);
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    @media (max-width: 780px) {
+      .guidance-band { grid-template-columns: 1fr; gap: 20px; }
+      .summary-pill { margin-inline-start: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">CloudGPU Bench · 云端算力实例选型小工具</span>
+    <span class="meta-note">基准口径：FP16 精度 / Batch=32 实测均值（含按需参考单价）</span>
+  </header>
+
+  <main>
+    <section class="workbench-head">
+      <h1>云端 GPU 实例价格、显存带宽与场景适配对比台</h1>
+      <p class="lead">首屏直接筛选目标模型参数规模与显存下限，自动换算每百万 Token 推理成本及单卡装不下时的多卡切分建议。</p>
+    </section>
+
+    <section class="table-section" aria-label="交互筛选与实例对比矩阵">
+      <div class="filter-bar">
+        <div class="ctrl-group">
+          <label for="model-size">目标部署模型规模（FP16 含 KV 缓存）</label>
+          <select id="model-size">
+            <option value="18">7B–8B 模型（需 ≥18 GB 显存）</option>
+            <option value="42">14B–32B 模型（需 ≥42 GB 显存）</option>
+            <option value="80" selected>70B–72B 模型（需 ≥80 GB 显存）</option>
+            <option value="140">120B 长窗口模型（需 ≥140 GB 显存）</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="min-vram">最低单卡显存过滤</label>
+          <select id="min-vram">
+            <option value="0" selected>显示全部 6 款实例</option>
+            <option value="48">仅看 ≥ 48 GB</option>
+            <option value="80">仅看 ≥ 80 GB</option>
+            <option value="140">仅看 ≥ 140 GB</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="sort-by">排序依据</label>
+          <select id="sort-by">
+            <option value="value" selected>百万词元性价比优先</option>
+            <option value="price_asc">按小时单价从低到高</option>
+            <option value="tps_desc">按吞吐速度从高到低</option>
+          </select>
+        </div>
+        <button type="button" id="reset-filters" class="reset-btn">重置条件</button>
+        <div id="filter-live-status" class="summary-pill" aria-live="polite">
+          当前匹配 6 款实例 · 70B 推荐首选：MI300X-192G / NV-H100-SXM
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="gpu-table-cap" class="table-wrapper">
+        <table>
+          <caption id="gpu-table-cap">主流云端 GPU 单卡规格与实时成本横评表</caption>
+          <thead>
+            <tr>
+              <th scope="col">实例型号</th>
+              <th scope="col">单卡显存</th>
+              <th scope="col">显存带宽</th>
+              <th scope="col">FP16 吞吐</th>
+              <th scope="col">按需单价</th>
+              <th scope="col">每百万词元成本</th>
+              <th scope="col">当前模型单卡适配</th>
+              <th scope="col">典型适用场景</th>
+            </tr>
+          </thead>
+          <tbody id="gpu-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guidance-band">
+      <div>
+        <h2>为什么推理选型不能只看按小时单价，还要看显存带宽</h2>
+        <p>大语言模型自回归解码阶段属于典型的显存带宽受限（Memory-Bandwidth Bound）负载：每生成一个词元都需要将全部权重从高带宽显存搬运至计算单元。例如 H200 的 4.8 TB/s 带宽虽然单价高于 A100，但高并发吞吐提升逾两倍，折算每百万词元实际成本反而更低。</p>
+      </div>
+      <aside aria-label="快速选型法则">
+        <h2>三条快速决策准则</h2>
+        <dl>
+          <dt>轻量生图 / 8B 测试</dt><dd>选 RTX 4090（单价最低）</dd>
+          <dt>32B 生产 / 视觉推理</dt><dd>选 L40S 48GB（PCIe 易扩容）</dd>
+          <dt>70B+ 在线高并发</dt><dd>选 H100 / H200 / MI300X</dd>
+        </dl>
+      </aside>
+    </section>
+  </main>
+
+  <footer>CloudGPU Bench · 零外部依赖本地选型工作台</footer>
+
+  <script>
+    const GPUS = [
+      { name: "RTX 4090-24G", vram: 24, bw: "1.01 TB/s", tps: 620, price: 2.4, scene: "8B 轻量推理 / SDXL 生图验证" },
+      { name: "NV-L40S-48G", vram: 48, bw: "864 GB/s", tps: 1180, price: 9.6, scene: "32B 生产服务 / 多模态视觉渲染" },
+      { name: "NV-A100-80G", vram: 80, bw: "2.04 TB/s", tps: 1640, price: 15.2, scene: "LoRA 微调 / 批量离线数据处理" },
+      { name: "NV-H100-80G-SXM", vram: 80, bw: "3.35 TB/s", tps: 2840, price: 23.5, scene: "高并发在线 API / 分布式预训练" },
+      { name: "HGX-H200-141G", vram: 141, bw: "4.80 TB/s", tps: 3920, price: 29.8, scene: "128K 超长上下文 / 大批次推理" },
+      { name: "AMD-MI300X-192G", vram: 192, bw: "5.30 TB/s", tps: 4110, price: 26.0, scene: "70B–120B 超大模型单卡免切分驻留" }
+    ];
+
+    function renderTable() {
+      const reqVram = Number(document.getElementById("model-size").value);
+      const minVram = Number(document.getElementById("min-vram").value);
+      const sortBy = document.getElementById("sort-by").value;
+
+      let rows = GPUS.filter((g) => g.vram >= minVram).map((g) => {
+        const cardsNeeded = Math.ceil(reqVram / g.vram);
+        const costPerM = ((g.price * cardsNeeded) / (g.tps * 3600)) * 1e6;
+        return { ...g, cardsNeeded, costPerM };
+      });
+
+      if (sortBy === "price_asc") rows.sort((a, b) => a.price - b.price);
+      else if (sortBy === "tps_desc") rows.sort((a, b) => b.tps - a.tps);
+      else rows.sort((a, b) => a.costPerM - b.costPerM);
+
+      const tbody = document.getElementById("gpu-tbody");
+      tbody.innerHTML = rows.map((r) => {
+        const fitText = r.cardsNeeded === 1
+          ? `<span class="fit-ok">单卡直装 (余 ${r.vram - reqVram} GB)</span>`
+          : `<span class="fit-need-multi">需 ${r.cardsNeeded} 卡张量并行</span>`;
+        return `<tr>
+          <th scope="row">${r.name}</th>
+          <td>${r.vram} GB</td>
+          <td>${r.bw}</td>
+          <td>${r.tps.toLocaleString()} tok/s</td>
+          <td>¥${r.price.toFixed(1)} /h</td>
+          <td>¥${r.costPerM.toFixed(2)} /1M tok</td>
+          <td>${fitText}</td>
+          <td>${r.scene}</td>
+        </tr>`;
+      }).join("");
+
+      const best = rows[0] ? rows[0].name : "无匹配型号";
+      document.getElementById("filter-live-status").textContent =
+        `当前显示 ${rows.length} 款实例 · 综合最优性价比：${best}`;
+    }
+
+    ["model-size", "min-vram", "sort-by"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", renderTable);
+    });
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      document.getElementById("model-size").value = "80";
+      document.getElementById("min-vram").value = "0";
+      document.getElementById("sort-by").value = "value";
+      renderTable();
+    });
+    renderTable();
+  </script>
+</body>
+</html>

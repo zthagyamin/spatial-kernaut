@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从瑞士模数网格到流体屏显：现代排版史与中英混排行长比例考</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --paper: #f6f2e9;
+      --surface: #ebe4d6;
+      --surface-hi: #fcfaf5;
+      --ink: #141312;
+      --muted: #524c44;
+      --rule: #cbc1b0;
+      --vermilion: #b91c1c;
+    }
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      background-image: radial-gradient(circle at 18% 10%, rgba(185, 28, 28, 0.045), transparent 46%);
+      color: var(--ink);
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    :where(a:any-link, button, input):focus-visible {
+      outline: 3px solid var(--vermilion);
+      outline-offset: 3px;
+    }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    .mono {
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px clamp(18px, 6vw, 88px);
+      background: var(--surface-hi);
+      border-bottom: 2px solid var(--ink);
+    }
+    .journal-id { font-weight: 800; letter-spacing: 0.1em; font-size: 0.84rem; text-transform: uppercase; }
+    .issue-tag { font-size: 0.82rem; color: var(--vermilion); font-weight: 700; letter-spacing: 0.08em; }
+
+    main { max-inline-size: 1320px; margin-inline: auto; padding: 36px clamp(18px, 6vw, 88px) 72px; }
+
+    .article-shell {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: clamp(28px, 4vw, 60px);
+      align-items: start;
+    }
+    nav.toc-rail {
+      position: sticky;
+      inset-block-start: 24px;
+      border-top: 2px solid var(--vermilion);
+      padding-block-start: 12px;
+    }
+    .toc-title { font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0 0 8px; }
+    nav.toc-rail ol { margin: 0; padding-inline-start: 18px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 4px; }
+    nav.toc-rail a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 30px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav.toc-rail a:hover { color: var(--vermilion); }
+
+    .essay-header { margin-block-end: 28px; }
+    .kicker {
+      color: var(--vermilion);
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: block;
+      margin-block-end: 8px;
+    }
+    h1 {
+      font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      font-size: clamp(2.1rem, 1.45rem + 2.1vw, 3.05rem);
+      line-height: 1.16;
+      letter-spacing: -0.024em;
+      margin: 0 0 12px;
+      max-inline-size: 23ch;
+    }
+    .standfirst {
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-inline-size: 62ch;
+      margin: 0;
+    }
+
+    figure.archival-plate {
+      margin: 0 0 56px;
+      max-inline-size: 980px;
+      background: var(--surface);
+      border-top: 2px solid var(--vermilion);
+      border-bottom: 1px solid var(--rule);
+      padding-block-end: 10px;
+    }
+    figure.archival-plate img {
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      max-block-size: 330px;
+      object-fit: cover;
+    }
+    figcaption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 8px 12px 0;
+      max-inline-size: 74ch;
+    }
+
+    section.chapter {
+      margin-block-end: 64px;
+      padding-block-start: 28px;
+      border-top: 1px solid var(--rule);
+    }
+    h2 {
+      font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.28;
+      letter-spacing: -0.016em;
+      margin: 0 0 10px;
+    }
+    p { max-inline-size: 65ch; margin: 0 0 12px; font-size: 1rem; }
+
+    .measure-sandbox {
+      max-inline-size: 960px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border-inline-start: 4px solid var(--vermilion);
+      margin-block: 22px;
+    }
+    .sandbox-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-block-end: 12px;
+    }
+    .sandbox-controls label { font-weight: 700; font-size: 0.92rem; }
+    input[type="range"] { inline-size: min(280px, 100%); min-block-size: 34px; accent-color: var(--vermilion); cursor: pointer; }
+    .measure-specimen-text {
+      background: var(--surface-hi);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--rule);
+      transition: max-inline-size 0.12s ease;
+      max-inline-size: 660px;
+    }
+    .measure-badge { font-size: 0.88rem; font-weight: 700; color: var(--vermilion); }
+
+    .table-wrapper { overflow-x: auto; max-inline-size: 940px; container-type: inline-size; margin-top: 18px; background: var(--surface-hi); border-top: 2px solid var(--ink); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-weight: 700; padding: 10px 12px 8px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
+    thead { position: sticky; inset-block-start: 0; background: var(--surface); }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--surface-hi); font-weight: 700; }
+
+    @container (width < 520px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { display: none; }
+      tr { padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+      th, td { padding: 3px 0; border: none; }
+      td:nth-child(2)::before { content: "推荐每行字数："; font-weight: 600; color: var(--muted); }
+      td:nth-child(3)::before { content: "推荐 CSS 度量："; font-weight: 600; color: var(--muted); }
+      td:nth-child(4)::before { content: "行高与段距比："; font-weight: 600; color: var(--muted); }
+    }
+
+    footer {
+      padding: 24px clamp(18px, 6vw, 88px);
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .article-shell { grid-template-columns: 1fr; gap: 22px; }
+      nav.toc-rail { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="journal-id">TYPOGRAPHIA SINICA · 版面与阅读人因专论</span>
+    <span class="issue-tag mono">ARCHIVAL MONOGRAPH NO. 07 · 1928–2026</span>
+  </header>
+
+  <main>
+    <div class="article-shell">
+      <nav class="toc-rail" aria-label="文章章节目录">
+        <p class="toc-title mono">INDEX · 章节索引</p>
+        <ol>
+          <li><a href="#ch-1928">01 · 1928 主动留白革命</a></li>
+          <li><a href="#ch-1961">02 · 1961 瑞士跨栏模数</a></li>
+          <li><a href="#ch-measure">03 · 混排行宽交互实验</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <div class="essay-header">
+          <span class="kicker mono" data-kicker>SWISS MODULAR GRID &amp; CJK SACCADE ERGONOMICS</span>
+          <h1>现代网格排版史与中英混排行长比例：为什么好版面从不把文字塞满全屏</h1>
+          <p class="standfirst">从扬·奇肖尔德的「主动留白」到米勒-布罗克曼的四栏模数母版，网格的使命从来不是给每段文字套上圆角卡片，而是用克制的阅读行宽与跨栏证据舞台引导人眼回扫。</p>
+        </div>
+
+        <figure class="archival-plate" data-visual-anchor>
+          <picture>
+            <source type="image/webp" srcset="/assets/generated/swiss_typography_archival.webp">
+            <img src="/assets/generated/swiss_typography_archival.jpg" width="1376" height="768" fetchpriority="high" decoding="sync" alt="瑞士国际主义四栏朱红基线网格母版、纯棉活版印张与黄铜字规归档俯拍">
+          </picture>
+          <figcaption>图版 I（300g 纯棉无酸纸母版与黄铜排印尺）：窄栏承载连续论证，宽幅跨栏承载比例图谱与对照数据。</figcaption>
+        </figure>
+
+        <section id="ch-1928" class="chapter">
+          <span class="kicker mono" data-kicker>CHAPTER 01 · ASYMMETRIC ACTIVE WHITESPACE</span>
+          <h2>一、1928–1961：从装饰外框走向非对称结构对齐轨</h2>
+          <p>二十世纪初以前，传统书籍普遍依赖居中对称轴与四周装饰花边维持版面稳定。1928 年扬·奇肖尔德在《新排印学》中证明：把留白主动推向版心外侧形成图底张力，无需任何多余方框即可建立锋利的信息层级。</p>
+          <p id="ch-1961">1961 年约瑟夫·米勒-布罗克曼在《平面设计中的网格系统》中进一步确立跨栏模数法则：连续正文严格锁定在 60–70 西文字符（约 36–42 汉字）的单栏舒适带内，而历史图版与工程表格则跨越两至四栏展开，形成「窄正文、宽证据」的空间节奏。</p>
+        </section>
+
+        <section id="ch-measure" class="chapter" style="margin-block-end: 24px;">
+          <span class="kicker mono" data-kicker>CHAPTER 02 · INTERACTIVE CJK MEASURE SPECIMEN</span>
+          <h2>二、中英混排的眼球回扫极限与实时行宽标尺</h2>
+          <p>阅读时眼球依靠「凝视—扫视」跳跃推进。当单行超过 50 个汉字（约 820px 以上）时，视线从行尾折返下一行行首的俯角过小，极易串行漏读；若压入过窄卡片列又会频繁打断中英术语词组。</p>
+
+          <div class="measure-sandbox" role="region" aria-labelledby="ruler-heading">
+            <div class="sandbox-controls">
+              <label id="ruler-heading" for="measure-slider">拖动标尺实测行宽：</label>
+              <input id="measure-slider" type="range" min="320" max="920" step="20" value="660">
+              <span id="measure-readout" class="measure-badge mono" aria-live="polite">660 px · 约 39 汉字（黄金舒适阅读带）</span>
+            </div>
+            <p id="specimen-para" class="measure-specimen-text">
+              在现代高分屏环境下，中文方块字与 Latin 排印术语（如 Modular Grid、x-height 与 Baseline）混排时，将行宽锁定在 620px 至 720px（即 CSS <code class="mono">60ch–70ch</code>），配合 1.68–1.75 的无单位行高，能够兼顾语义连贯性与长文阅读耐力。
+            </p>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="cjk-table-cap" class="table-wrapper">
+            <table>
+              <caption id="cjk-table-cap">中英混排不同内容角色的行宽与行高模数速查表</caption>
+              <thead>
+                <tr>
+                  <th scope="col">内容角色</th>
+                  <th scope="col">推荐每行字数</th>
+                  <th scope="col">推荐 CSS 度量</th>
+                  <th scope="col">行高与节间距比例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">沉浸长文正文</th><td class="mono">34–42 汉字 (60–72 ch)</td><td class="mono">max-inline-size: 65ch</td><td class="mono">line-height 1.72 · 段距 0.8em</td></tr>
+                <tr><th scope="row">目录边栏与图注</th><td class="mono">18–26 汉字 (32–45 ch)</td><td class="mono">220px – 340px</td><td class="mono">line-height 1.55 · 紧贴主图 8px</td></tr>
+                <tr><th scope="row">跨栏图版与表格</th><td class="mono">按列对齐不折断数值</td><td class="mono">920px – 1040px</td><td class="mono">章节间距 ≥ 组内间距 3.5 倍</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="mono">TYPOGRAPHIA SINICA · 瑞士网格史与中英混排可读性科普专论</footer>
+
+  <script>
+    const slider = document.getElementById("measure-slider");
+    const specimen = document.getElementById("specimen-para");
+    const readout = document.getElementById("measure-readout");
+
+    slider.addEventListener("input", () => {
+      const w = Number(slider.value);
+      specimen.style.maxInlineSize = w + "px";
+      const estChars = Math.round(w / 16.8);
+      let verdict = "（黄金舒适阅读带）";
+      if (w < 460) verdict = "（过窄：术语词组频繁断行）";
+      else if (w > 780) verdict = "（过宽：换行回扫易串行）";
+      readout.textContent = `${w} px · 约 ${estChars} 汉字 ${verdict}`;
+    });
+  </script>
+</body>
+</html>

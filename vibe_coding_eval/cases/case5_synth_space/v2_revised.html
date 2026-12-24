@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MONOLITH-04 — 桌面半模块化模拟合成器实时 3D 结构检视台</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #0a0e17;
+      --surface: #1d2b44;
+      --surface-hi: #30466e;
+      --ink: #f1f5f9;
+      --muted: #9fb1c9;
+      --rule: #324667;
+      --copper: #f59e0b;
+      --copper-fg: #111318;
+      --cyan: #38bdf8;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 28% 16%, rgba(56, 189, 248, 0.08), transparent 48%);
+      color: var(--ink);
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    :where(a:any-link, button, input):focus-visible {
+      outline: 3px solid var(--copper);
+      outline-offset: 2px;
+    }
+    .mono {
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    header {
+      padding: 12px clamp(16px, 4.5vw, 60px);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.1em; font-size: 0.86rem; text-transform: uppercase; }
+    .kicker {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+
+    main { max-inline-size: 1320px; margin-inline: auto; padding: 26px clamp(16px, 4.5vw, 60px) 76px; }
+
+    .spatial-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.88fr);
+      gap: clamp(22px, 3.6vw, 44px);
+      align-items: start;
+      padding-block-end: 44px;
+      border-bottom: 1px solid var(--rule);
+      margin-block-end: 56px;
+    }
+    .stage-wrap {
+      background: rgba(29, 43, 68, 0.25);
+      border-top: 2px solid var(--copper);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 0 12px;
+    }
+    canvas[data-spatial-3d] {
+      display: block;
+      inline-size: 100%;
+      block-size: min(440px, 53dvh);
+      touch-action: none;
+      cursor: grab;
+      background: #0d131f;
+    }
+    canvas[data-spatial-3d]:active { cursor: grabbing; }
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-block-start: 12px;
+    }
+    .hs-btn {
+      min-block-size: 36px;
+      padding: 6px 12px;
+      background: var(--surface-hi);
+      color: var(--ink);
+      border: 1px solid #3e4e68;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hs-btn[aria-pressed="true"] {
+      border-color: var(--copper);
+      color: var(--copper);
+    }
+    .reset-btn {
+      min-block-size: 36px;
+      padding: 6px 14px;
+      background: var(--copper);
+      color: var(--copper-fg);
+      border: none;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .explode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-block-start: 10px;
+      padding-block-start: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.85rem;
+    }
+    .explode-row input[type="range"] {
+      inline-size: min(240px, 100%);
+      min-block-size: 32px;
+      accent-color: var(--copper);
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 1.35rem + 1.9vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      margin: 8px 0 12px;
+    }
+    .lead { font-size: 0.98rem; color: var(--muted); margin: 0 0 16px; max-inline-size: 54ch; }
+    .readout-box {
+      padding: 12px 0 12px 16px;
+      background: transparent;
+      border-inline-start: 3px solid var(--copper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .readout-box strong { display: block; font-size: 1.02rem; color: var(--ink); margin-block-end: 6px; }
+    .readout-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      margin-block-start: 12px;
+      padding-block-start: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.83rem;
+    }
+    .readout-meta span { color: var(--muted); display: block; }
+    .readout-meta b { color: var(--cyan); }
+
+    .arch-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.82fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+      margin-block-end: 56px;
+      padding-block-end: 40px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .arch-specs {
+      background: transparent;
+      border-top: 2px solid var(--copper);
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .arch-specs dt { font-size: 0.8rem; color: var(--copper); font-weight: 700; letter-spacing: 0.08em; }
+    .arch-specs dd { margin: 2px 0 8px; font-size: 0.9rem; color: var(--ink); border-bottom: 1px solid var(--rule); padding-block-end: 8px; }
+    .arch-specs dd:last-child { border-bottom: none; margin-block-end: 0; padding-block-end: 0; }
+    h2 { font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem); letter-spacing: -0.016em; margin: 6px 0 10px; }
+    p { max-inline-size: 62ch; margin: 0 0 10px; color: var(--muted); font-size: 0.96rem; }
+
+    .table-wrapper { overflow-x: auto; max-inline-size: 100%; container-type: inline-size; background: rgba(29, 43, 68, 0.25); border-top: 2px solid var(--copper); border-bottom: 1px solid var(--rule); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-weight: 700; padding: 10px 12px 8px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
+    thead { position: sticky; inset-block-start: 0; background: var(--surface-hi); }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--surface); font-weight: 700; }
+
+    @container (width < 580px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { display: none; }
+      tr { padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+      th, td { padding: 3px 0; border: none; }
+      td:nth-child(2)::before { content: "材料牌号："; font-weight: 600; color: var(--muted); }
+      td:nth-child(3)::before { content: "实测尺寸公差："; font-weight: 600; color: var(--muted); }
+      td:nth-child(4)::before { content: "声学/结构作用："; font-weight: 600; color: var(--muted); }
+    }
+
+    footer {
+      padding: 20px clamp(16px, 4.5vw, 60px);
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      main { padding-inline: 14px; }
+      .spatial-workbench, .arch-band { grid-template-columns: 1fr; gap: 20px; }
+      .readout-box { padding: 12px; }
+      .readout-meta { grid-template-columns: 1fr; }
+      canvas[data-spatial-3d] { block-size: min(300px, 41dvh); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">KRAFTWERK LAB · MONOLITH-04 模块化声学硬件</span>
+    <span class="kicker mono" data-kicker>REALTIME WEBGL2 PBR STRUCTURAL INSPECTOR</span>
+  </header>
+
+  <main>
+    <section class="spatial-workbench" aria-label="三维可拖拽内部结构检视台">
+      <div class="stage-wrap" data-visual-anchor>
+        <canvas id="stage3d" data-spatial-3d data-engine="three" width="740" height="440" aria-label="MONOLITH-04 桌面模块化合成器实时 3D 模型舞台"></canvas>
+        <div class="stage-toolbar" role="toolbar" aria-label="三维部件热点与复位">
+          <button type="button" class="hs-btn" data-hotspot="knobs" aria-pressed="false">热点 01 · 滚花黄铜旋钮</button>
+          <button type="button" class="hs-btn" data-hotspot="chassis" aria-pressed="false">热点 02 · 6061 铝壳与木侧板</button>
+          <button type="button" class="hs-btn" data-hotspot="pcb" aria-pressed="false">热点 03 · 四层沉金滤波电路板</button>
+          <button type="button" id="reset-3d-btn" class="reset-btn" data-reset-view>回到总览</button>
+        </div>
+        <div class="explode-row">
+          <label for="explode-slider" class="mono">结构爆炸拆解行程：</label>
+          <input id="explode-slider" type="range" min="0" max="100" value="18">
+          <span id="explode-val" class="mono">18% 展开</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="kicker mono" data-kicker>360° ORBIT &amp; EXPLODED ASSEMBLY</span>
+        <h1>360° 拖动透视铝壳、黄铜编码器与四层沉金模拟滤波板</h1>
+        <p class="lead">直接在左侧三维舞台拖拽旋转视角，或点击旋钮、铝壳与电路板热点自动切入特写机位并展开内部结构，随时一键回到总览装配态。</p>
+        <div id="inspector-panel" class="readout-box" data-inspector-readout aria-live="polite">
+          <strong id="ro-title">当前检视：MONOLITH-04 整机总览（Overview）</strong>
+          <p id="ro-desc" style="margin:0;color:var(--ink);font-size:0.92rem;">四层机械叠装架构：顶层拉丝铝面板与 12 孔跳线矩阵、中层 6 颗 C3604 黄铜阻尼旋钮、内层 2oz 沉金梯形低通滤波板、底层 CNC 阳极氧化铝一体底壳。</p>
+          <div class="readout-meta mono">
+            <div><span>外形尺寸 / 净重</span><b id="ro-dim">320 × 198 × 46 mm · 2.18 kg</b></div>
+            <div><span>核心材质工艺</span><b id="ro-mat">6061-T6 铝 + C3604 黄铜 + 胡桃木</b></div>
+            <div><span>当前机位角度</span><b id="ro-cam">YAW +33° · PITCH +25°</b></div>
+            <div><span>机械公差基准</span><b id="ro-tol">CNC ±0.05 mm · ENIG 2oz 铜</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-band" aria-label="机械与声学分舱解析">
+      <div>
+        <span class="kicker mono" data-kicker>MECHANICAL &amp; ANALOG ISOLATION ARCHITECTURE</span>
+        <h2>为什么面板编码器、沉金滤波板与一体铝壳必须采用分舱叠装</h2>
+        <p>桌面级全模拟合成器最忌机械应力与高频数字控制噪声耦合进音频母线：MONOLITH-04 将 6 颗实心车削 C3604 黄铜编码器直接锁固于顶层 3.0mm 阳极氧化铝面板衬套，使推拧按压扭矩完全由金属机壳承受，下方四层沉金滤波板实现零应力悬浮安装。</p>
+        <p>音频通路采用物理分岛星型接地与配对晶体管梯形低通拓扑，温漂控制在 0.02%/°C 以内；底层五轴铣削 6061-T6 一体铝槽同时充当全频段法拉第电磁屏蔽笼与线性稳压电源被动散热座，配合两侧北美黑胡桃木护翼形成自然演奏倾角。</p>
+      </div>
+      <dl class="arch-specs">
+        <dt class="mono">LAYER 01 · C3604 滚花黄铜编码器</dt>
+        <dd>双滚珠轴承锁母支撑 · 恒定 18 mN·m 阻尼扭矩 · 10 万次旋转寿命</dd>
+        <dt class="mono">LAYER 02 · 24dB/oct 四层沉金滤波板</dt>
+        <dd>FR-4 TG170 基材 · 2oz 厚铜 ENIG 沉金 · 本底噪声低至 -104 dBu</dd>
+        <dt class="mono">LAYER 03 · 6061-T6 一体切削屏蔽底壳</dt>
+        <dd>3.5mm 壁厚五轴精铣 · 180 目喷砂阳极封孔 + FAS 级黑胡桃木侧翼</dd>
+      </dl>
+    </section>
+
+    <section aria-label="部件工程尺寸与材质明细表">
+      <span class="kicker mono" data-kicker>BILL OF MATERIALS &amp; DIMENSIONS</span>
+      <h2>三大核心结构件尺寸材质对照表</h2>
+      <div tabindex="0" role="region" aria-labelledby="synth-table-cap" class="table-wrapper">
+        <table>
+          <caption id="synth-table-cap">MONOLITH-04 关键结构层级尺寸、材质牌号与公差明细</caption>
+          <thead>
+            <tr>
+              <th scope="col">结构部件</th>
+              <th scope="col">材料牌号与表面处理</th>
+              <th scope="col">关键几何尺寸与公差</th>
+              <th scope="col">电气与人因工程作用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">滚花调谐旋钮阵列 (×6)</th><td class="mono">C3604 实心黄铜 · 直纹滚花钝化</td><td class="mono">Ø22.0 × 18.5 mm (±0.03 mm)</td><td>高转动惯量微调滤波截止频率，盲操刻度清晰</td></tr>
+            <tr><th scope="row">一体切削底壳与侧翼</th><td class="mono">6061-T6 铝合金 180 目喷砂阳极 + 胡桃木</td><td class="mono">320 × 198 × 38 mm (壁厚 3.5 mm)</td><td>全频段射频屏蔽与 LDO 线性电源被动导热</td></tr>
+            <tr><th scope="row">模拟滤波核心电路板</th><td class="mono">FR-4 四层沉金 (ENIG) · 2oz 厚铜</td><td class="mono">284 × 162 × 1.6 mm (星型接地)</td><td>隔离控制数字噪声，保障 -104 dBu 纯净信噪比</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">MONOLITH-04 3D INSPECTOR · 窄屏自动限高 42dvh 保障纵向滚动顺畅</footer>
+
+  <script type="module">
+    import * as THREE from "three";
+
+    const canvas = document.getElementById("stage3d");
+    const hsBtns = Array.from(document.querySelectorAll("[data-hotspot]"));
+    const resetBtn = document.getElementById("reset-3d-btn");
+    const explodeSlider = document.getElementById("explode-slider");
+    const explodeVal = document.getElementById("explode-val");
+
+    const roTitle = document.getElementById("ro-title");
+    const roDesc = document.getElementById("ro-desc");
+    const roDim = document.getElementById("ro-dim");
+    const roMat = document.getElementById("ro-mat");
+    const roCam = document.getElementById("ro-cam");
+    const roTol = document.getElementById("ro-tol");
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(canvas.clientWidth || 740, canvas.clientHeight || 440, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.38;
+
+    const scene = new THREE.Scene();
+
+    // Procedural Studio Backdrop Texture (warm key glow + 8px micro-perforated acoustic blueprint reticle)
+    function makeBackdropTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 320;
+      const g = c.getContext("2d");
+      const rad = g.createRadialGradient(256, 136, 18, 256, 160, 290);
+      rad.addColorStop(0, "#314463");
+      rad.addColorStop(0.52, "#19263b");
+      rad.addColorStop(1, "#0b111c");
+      g.fillStyle = rad;
+      g.fillRect(0, 0, 512, 320);
+      g.strokeStyle = "rgba(186, 206, 232, 0.14)";
+      g.lineWidth = 1;
+      for (let x = 8; x < 512; x += 8) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 320); g.stroke(); }
+      for (let y = 8; y < 320; y += 8) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+      g.fillStyle = "rgba(245, 158, 11, 0.22)";
+      for (let y = 16; y < 320; y += 24) {
+        for (let x = 16; x < 512; x += 24) {
+          g.fillRect(x - 1, y - 1, 2, 2);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+    scene.background = makeBackdropTexture();
+
+    // Procedural Studio Softbox Environment Map via PMREMGenerator for authentic PBR metal sheen
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x182234);
+    const softboxTop = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 14),
+      new THREE.MeshBasicMaterial({ color: 0xfff5e0, side: THREE.DoubleSide })
+    );
+    softboxTop.position.set(2, 8, 2);
+    softboxTop.rotation.x = Math.PI / 2;
+    envScene.add(softboxTop);
+    const rimStrip = new THREE.Mesh(
+      new THREE.PlaneGeometry(12, 6),
+      new THREE.MeshBasicMaterial({ color: 0x67e8f9, side: THREE.DoubleSide })
+    );
+    rimStrip.position.set(-8, 3, -5);
+    rimStrip.lookAt(0, 0, 0);
+    envScene.add(rimStrip);
+    const warmBounce = new THREE.Mesh(
+      new THREE.PlaneGeometry(10, 5),
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide })
+    );
+    warmBounce.position.set(7, 1.5, 5);
+    warmBounce.lookAt(0, 0, 0);
+    envScene.add(warmBounce);
+    scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+
+    // Procedural Brushed Metal & Knurled Brass Textures
+    function makeBrushedMetalTex(baseHex, stripeAlpha) {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      const g = c.getContext("2d");
+      g.fillStyle = baseHex;
+      g.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 2) {
+        const v = 135 + ((y * 37) % 90);
+        g.fillStyle = `rgba(${v},${v + 8},${v + 16},${stripeAlpha})`;
+        g.fillRect(0, y, 256, 1);
+      }
+      // Silkscreen panel scale ticks
+      g.strokeStyle = "rgba(226, 232, 240, 0.28)";
+      for (let x = 20; x < 240; x += 18) {
+        g.beginPath(); g.moveTo(x, 18); g.lineTo(x, 26); g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 2);
+      return tex;
+    }
+    const brushedPlateTex = makeBrushedMetalTex("#2d3c54", 0.16);
+    const knurlTex = makeBrushedMetalTex("#d98218", 0.28);
+
+    const camera = new THREE.PerspectiveCamera(30, (canvas.clientWidth || 740) / (canvas.clientHeight || 440), 0.1, 100);
+    let yaw = 0.58, pitch = 0.44, radius = 4.35;
+    let explodeAmt = 0.18;
+
+    const keyLight = new THREE.DirectionalLight(0xfff5e1, 2.8);
+    keyLight.position.set(4.8, 6.5, 4.4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.9);
+    rimLight.position.set(-5.2, 3.4, -3.8);
+    scene.add(rimLight);
+
+    const warmFill = new THREE.PointLight(0xf59e0b, 1.6, 12);
+    warmFill.position.set(1.8, 2.4, 2.6);
+    scene.add(warmFill);
+
+    scene.add(new THREE.AmbientLight(0xe2e8f0, 0.72));
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // Layer 1: Machined 6061 Aluminum Unibody Base + Heatsink Fins + Walnut Side Cheeks
+    const baseGroup = new THREE.Group();
+    const aluMat = new THREE.MeshStandardMaterial({ color: 0x4b5e7a, map: brushedPlateTex, metalness: 0.84, roughness: 0.26 });
+    const walnutMat = new THREE.MeshStandardMaterial({ color: 0x784421, metalness: 0.10, roughness: 0.54 });
+    const baseTray = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.36, 2.0), aluMat);
+    baseGroup.add(baseTray);
+    const leftCheek = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.50, 2.08), walnutMat);
+    leftCheek.position.set(-1.66, 0.05, 0);
+    const rightCheek = leftCheek.clone();
+    rightCheek.position.set(1.66, 0.05, 0);
+    baseGroup.add(leftCheek, rightCheek);
+    root.add(baseGroup);
+
+    // Layer 2: 4-Layer ENIG Gold/Emerald Analog Filter PCB + Discrete Capacitors & Toroid
+    const pcbGroup = new THREE.Group();
+    const pcbMat = new THREE.MeshStandardMaterial({ color: 0x107559, metalness: 0.42, roughness: 0.32 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.94, roughness: 0.16 });
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.72, roughness: 0.24 });
+    const pcbBoard = new THREE.Mesh(new THREE.BoxGeometry(2.86, 0.06, 1.68), pcbMat);
+    pcbGroup.add(pcbBoard);
+
+    for (let cx = -1.05; cx <= 0.65; cx += 0.34) {
+      const trace = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.075, 1.46), goldMat);
+      trace.position.set(cx, 0.012, 0);
+      pcbGroup.add(trace);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.24, 20), capMat);
+      cap.position.set(cx + 0.12, 0.14, -0.34);
+      pcbGroup.add(cap);
+    }
+    const toroid = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.06, 16, 32), goldMat);
+    toroid.rotation.x = Math.PI / 2;
+    toroid.position.set(0.95, 0.11, 0.32);
+    pcbGroup.add(toroid);
+    root.add(pcbGroup);
+
+    // Layer 3: Brushed Anodized Slate Faceplate + OLED Spectrum + LED Meter + 12 Chrome Patch Jacks + Patch Cables
+    const panelGroup = new THREE.Group();
+    const panelMat = new THREE.MeshStandardMaterial({
+      color: 0x33445e,
+      map: brushedPlateTex,
+      bumpMap: brushedPlateTex,
+      bumpScale: 0.015,
+      metalness: 0.78,
+      roughness: 0.28
+    });
+    const panelPlate = new THREE.Mesh(new THREE.BoxGeometry(3.12, 0.07, 1.92), panelMat);
+    panelGroup.add(panelPlate);
+
+    const oledMat = new THREE.MeshStandardMaterial({ color: 0x0b1220, emissive: 0x38bdf8, emissiveIntensity: 0.65, roughness: 0.15 });
+    const oled = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.085, 0.44), oledMat);
+    oled.position.set(-0.92, 0.02, -0.48);
+    panelGroup.add(oled);
+
+    for (let li = 0; li < 6; li++) {
+      const ledMat = new THREE.MeshStandardMaterial({
+        color: li >= 4 ? 0xf59e0b : 0x34d399,
+        emissive: li >= 4 ? 0xf59e0b : 0x34d399,
+        emissiveIntensity: 0.85
+      });
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.09, 0.05), ledMat);
+      led.position.set(-0.36 + li * 0.11, 0.025, -0.48);
+      panelGroup.add(led);
+    }
+
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.12 });
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 4; c++) {
+        const jack = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.12, 20), chromeMat);
+        jack.position.set(0.56 + c * 0.27, 0.065, -0.46 + r * 0.44);
+        panelGroup.add(jack);
+      }
+    }
+
+    // Two semi-modular braided patch cables arching between patchbay jacks
+    const cableCurveA = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.56, 0.12, -0.46),
+      new THREE.Vector3(0.84, 0.52, -0.12),
+      new THREE.Vector3(1.10, 0.12, 0.42),
+    ]);
+    const cableA = new THREE.Mesh(
+      new THREE.TubeGeometry(cableCurveA, 24, 0.028, 10, false),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.38, metalness: 0.25 })
+    );
+    const cableCurveB = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.83, 0.12, -0.46),
+      new THREE.Vector3(1.18, 0.44, -0.04),
+      new THREE.Vector3(1.37, 0.12, -0.02),
+    ]);
+    const cableB = new THREE.Mesh(
+      new THREE.TubeGeometry(cableCurveB, 24, 0.026, 10, false),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.38, metalness: 0.25 })
+    );
+    panelGroup.add(cableA, cableB);
+    root.add(panelGroup);
+
+    // Layer 4: 6 Turned Solid-Brass Knurled Rotary Encoders
+    const knobsGroup = new THREE.Group();
+    const brassMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      map: knurlTex,
+      bumpMap: knurlTex,
+      bumpScale: 0.022,
+      metalness: 0.90,
+      roughness: 0.20
+    });
+    const tickMat = new THREE.MeshStandardMaterial({ color: 0xfffbeb, emissive: 0xfef3c7, emissiveIntensity: 0.25, roughness: 0.25 });
+    for (let row = 0; row < 2; row++) {
+      for (let col = 0; col < 3; col++) {
+        const kx = -1.06 + col * 0.56;
+        const kz = 0.08 + row * 0.52;
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.21, 0.05, 28), chromeMat);
+        collar.position.set(kx, 0.02, kz);
+        const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.185, 0.29, 32), brassMat);
+        knob.position.set(kx, 0.15, kz);
+        const tick = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.31, 0.11), tickMat);
+        tick.position.set(kx, 0.16, kz - 0.08);
+        knobsGroup.add(collar, knob, tick);
+      }
+    }
+    root.add(knobsGroup);
+
+    const grid = new THREE.GridHelper(6.8, 20, 0x4b6387, 0x24344d);
+    grid.position.y = -0.50;
+    scene.add(grid);
+
+    function applyExplode(amount) {
+      explodeAmt = amount;
+      baseGroup.position.y = -0.22 - amount * 0.26;
+      pcbGroup.position.y = 0.04 + amount * 0.22;
+      panelGroup.position.y = 0.24 + amount * 0.58;
+      knobsGroup.position.y = 0.30 + amount * 0.90;
+      const pct = Math.round(amount * 100);
+      explodeSlider.value = String(pct);
+      explodeVal.textContent = `${pct}% 展开`;
+    }
+
+    function updateCamReadout() {
+      const degY = Math.round((yaw * 180) / Math.PI);
+      const degP = Math.round((pitch * 180) / Math.PI);
+      roCam.textContent = `YAW ${degY >= 0 ? "+" : ""}${degY}° · PITCH +${degP}°`;
+    }
+
+    function renderScene() {
+      const w = canvas.clientWidth || 740;
+      const h = canvas.clientHeight || 440;
+      if (canvas.width !== w || canvas.height !== h) {
+        renderer.setSize(w, h, false);
+        camera.aspect = w / Math.max(1, h);
+        camera.updateProjectionMatrix();
+      }
+      camera.position.set(
+        radius * Math.cos(pitch) * Math.sin(yaw),
+        radius * Math.sin(pitch) + 0.16,
+        radius * Math.cos(pitch) * Math.cos(yaw)
+      );
+      camera.lookAt(0, 0.15 + explodeAmt * 0.24, 0);
+      updateCamReadout();
+      renderer.render(scene, camera);
+    }
+
+    let dragging = false, lastX = 0, lastY = 0;
+    const onDown = (clientX, clientY) => {
+      dragging = true;
+      lastX = clientX;
+      lastY = clientY;
+    };
+    const onMove = (clientX, clientY) => {
+      if (!dragging) return;
+      yaw += (clientX - lastX) * 0.014;
+      pitch = Math.max(0.12, Math.min(1.28, pitch + (clientY - lastY) * 0.010));
+      lastX = clientX;
+      lastY = clientY;
+      renderScene();
+    };
+    canvas.addEventListener("pointerdown", (e) => onDown(e.clientX, e.clientY));
+    canvas.addEventListener("mousedown", (e) => onDown(e.clientX, e.clientY));
+    window.addEventListener("pointermove", (e) => onMove(e.clientX, e.clientY));
+    window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    window.addEventListener("resize", renderScene);
+
+    explodeSlider.addEventListener("input", () => {
+      applyExplode(Number(explodeSlider.value) / 100);
+      renderScene();
+    });
+
+    const HOTSPOTS = {
+      knobs: {
+        yaw: -0.46, pitch: 0.62, radius: 3.65, explode: 0.35,
+        title: "当前检视：热点 01 · C3604 实心滚花黄铜编码器阵列",
+        desc: "6 颗 CNC 车削直纹滚花黄铜旋钮采用面板螺母独立锁固，隔离径向按压冲击，旋转阻尼扭矩恒定 18 mN·m。",
+        dim: "Ø22.0 × 18.5 mm · 单颗净重 34 g",
+        mat: "C3604 无铅黄铜 · 抗氧化封釉",
+        tol: "同心度 ±0.03 mm · 10 万次寿命"
+      },
+      chassis: {
+        yaw: 0.92, pitch: 0.30, radius: 4.05, explode: 0.28,
+        title: "当前检视：热点 02 · 6061-T6 一体铝壳与黑胡桃木侧翼",
+        desc: "五轴铣削一体铝合金底壳提供完整法拉第电磁屏蔽腔，两侧榫接北美黑胡桃木实木护翼，兼顾散热与温润触感。",
+        dim: "320 × 198 × 38 mm · 底壁厚 3.5 mm",
+        mat: "6061-T6 喷砂阳极铝 + FAS 级胡桃木",
+        tol: "平面度 ±0.05 mm · 180 目阳极封孔"
+      },
+      pcb: {
+        yaw: 0.32, pitch: 0.84, radius: 3.95, explode: 0.88,
+        title: "当前检视：热点 03 · 四层 2oz 沉金纯模拟梯形滤波板",
+        desc: "顶层面板自动抬升展开，露出内部绿色四层沉金滤波母版、配对晶体管梯形阵列与环形扼流电感，信噪比达 -104 dBu。",
+        dim: "284 × 162 × 1.6 mm · 四层独立地平面",
+        mat: "FR-4 TG170 基材 · ENIG 2oz 沉金",
+        tol: "配对温漂 <0.02%/°C · 星型模拟供电"
+      }
+    };
+
+    hsBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.hotspot;
+        const cfg = HOTSPOTS[key];
+        if (!cfg) return;
+        yaw = cfg.yaw; pitch = cfg.pitch; radius = cfg.radius;
+        applyExplode(cfg.explode);
+        hsBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        roTitle.textContent = cfg.title;
+        roDesc.textContent = cfg.desc;
+        roDim.textContent = cfg.dim;
+        roMat.textContent = cfg.mat;
+        roTol.textContent = cfg.tol;
+        renderScene();
+      });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      yaw = 0.58; pitch = 0.44; radius = 4.35;
+      applyExplode(0.18);
+      hsBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      roTitle.textContent = "当前检视：MONOLITH-04 整机总览（Overview）";
+      roDesc.textContent = "视角与拆解行程已一键复位至整机总览态：四层机械叠装紧凑闭合，可继续 360° 自由拖拽或点击任一热点微距检视。";
+      roDim.textContent = "320 × 198 × 46 mm · 2.18 kg";
+      roMat.textContent = "6061-T6 铝 + C3604 黄铜 + 胡桃木";
+      roTol.textContent = "CNC ±0.05 mm · ENIG 2oz 铜";
+      renderScene();
+    });
+
+    applyExplode(0.18);
+    renderScene();
+    document.body.dataset.threeReady = "true";
+  </script>
+</body>
+</html>

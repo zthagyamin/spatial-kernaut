@@ -1,0 +1,151 @@
+{
+  "verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个展示独立手冲咖啡器具工坊的网页，让大家看清黄铜与胡桃木器具工艺并选购三款滤杯",
+    "context_vector": [
+      0.1496,
+      0.6416,
+      0.96,
+      0.4173,
+      0.0653,
+      0.0266
+    ],
+    "matched_archetype": "SCN-08",
+    "archetype_name_zh": "以物件事实建立判断的高转化质感产品详情",
+    "route": "brand-editorial",
+    "nearest_archetypes": [
+      [
+        "SCN-08",
+        0.2927
+      ],
+      [
+        "SCN-06",
+        0.4998
+      ],
+      [
+        "SCN-07",
+        0.6741
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": true,
+    "no_horizontal_overflow_320": true,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": true
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.9335,
+    "posterior_std": 0.0582,
+    "effective_adequacy_score": 0.9335,
+    "exemplar_kernel_similarity": 0.9423,
+    "v1_plain_skeleton_similarity": 0.5571,
+    "ai_box_slop_similarity": 0.2943,
+    "craft_over_slop_margin": 0.648,
+    "craft_over_v1_plain_margin": 0.3852
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.1176,
+    "box_card_enclosure_rate": 0,
+    "first_fold_unit_integrity": 1,
+    "figure_ground_openness": 0.6395,
+    "prose_measure_ratio": 0.3947,
+    "multi_width_differentiation": 0.5476,
+    "typographic_hierarchy_span": 0.8888,
+    "section_rhythm_diversity": 0.57,
+    "axis_alignment_coherence": 0.8667,
+    "media_caption_coupling": 0.97,
+    "parallel_comparison_density": 0.7,
+    "mobile_reflow_integrity": 1
+  },
+  "craft_features": {
+    "media_surface_richness": 0.831,
+    "tonal_chromatic_tension": 1.0,
+    "display_typographic_confidence": 1.0,
+    "surface_depth_craft": 0.759,
+    "motion_choreography_integrity": 0.26,
+    "spatial_3d_coherence": 0.04
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 8,
+    "median_inter_gap_px": 60,
+    "median_prose_width_px": 568.3,
+    "h1_font_px": 52,
+    "top_band_count": 3,
+    "box_card_count": 1,
+    "content_leaf_count": 7,
+    "p90_contrast_ratio": 17.71,
+    "tracked_kicker_count": 4,
+    "directional_hairline_count": 8,
+    "surface_luminance_tiers": 3,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 390,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 16,
+      "min_prose_width_px": 351,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 16,
+      "min_prose_width_px": 284,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "pixel_purple_slop_penalty": 0.0
+  },
+  "actionable_revisions": [
+    {
+      "priority": "P2_REFINEMENT",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "intra_inter_gap_ratio",
+      "label_zh": "组内/组间留白对比度 (g0)",
+      "expected_adequacy_gain": 0.015,
+      "current_value": 0.1176,
+      "counterfactual_target": 0.24,
+      "where": "章节容器与内部标题-段落栈",
+      "against_goal": "服务于「以物件事实建立判断的高转化质感产品详情（SCN-08 · brand-editorial）」的核心用户任务，建立一眼可辨的格式塔（Gestalt）语义分组",
+      "change_relation": "当前组内间距（约 8px）与组间间距（约 60px）过近（比值 0.12 -> 目标 0.24）。请将小标题与紧随段落/图注的组内间距收紧至 8–12px，同时将大章节之间的 margin-block-end 拉开至 48–76px（至少达到组内间距 3 倍以上）。"
+    }
+  ],
+  "preserve_constraints": [
+    "保留 卡片边框套壳率 (g1)（当前 0.00，处于健康区间 [0.00, 0.34]）",
+    "保留 首屏核心单元完整到达度 (g2)（当前 1.00，处于健康区间 [0.74, 1.00]）",
+    "保留 图底留白开放度 (g3)（当前 0.64，处于健康区间 [0.38, 0.72]）",
+    "保留 连续正文行宽比例 (g4)（当前 0.39，处于健康区间 [0.34, 0.56]）",
+    "保留 多内容角色宽度分层 (g5)（当前 0.55，处于健康区间 [0.26, 0.72]）",
+    "保留 字号与字重层级跨度 (g6)（当前 0.89，处于健康区间 [0.52, 0.92]）",
+    "保留 章节结构与密度节奏变化 (g7)（当前 0.57，处于健康区间 [0.26, 0.94]）",
+    "保留 纵向对齐轴一致性 (g8)（当前 0.87，处于健康区间 [0.74, 1.00]）"
+  ],
+  "sibling_structural_diversity": [
+    {
+      "sibling_id": "sibling_0_v0_naive",
+      "kernel_similarity": 0.1952,
+      "structural_distance": 1.2687,
+      "status": "GENUINELY_DISTINCT_DESIGN"
+    },
+    {
+      "sibling_id": "sibling_1_v1_revised",
+      "kernel_similarity": 0.7611,
+      "structural_distance": 0.6912,
+      "status": "GENUINELY_DISTINCT_DESIGN"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "verdict": "NEEDS_SPATIAL_AND_CRAFT_REVISION",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个对比不同云端 GPU 实例价格、显存和适用场景的选型小工具",
+    "context_vector": [
+      0.1496,
+      0.9397,
+      0.1024,
+      0.7337,
+      0.0653,
+      0.0266
+    ],
+    "matched_archetype": "SCN-04",
+    "archetype_name_zh": "精密紧凑的高对比参数对比与工作台",
+    "route": "functional-reading",
+    "nearest_archetypes": [
+      [
+        "SCN-04",
+        0.0812
+      ],
+      [
+        "SCN-05",
+        0.6784
+      ],
+      [
+        "SCN-01",
+        0.7962
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": true,
+    "no_horizontal_overflow_320": true,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": true
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.8796,
+    "posterior_std": 0.0968,
+    "effective_adequacy_score": 0.8796,
+    "exemplar_kernel_similarity": 0.9244,
+    "v1_plain_skeleton_similarity": 0.7091,
+    "ai_box_slop_similarity": 0.3865,
+    "craft_over_slop_margin": 0.5378,
+    "craft_over_v1_plain_margin": 0.2153
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.1628,
+    "box_card_enclosure_rate": 0,
+    "first_fold_unit_integrity": 1,
+    "figure_ground_openness": 0.5833,
+    "prose_measure_ratio": 0.3962,
+    "multi_width_differentiation": 0.5836,
+    "typographic_hierarchy_span": 0.6031,
+    "section_rhythm_diversity": 0.813,
+    "axis_alignment_coherence": 0.8333,
+    "media_caption_coupling": 0.94,
+    "parallel_comparison_density": 1,
+    "mobile_reflow_integrity": 1
+  },
+  "craft_features": {
+    "media_surface_richness": 0.12,
+    "tonal_chromatic_tension": 1.0,
+    "display_typographic_confidence": 0.5387,
+    "surface_depth_craft": 0.669,
+    "motion_choreography_integrity": 0.26,
+    "spatial_3d_coherence": 0.04
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 7,
+    "median_inter_gap_px": 36,
+    "median_prose_width_px": 570.5,
+    "h1_font_px": 31.2,
+    "top_band_count": 3,
+    "box_card_count": 0,
+    "content_leaf_count": 8,
+    "p90_contrast_ratio": 17.85,
+    "tracked_kicker_count": 0,
+    "directional_hairline_count": 5,
+    "surface_luminance_tiers": 2,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 390,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 15.28,
+      "min_prose_width_px": 358,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 15.28,
+      "min_prose_width_px": 288,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 1,
+      "overflow_offenders": []
+    },
+    "pixel_purple_slop_penalty": 0.0
+  },
+  "actionable_revisions": [
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "display_typographic_confidence",
+      "label_zh": "展示级排印尺度与字距自信度 (p2)",
+      "expected_adequacy_gain": 0.0456,
+      "current_value": 0.5387,
+      "counterfactual_target": 0.96,
+      "where": "h1 主标题字距/字号、章节眉题（eyebrow kicker）与数值字体配对",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，赋予页面编辑级/工程级排印控制力与字体声音区分",
+      "change_relation": "当前排印自信度仅 0.54（目标 0.96）。请为展示级 `h1` 设置紧凑负字距（`letter-spacing: -0.02em ~ -0.03em`）与果断字重，章节上方配置大写宽字距眉题（`letter-spacing: 0.10em+`），建立衬线标题/无衬线正文/等宽工程数值（`font-variant-numeric: tabular-nums`）的清晰角色分工。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "figure_ground_openness",
+      "label_zh": "图底留白开放度 (g3)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.5833,
+      "counterfactual_target": 0.2,
+      "where": "main 页面级版心与主要区块留白带",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，匹配该路线所需的图底疏密张力",
+      "change_relation": "当前图底开放度为 0.58，该任务理想区间在 0.20 附近（需收紧冗余空旷留白、提高首屏有效信息密度）。参数对比与行动工作台不宜做成空旷海报，请压缩头部上下留白并将对比矩阵/操作台上移。"
+    },
+    {
+      "priority": "P2_REFINEMENT",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "surface_depth_craft",
+      "label_zh": "去卡片化表面层次与细线质感 (p3)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.669,
+      "counterfactual_target": 0.72,
+      "where": "区块边界、粘性表头、数据读数条与材质表面分层",
+      "against_goal": "服务于「精密紧凑的高对比参数对比与工作台（SCN-04 · functional-reading）」的核心用户任务，用建筑感细分割线与分阶亮度层取代圆角阴影盒子",
+      "change_relation": "当前表面层次工艺得分为 0.67（目标 0.72）。请用 1px 单向细线（`border-top` / `border-bottom`）、底色与次级托盘的微差明度阶梯以及克制的局部高光，替代四面封闭的厚重圆角阴影卡片。"
+    }
+  ],
+  "preserve_constraints": [
+    "保留 组内/组间留白对比度 (g0)（当前 0.16，处于健康区间 [0.15, 0.40]）",
+    "保留 卡片边框套壳率 (g1)（当前 0.00，处于健康区间 [0.00, 0.42]）",
+    "保留 首屏核心单元完整到达度 (g2)（当前 1.00，处于健康区间 [0.78, 1.00]）",
+    "保留 连续正文行宽比例 (g4)（当前 0.40，处于健康区间 [0.34, 0.66]）",
+    "保留 多内容角色宽度分层 (g5)（当前 0.58，处于健康区间 [0.22, 0.68]）",
+    "保留 字号与字重层级跨度 (g6)（当前 0.60，处于健康区间 [0.34, 0.74]）",
+    "保留 章节结构与密度节奏变化 (g7)（当前 0.81，处于健康区间 [0.18, 0.92]）",
+    "保留 纵向对齐轴一致性 (g8)（当前 0.83，处于健康区间 [0.80, 1.00]）"
+  ],
+  "sibling_structural_diversity": []
+}

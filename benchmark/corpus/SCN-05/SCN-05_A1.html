@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY RHYTHM 今日节律 — 周四专注行动单：上午先清空三项阻塞评审，下午留白深度研发</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #f7f4ee; color: #1c2421; line-height: 1.68; }
+    header { border-bottom: 1px solid rgba(28, 36, 33, 0.14); background: #efe9dd; padding: 14px clamp(18px, 4vw, 48px); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.03em; }
+    .kicker { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #2c5e4f; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; }
+    .eyebrow-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #e4dccb; color: #2c5e4f; border: 1px solid rgba(28, 36, 33, 0.14); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; }
+    main { max-width: 1140px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) 72px; }
+    .lead-band { max-width: 670px; margin-bottom: 34px; }
+    h1 { font-family: "Songti SC", "Noto Serif SC", Georgia, serif; font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.35rem); line-height: 1.16; letter-spacing: 0.01em; margin: 10px 0 12px; font-weight: 750; text-wrap: balance; }
+    .lead { font-size: 1.04rem; color: #4d5853; margin: 0; text-wrap: pretty; }
+    .wide-artifact { margin: 0 0 56px; background: #efe9dd; border: 1px solid rgba(28, 36, 33, 0.14); border-radius: 16px; padding: clamp(18px, 2.8vw, 28px); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .caption { font-size: 0.85rem; color: #4d5853; margin-top: 10px; }
+    .prose-section { max-width: 650px; margin-bottom: 58px; padding-top: 18px; border-top: 1px solid rgba(28, 36, 33, 0.14); }
+    .prose-section h2 { font-size: clamp(1.22rem, 1rem + 0.9vw, 1.48rem); line-height: 1.28; letter-spacing: 0.005em; margin: 0 0 10px; text-wrap: balance; }
+    .prose-section p { font-size: 1rem; margin: 0; text-wrap: pretty; }
+    .toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(28, 36, 33, 0.14); }
+    select, input[type="text"], input[type="number"] { min-block-size: 36px; padding: 6px 12px; background: #f7f4ee; color: #1c2421; border: 1px solid rgba(28, 36, 33, 0.14); border-radius: 10px; font-size: 0.92rem; }
+    .btn-primary { min-block-size: 36px; padding: 8px 18px; background: #2c5e4f; color: #ffffff; border: none; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .btn-ghost { min-block-size: 36px; padding: 8px 18px; background: transparent; color: #1c2421; border: 1px solid rgba(28, 36, 33, 0.14); border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .action-panel { max-width: 760px; margin-bottom: 56px; background: #efe9dd; border: 1px solid rgba(28, 36, 33, 0.14); border-radius: 16px; padding: 8px 22px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .action-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(28, 36, 33, 0.14); flex-wrap: wrap; }
+    .meta { font-size: 0.86rem; color: #4d5853; display: block; margin-top: 3px; }
+    .lab-grid, .form-split { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.35fr); gap: 24px; align-items: start; }
+    .clean-form { display: grid; gap: 12px; }
+    .clean-form label { display: grid; gap: 5px; font-size: 0.9rem; font-weight: 600; }
+    .check-rail { padding: 14px 16px; background: #e4dccb; border-radius: 12px; border: 1px solid rgba(28, 36, 33, 0.14); }
+    
+    .table-region { container-type: inline-size; inline-size: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-size: 0.84rem; letter-spacing: 0.02em; color: #4d5853; padding-bottom: 10px; font-weight: 600; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(28, 36, 33, 0.14); text-align: left; }
+    th { font-weight: 600; background: #efe9dd; position: sticky; top: 0; }
+    @container (max-width: 600px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      tr { padding: 12px 0; border-bottom: 1px solid rgba(28, 36, 33, 0.14); }
+      td { border: none; padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
+      td::before { content: attr(data-label); font-weight: 600; color: #4d5853; }
+    }
+    
+    @media (max-width: 760px) {
+      .lab-grid, .form-split { grid-template-columns: 1fr; }
+      .check-rail { padding: 14px 16px; }
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">DAY RHYTHM 今日节律</span>
+    <span class="eyebrow-pill">今日专注节律 · 周四行动单</span>
+  </header>
+  <main>
+    <section class="lead-band">
+      <span class="eyebrow-pill">今日专注节律 · 周四行动单</span>
+      <h1>周四专注行动单：上午先清空三项阻塞评审，下午留白深度研发</h1>
+      <p class="lead">行动工具打开一秒内即可确认今日首要推进项、预计分钟数与一步勾选入口，用克制的色阶层次替代弹窗噪音。</p>
+    </section>
+    
+        <section class="action-panel" aria-label="今日首要行动队列">
+          <div class="action-row">
+            <div><span class="eyebrow-pill">优先推进 · 预计 45 分钟</span><strong style="display:block;margin-top:4px;">完成核心支付网关幂等锁代码评审</strong><span class="meta">阻塞下游预发联调 · PR #418</span></div>
+            <button type="button" class="btn-primary">标记完成</button>
+          </div>
+          <div class="action-row">
+            <div><span class="eyebrow-pill">次席事项 · 预计 30 分钟</span><strong style="display:block;margin-top:4px;">核对十一月算力预算峰值与自动缩容阈值</strong><span class="meta">财务双周例会输入 · 含只读快照</span></div>
+            <button type="button" class="btn-ghost">开始计时</button>
+          </div>
+          <div class="action-row" style="border-bottom:none;">
+            <div><span class="eyebrow-pill">常规核对 · 预计 25 分钟</span><strong style="display:block;margin-top:4px;">归档移动端 320px 视口回归截图回执</strong><span class="meta">质量门禁必检项</span></div>
+            <button type="button" class="btn-ghost">查看清单</button>
+          </div>
+        </section>
+    <article class="prose-section">
+      <h2>当前时段核心推进（09:30 – 12:00）</h2>
+      <p>每项行动明确展示产出物、上游依赖与预计耗时，点击完成后原地更新进度读数，绝不弹出打断心流的浮层。</p>
+    </article>
+    <article class="prose-section" style="margin-bottom:0;">
+      <h2>下午缓冲与延后观察池</h2>
+      <p>尚未确定截止节点的探索议题收纳于低对比次级区块，防止与今日硬性交付承诺混排造成视觉焦虑。</p>
+    </article>
+  </main>
+</body></html>

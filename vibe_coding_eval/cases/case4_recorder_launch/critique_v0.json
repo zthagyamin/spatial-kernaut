@@ -1,0 +1,256 @@
+{
+  "verdict": "NEEDS_HARD_FIX_AND_STRUCTURAL_REVISION",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个新款钛金属便携录音机的发布专题页，随着滚动分幕展示双麦克风声学结构、动态降噪波形和实录样音试听",
+    "context_vector": [
+      0.1496,
+      0.1263,
+      0.8448,
+      0.3681,
+      0.96,
+      0.0266
+    ],
+    "matched_archetype": "SCN-09",
+    "archetype_name_zh": "镜头与文字共同工作的分幕发布专题",
+    "route": "video-motion",
+    "nearest_archetypes": [
+      [
+        "SCN-09",
+        0.2862
+      ],
+      [
+        "SCN-06",
+        0.645
+      ],
+      [
+        "SCN-07",
+        0.7612
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": false,
+    "no_horizontal_overflow_320": false,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": false
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.314,
+    "posterior_std": 0.2092,
+    "effective_adequacy_score": 0.1727,
+    "exemplar_kernel_similarity": 0.2062,
+    "v1_plain_skeleton_similarity": 0.3588,
+    "ai_box_slop_similarity": 0.7018,
+    "craft_over_slop_margin": -0.4956,
+    "craft_over_v1_plain_margin": -0.1526
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.4737,
+    "box_card_enclosure_rate": 1,
+    "first_fold_unit_integrity": 0.73,
+    "figure_ground_openness": 0.9005,
+    "prose_measure_ratio": 0.4444,
+    "multi_width_differentiation": 0,
+    "typographic_hierarchy_span": 0.3988,
+    "section_rhythm_diversity": 0,
+    "axis_alignment_coherence": 1,
+    "media_caption_coupling": 0.86,
+    "parallel_comparison_density": 0,
+    "mobile_reflow_integrity": 0.28
+  },
+  "craft_features": {
+    "media_surface_richness": 0.12,
+    "tonal_chromatic_tension": 0.149,
+    "display_typographic_confidence": 0.2105,
+    "surface_depth_craft": 0.0,
+    "motion_choreography_integrity": 0.26,
+    "spatial_3d_coherence": 0.04
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 18,
+    "median_inter_gap_px": 20,
+    "median_prose_width_px": 640,
+    "h1_font_px": 22,
+    "top_band_count": 3,
+    "box_card_count": 3,
+    "content_leaf_count": 6,
+    "p90_contrast_ratio": 17.85,
+    "tracked_kicker_count": 0,
+    "directional_hairline_count": 0,
+    "surface_luminance_tiers": 2,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 1365,
+      "overflow_px": 973,
+      "no_horizontal_overflow": false,
+      "median_body_font_px": 15,
+      "min_prose_width_px": 393,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 0.28,
+      "overflow_offenders": [
+        {
+          "selector": "div.card",
+          "right_px": 455,
+          "viewport_px": 390
+        },
+        {
+          "selector": "h2",
+          "right_px": 434,
+          "viewport_px": 390
+        },
+        {
+          "selector": "p",
+          "right_px": 434,
+          "viewport_px": 390
+        },
+        {
+          "selector": "div.card",
+          "right_px": 910,
+          "viewport_px": 390
+        },
+        {
+          "selector": "h2",
+          "right_px": 889,
+          "viewport_px": 390
+        },
+        {
+          "selector": "p",
+          "right_px": 889,
+          "viewport_px": 390
+        }
+      ]
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 1365,
+      "overflow_px": 1043,
+      "no_horizontal_overflow": false,
+      "median_body_font_px": 15,
+      "min_prose_width_px": 393,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0,
+      "score": 0.28,
+      "overflow_offenders": [
+        {
+          "selector": "div.card",
+          "right_px": 455,
+          "viewport_px": 320
+        },
+        {
+          "selector": "h2",
+          "right_px": 434,
+          "viewport_px": 320
+        },
+        {
+          "selector": "p",
+          "right_px": 434,
+          "viewport_px": 320
+        },
+        {
+          "selector": "div.card",
+          "right_px": 910,
+          "viewport_px": 320
+        },
+        {
+          "selector": "h2",
+          "right_px": 889,
+          "viewport_px": 320
+        },
+        {
+          "selector": "p",
+          "right_px": 889,
+          "viewport_px": 320
+        }
+      ]
+    },
+    "pixel_purple_slop_penalty": 0.55
+  },
+  "actionable_revisions": [
+    {
+      "priority": "P0_HARD_USABILITY_BLOCKER",
+      "dimension_group": "hard_floor",
+      "coordinate": "hard_usability_floor",
+      "label_zh": "硬性可用性、对比度与多视口/无障碍安全基线",
+      "expected_adequacy_gain": 0.1413,
+      "current_value": 0.0,
+      "counterfactual_target": 1.0,
+      "where": "div.card(right=455px), h2(right=434px), p(right=434px), div.card(right=910px)",
+      "against_goal": "保障「镜头与文字共同工作的分幕发布专题」在桌面与手机端的真实可用性与无障碍底线",
+      "change_relation": "未通过硬性检查：no_horizontal_overflow_390, no_horizontal_overflow_320。必须先消除横向滚动溢出、低对比度文字、小于 24px 的触控目标、未静音自动播放或减弱动态模式故障，禁止用整页缩放或 `overflow: hidden` 掩盖问题。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "media_surface_richness",
+      "label_zh": "视觉媒材与像素微纹理丰富度 (p0)",
+      "expected_adequacy_gain": 0.0947,
+      "current_value": 0.12,
+      "counterfactual_target": 0.96,
+      "where": "首屏主视觉 <picture>/<img>、程序化声学 <canvas> 或 PBR 3D 舞台",
+      "against_goal": "服务于「镜头与文字共同工作的分幕发布专题（SCN-09 · video-motion）」的核心用户任务，用真实光影材质证据取代简陋几何占位块（R06-ADV-AS-05）",
+      "change_relation": "当前视觉媒材丰富度仅 0.12（像素熵 0.00 bits，目标 0.96）。请将纯色块或单薄线框 `<svg>` 升级为具定向光影与材质肌理的 `<picture>` 实拍级图像（`.webp` + `.jpg` 回退，首屏图加 `fetchpriority=\"high\"` 与明确宽高比，勿混用 `loading=\"lazy\"`）、高密度程序化波形画布或真实 Three.js PBR 金属/木作几何。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "box_card_enclosure_rate",
+      "label_zh": "卡片边框套壳率 (g1)",
+      "expected_adequacy_gain": 0.0703,
+      "current_value": 1.0,
+      "counterfactual_target": 0.04,
+      "where": "div.card, div.card, div.card",
+      "against_goal": "服务于「镜头与文字共同工作的分幕发布专题（SCN-09 · video-motion）」的核心用户任务，避免均质 AI 卡片盒子割裂阅读与观看动线",
+      "change_relation": "当前卡片套壳率高达 1.00（目标约为 0.04）。请拆掉非交互容器的四周边框、圆角背景与均质阴影，改用顶部/底部 1px 单向细分割线与分阶表面留白承载内容，仅对真实交互控件或语义表格保留边界。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "surface_depth_craft",
+      "label_zh": "去卡片化表面层次与细线质感 (p3)",
+      "expected_adequacy_gain": 0.022,
+      "current_value": 0.0,
+      "counterfactual_target": 0.96,
+      "where": "区块边界、粘性表头、数据读数条与材质表面分层",
+      "against_goal": "服务于「镜头与文字共同工作的分幕发布专题（SCN-09 · video-motion）」的核心用户任务，用建筑感细分割线与分阶亮度层取代圆角阴影盒子",
+      "change_relation": "当前表面层次工艺得分为 0.00（目标 0.96）。请用 1px 单向细线（`border-top` / `border-bottom`）、底色与次级托盘的微差明度阶梯以及克制的局部高光，替代四面封闭的厚重圆角阴影卡片。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "craft_motion_3d",
+      "coordinate": "tonal_chromatic_tension",
+      "label_zh": "明暗对比与色彩焦点张力 (p1)",
+      "expected_adequacy_gain": 0.0125,
+      "current_value": 0.149,
+      "counterfactual_target": 0.96,
+      "where": ":root 色彩令牌、表面明暗层级与主行动焦点色",
+      "against_goal": "服务于「镜头与文字共同工作的分幕发布专题（SCN-09 · video-motion）」的核心用户任务，建立有立场的高对比明暗层次与克制焦点色张力",
+      "change_relation": "当前色调与焦点张力仅 0.15（目标 0.96）。请移除廉价蓝紫渐变（`#6366f1 -> #8b5cf6`），采用明确的暖石材/棉纸配深胡桃墨色或高对比黑曜石板岩三阶底色，遵循 60-30-10 法则仅在关键状态/数据条/主按钮使用高辨识度焦点色（正文对比度 >= 4.5:1，控件边界 >= 3:1，且状态绝不仅靠颜色区分）。"
+    },
+    {
+      "priority": "P1_HIGH_LEVERAGE",
+      "dimension_group": "spatial_skeleton",
+      "coordinate": "intra_inter_gap_ratio",
+      "label_zh": "组内/组间留白对比度 (g0)",
+      "expected_adequacy_gain": 0.008,
+      "current_value": 0.4737,
+      "counterfactual_target": 0.12,
+      "where": "章节容器与内部标题-段落栈",
+      "against_goal": "服务于「镜头与文字共同工作的分幕发布专题（SCN-09 · video-motion）」的核心用户任务，建立一眼可辨的格式塔（Gestalt）语义分组",
+      "change_relation": "当前组内间距（约 18px）与组间间距（约 20px）过近（比值 0.47 -> 目标 0.12）。请将小标题与紧随段落/图注的组内间距收紧至 8–12px，同时将大章节之间的 margin-block-end 拉开至 48–76px（至少达到组内间距 3 倍以上）。"
+    }
+  ],
+  "preserve_constraints": [
+    "保留 连续正文行宽比例 (g4)（当前 0.44，处于健康区间 [0.32, 0.56]）",
+    "保留 纵向对齐轴一致性 (g8)（当前 1.00，处于健康区间 [0.72, 1.00]）",
+    "保留 视觉锚点与图注/控件耦合度 (g9)（当前 0.86，处于健康区间 [0.80, 1.00]）",
+    "保留 实时 3D 空间交互与热点回位完整度 (p5)（当前 0.04，处于健康区间 [0.00, 0.42]）"
+  ],
+  "sibling_structural_diversity": []
+}

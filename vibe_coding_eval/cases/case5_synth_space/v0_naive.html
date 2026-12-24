@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桌面模块化合成器展示</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: sans-serif; background: #f1f5f9; color: #0f172a; }
+    .top-banner { height: 780px; background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; padding: 48px; text-align: center; }
+    .top-banner h1 { font-size: 22px; margin: 0 0 20px; }
+    main { padding: 20px; max-width: 1380px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(3, 440px); gap: 20px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .card h2 { font-size: 18px; margin: 0 0 18px; }
+    .card p { font-size: 15px; margin: 0 0 18px; }
+  </style>
+</head>
+<body>
+  <div class="top-banner">
+    <h1>桌面模块化合成器结构展示页</h1>
+    <p>全铝合金外壳、黄铜旋钮与专业模拟电路板打造纯正模拟之声</p>
+    <svg width="520" height="360" viewBox="0 0 520 360"><rect width="520" height="360" fill="rgba(255,255,255,0.2)" rx="18"/></svg>
+  </div>
+  <main>
+    <div class="grid">
+      <div class="card"><h2>铝合金外壳</h2><p>一体成型机身，坚固耐用，散热优异。</p></div>
+      <div class="card"><h2>精密旋钮</h2><p>金属滚花手感顺滑，调节滤波频率更精准。</p></div>
+      <div class="card"><h2>模拟电路板</h2><p>高品质四层电路板设计，声音温暖厚实。</p></div>
+    </div>
+  </main>
+</body>
+</html>

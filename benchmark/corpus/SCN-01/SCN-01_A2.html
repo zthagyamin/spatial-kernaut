@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>市政科研基金申报系统 — 青年实验室设备更新补贴申请与要件核验</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    svg, img, canvas { display: block; max-inline-size: 100%; }
+    img { block-size: auto; }
+    
+    body { background: #f4f6f8; color: #0f172a; line-height: 1.68; }
+    header { border-bottom: 1px solid rgba(15, 23, 42, 0.15); background: #e8edf2; padding: 14px clamp(18px, 4vw, 48px); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.03em; }
+    .kicker { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #0f766e; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; }
+    .eyebrow-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #dde5ec; color: #0f766e; border: 1px solid rgba(15, 23, 42, 0.15); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; }
+    main { max-width: 1140px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) 72px; }
+    .lead-band { max-width: 740px; margin-bottom: 34px; }
+    h1 { font-family: "Inter", "PingFang SC", system-ui, sans-serif; font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.35rem); line-height: 1.16; letter-spacing: -0.024em; margin: 10px 0 12px; font-weight: 750; text-wrap: balance; }
+    .lead { font-size: 1.04rem; color: #475569; margin: 0; text-wrap: pretty; }
+    .wide-artifact { margin: 0 0 56px; background: #e8edf2; border-top: 2px solid #0f172a; border-bottom: 1px solid rgba(15, 23, 42, 0.15); padding: clamp(16px, 2.6vw, 26px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+    .caption { font-size: 0.85rem; color: #475569; margin-top: 10px; }
+    .prose-section { max-width: 650px; margin-bottom: 58px; padding-top: 18px; border-top: 1px solid rgba(15, 23, 42, 0.15); }
+    .prose-section h2 { font-size: clamp(1.22rem, 1rem + 0.9vw, 1.48rem); line-height: 1.28; letter-spacing: -0.015em; margin: 0 0 10px; text-wrap: balance; }
+    .prose-section p { font-size: 1rem; margin: 0; text-wrap: pretty; }
+    .toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(15, 23, 42, 0.15); }
+    select, input[type="text"], input[type="number"] { min-block-size: 36px; padding: 6px 12px; background: #f4f6f8; color: #0f172a; border: 1px solid rgba(15, 23, 42, 0.15);  font-size: 0.92rem; }
+    .btn-primary { min-block-size: 36px; padding: 8px 18px; background: #0f766e; color: #ffffff; border: none;  font-weight: 600; cursor: pointer; }
+    .btn-ghost { min-block-size: 36px; padding: 8px 18px; background: transparent; color: #0f172a; border: 1px solid rgba(15, 23, 42, 0.15);  font-weight: 600; cursor: pointer; }
+    .action-panel { max-width: 760px; margin-bottom: 56px; border-top: 2px solid #0f172a; }
+    .action-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.15); flex-wrap: wrap; }
+    .meta { font-size: 0.86rem; color: #475569; display: block; margin-top: 3px; }
+    .lab-grid, .form-split { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.35fr); gap: 24px; align-items: start; }
+    .clean-form { display: grid; gap: 12px; }
+    .clean-form label { display: grid; gap: 5px; font-size: 0.9rem; font-weight: 600; }
+    .check-rail { padding: 0 0 0 18px; background: transparent; border-left: 2px solid #0f766e; }
+    
+    .table-region { container-type: inline-size; inline-size: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; padding-bottom: 10px; font-weight: 600; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(15, 23, 42, 0.15); text-align: left; }
+    th { font-weight: 600; background: #e8edf2; position: sticky; top: 0; }
+    @container (max-width: 600px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      caption { inline-size: 100%; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      tr { padding: 12px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.15); }
+      td { border: none; padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
+      td::before { content: attr(data-label); font-weight: 600; color: #475569; }
+    }
+    
+    @media (max-width: 760px) {
+      .lab-grid, .form-split { grid-template-columns: 1fr; }
+      .check-rail { padding-left: 0; padding-top: 14px; border-left: none; border-top: 1px solid rgba(15, 23, 42, 0.15); }
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">市政科研基金申报系统</span>
+    <span class="kicker">VERIFIED WORKFLOW · STEP 02 / 03</span>
+  </header>
+  <main>
+    <section class="lead-band">
+      <span class="kicker">VERIFIED WORKFLOW · STEP 02 / 03</span>
+      <h1>青年实验室设备更新补贴申请与要件核验</h1>
+      <p class="lead">申请与核对流程的核心是零歧义信任感：首屏直接呈现当前步骤、必填规范、实时预算校验与本地草稿回执。</p>
+    </section>
+    
+        <section class="wide-artifact form-split" aria-label="补贴申报填写与实时要件核对">
+          <form class="clean-form" onsubmit="return false;">
+            <label>项目负责人姓名 <input type="text" value="林知远" autocomplete="name" aria-label="项目负责人姓名"></label>
+            <label>依托实验室备案号 <input type="text" value="LAB-2026-0842" style="font-variant-numeric:tabular-nums;" aria-label="依托实验室备案号"></label>
+            <label>申请设备购置总额（万元） <input type="number" value="48.5" style="font-variant-numeric:tabular-nums;" aria-label="申请设备购置总额"></label>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+              <button type="submit" class="btn-primary">核验并进入第 3 步</button>
+              <button type="button" class="btn-ghost">保存本地草稿回执</button>
+            </div>
+          </form>
+          <aside class="check-rail" aria-label="要件实时核对">
+            <span class="kicker">CHECKLIST · 3/3 READY</span>
+            <p style="margin:8px 0 6px;font-weight:600;">采购伦理备案号已联网核验通过</p>
+            <p style="margin:0;font-size:0.88rem;color:#475569;">回执编号：<code style="font-variant-numeric:tabular-nums;">REC-9941-A</code> · 预计初审周期 3 个工作日。</p>
+          </aside>
+        </section>
+    <article class="prose-section">
+      <h2>申请人与依托单位核验信息</h2>
+      <p>全部带明确语义标签的输入项在失焦后即时返回校验结果，支持随时保存本地回执编号而不丢失已填进度。</p>
+    </article>
+    <article class="prose-section" style="margin-bottom:0;">
+      <h2>附件清单与最终提交核对</h2>
+      <p>提交前请核对采购预算明细与伦理备案编号一致，系统将在三个工作日内返回电子初审凭证。</p>
+    </article>
+  </main>
+</body></html>

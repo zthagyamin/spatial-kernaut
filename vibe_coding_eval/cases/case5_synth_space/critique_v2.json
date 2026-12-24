@@ -1,0 +1,132 @@
+{
+  "verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+  "frozen_kernel_used": "cand_10_softmin_skeleton_craft_bottleneck",
+  "intent_routing": {
+    "prompt": "帮我做一个能360度拖动查看内部结构的桌面模块化合成器展示页，点击旋钮、铝壳和电路板热点能看清尺寸材质并一键回到总览",
+    "context_vector": [
+      0.1496,
+      0.567,
+      0.5898,
+      0.7112,
+      0.0653,
+      0.96
+    ],
+    "matched_archetype": "SCN-10",
+    "archetype_name_zh": "能检查结构的实时3D产品空间",
+    "route": "realtime-spatial",
+    "nearest_archetypes": [
+      [
+        "SCN-10",
+        0.3259
+      ],
+      [
+        "SCN-11",
+        0.8985
+      ],
+      [
+        "SCN-08",
+        1.0009
+      ]
+    ],
+    "routing_mode": "inferred_from_prompt"
+  },
+  "hard_usability_checks": {
+    "no_horizontal_overflow_desktop": true,
+    "no_horizontal_overflow_390": true,
+    "no_horizontal_overflow_320": true,
+    "min_readable_body_font": true,
+    "text_contrast_pass": true,
+    "interactive_controls_unclipped": true,
+    "reduced_motion_parity": true,
+    "all_passed": true
+  },
+  "gp_spatial_adequacy": {
+    "posterior_mean": 0.9844,
+    "posterior_std": 0.0867,
+    "effective_adequacy_score": 0.9844,
+    "exemplar_kernel_similarity": 0.8847,
+    "v1_plain_skeleton_similarity": 0.5397,
+    "ai_box_slop_similarity": 0.3094,
+    "craft_over_slop_margin": 0.5752,
+    "craft_over_v1_plain_margin": 0.345
+  },
+  "spatial_features": {
+    "intra_inter_gap_ratio": 0.1515,
+    "box_card_enclosure_rate": 0,
+    "first_fold_unit_integrity": 1,
+    "figure_ground_openness": 0.6088,
+    "prose_measure_ratio": 0.328,
+    "multi_width_differentiation": 0.6064,
+    "typographic_hierarchy_span": 0.8057,
+    "section_rhythm_diversity": 0.6189,
+    "axis_alignment_coherence": 0.8125,
+    "media_caption_coupling": 0.94,
+    "parallel_comparison_density": 0.58,
+    "mobile_reflow_integrity": 0.86
+  },
+  "craft_features": {
+    "media_surface_richness": 0.9152,
+    "tonal_chromatic_tension": 1.0,
+    "display_typographic_confidence": 1.0,
+    "surface_depth_craft": 0.838,
+    "motion_choreography_integrity": 0.26,
+    "spatial_3d_coherence": 0.97
+  },
+  "dom_diagnostics": {
+    "median_intra_gap_px": 10,
+    "median_inter_gap_px": 56,
+    "median_prose_width_px": 472.3,
+    "h1_font_px": 44,
+    "top_band_count": 3,
+    "box_card_count": 0,
+    "content_leaf_count": 10,
+    "p90_contrast_ratio": 17.62,
+    "tracked_kicker_count": 5,
+    "directional_hairline_count": 9,
+    "surface_luminance_tiers": 2,
+    "mobile_390": {
+      "viewport_width": 390,
+      "scroll_width": 390,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 14.72,
+      "min_prose_width_px": 335,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0.3555,
+      "score": 0.86,
+      "overflow_offenders": []
+    },
+    "mobile_320": {
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "overflow_px": 0,
+      "no_horizontal_overflow": true,
+      "median_body_font_px": 14.72,
+      "min_prose_width_px": 265,
+      "bad_target_count": 0,
+      "max_canvas_height_ratio": 0.41,
+      "score": 0.86,
+      "overflow_offenders": []
+    },
+    "pixel_purple_slop_penalty": 0.0
+  },
+  "actionable_revisions": [],
+  "preserve_constraints": [
+    "保留 组内/组间留白对比度 (g0)（当前 0.15，处于健康区间 [0.12, 0.38]）",
+    "保留 卡片边框套壳率 (g1)（当前 0.00，处于健康区间 [0.00, 0.34]）",
+    "保留 首屏核心单元完整到达度 (g2)（当前 1.00，处于健康区间 [0.76, 1.00]）",
+    "保留 图底留白开放度 (g3)（当前 0.61，处于健康区间 [0.30, 0.64]）",
+    "保留 连续正文行宽比例 (g4)（当前 0.33，处于健康区间 [0.32, 0.58]）",
+    "保留 多内容角色宽度分层 (g5)（当前 0.61，处于健康区间 [0.26, 0.74]）",
+    "保留 字号与字重层级跨度 (g6)（当前 0.81，处于健康区间 [0.48, 0.90]）",
+    "保留 章节结构与密度节奏变化 (g7)（当前 0.62，处于健康区间 [0.22, 0.94]）"
+  ],
+  "sibling_structural_diversity": [
+    {
+      "sibling_id": "sibling_0_v0_naive",
+      "kernel_similarity": 0.0962,
+      "structural_distance": 1.3445,
+      "status": "GENUINELY_DISTINCT_DESIGN"
+    }
+  ]
+}

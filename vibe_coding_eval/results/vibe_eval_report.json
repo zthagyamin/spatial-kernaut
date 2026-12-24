@@ -1,0 +1,386 @@
+{
+  "version": "2.0.0",
+  "elapsed_sec": 302.0,
+  "all_routings_exact": true,
+  "all_v2_passed_hard_checks": true,
+  "all_v2_high_craft": true,
+  "all_interactive_states_passed": true,
+  "min_cross_case_perceptual_distance": 0.5172,
+  "cross_case_perceptual_distance_matrix": [
+    [
+      0.0,
+      0.5172,
+      0.5337,
+      0.7481,
+      0.9671
+    ],
+    [
+      0.5172,
+      0.0,
+      0.8279,
+      0.9466,
+      1.1181
+    ],
+    [
+      0.5337,
+      0.8279,
+      0.0,
+      0.8183,
+      1.0384
+    ],
+    [
+      0.7481,
+      0.9466,
+      0.8183,
+      0.0,
+      1.1963
+    ],
+    [
+      0.9671,
+      1.1181,
+      1.0384,
+      1.1963,
+      0.0
+    ]
+  ],
+  "interactive_verification": {
+    "case1_coffee_craft": {
+      "passed": true,
+      "detail": "imgLoaded=true | 预定清单：KOBO-03 宽底平流杯（¥398 · 现货含三孔平底导流片）"
+    },
+    "case2_gpu_workbench": {
+      "passed": true,
+      "detail": "4 rows | 当前显示 4 款实例 · 综合最优性价比：AMD-MI300X-192G"
+    },
+    "case3_typography_essay": {
+      "passed": true,
+      "detail": "imgLoaded=true | 840 px · 约 50 汉字 （过宽：换行回扫易串行）"
+    },
+    "case4_recorder_launch": {
+      "passed": true,
+      "detail": "ACT 03 / 03 · 87% | reducedMotion=true | [样音试听已触发 · 原始风噪轨] 低频环境底噪对比演示已播放（底噪 -18.4 dBFS）。"
+    },
+    "case5_synth_space": {
+      "passed": true,
+      "detail": "drag(YAW +33° · PITCH +25° -> YAW +234° · PITCH +7°) | hotspot=88% 展开 | reset=18% 展开"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case1_coffee_craft",
+      "prompt": "帮我做一个展示独立手冲咖啡器具工坊的网页，让大家看清黄铜与胡桃木器具工艺并选购三款滤杯",
+      "title_zh": "独立手冲器物工坊与三款滤杯选型",
+      "expected_archetype": "SCN-08",
+      "expected_route": "brand-editorial",
+      "routed_archetype": "SCN-08",
+      "routed_route": "brand-editorial",
+      "routing_correct": true,
+      "v0_verdict": "NEEDS_HARD_FIX_AND_STRUCTURAL_REVISION",
+      "v1_plain_verdict": "NEEDS_CRAFT_OR_STAGE_UPGRADE",
+      "v2_verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+      "v0_hard_pass": false,
+      "v2_hard_pass": true,
+      "v0_effective_score": 0.1347,
+      "v1_plain_effective_score": 0.6608,
+      "v2_posterior_mean": 0.9335,
+      "v2_posterior_std": 0.0582,
+      "v2_effective_score": 0.9335,
+      "v0_box_card_rate": 0.9333,
+      "v2_box_card_rate": 0,
+      "v0_craft_features": {
+        "media_surface_richness": 0.0025,
+        "tonal_chromatic_tension": 0.45,
+        "display_typographic_confidence": 0.1561,
+        "surface_depth_craft": 0.003,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v1_plain_craft_features": {
+        "media_surface_richness": 0.1994,
+        "tonal_chromatic_tension": 1.0,
+        "display_typographic_confidence": 1.0,
+        "surface_depth_craft": 0.5502,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v2_craft_features": {
+        "media_surface_richness": 0.831,
+        "tonal_chromatic_tension": 1.0,
+        "display_typographic_confidence": 1.0,
+        "surface_depth_craft": 0.759,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v2_spatial_features": {
+        "intra_inter_gap_ratio": 0.1176,
+        "box_card_enclosure_rate": 0,
+        "first_fold_unit_integrity": 1,
+        "figure_ground_openness": 0.6395,
+        "prose_measure_ratio": 0.3947,
+        "multi_width_differentiation": 0.5476,
+        "typographic_hierarchy_span": 0.8888,
+        "section_rhythm_diversity": 0.57,
+        "axis_alignment_coherence": 0.8667,
+        "media_caption_coupling": 0.97,
+        "parallel_comparison_density": 0.7,
+        "mobile_reflow_integrity": 1
+      },
+      "v0_top_revisions": [
+        "硬性可用性、对比度与多视口/无障碍安全基线",
+        "去卡片化表面层次与细线质感 (p3)",
+        "窄屏响应式重排完整度 (g11)",
+        "视觉媒材与像素微纹理丰富度 (p0)"
+      ]
+    },
+    {
+      "case_id": "case2_gpu_workbench",
+      "prompt": "帮我做一个对比不同云端 GPU 实例价格、显存和适用场景的选型小工具",
+      "title_zh": "云端 GPU 显存带宽与单价对比台",
+      "expected_archetype": "SCN-04",
+      "expected_route": "functional-reading",
+      "routed_archetype": "SCN-04",
+      "routed_route": "functional-reading",
+      "routing_correct": true,
+      "v0_verdict": "NEEDS_HARD_FIX_AND_STRUCTURAL_REVISION",
+      "v1_plain_verdict": "NEEDS_SPATIAL_AND_CRAFT_REVISION",
+      "v2_verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+      "v0_hard_pass": false,
+      "v2_hard_pass": true,
+      "v0_effective_score": 0.1498,
+      "v1_plain_effective_score": 0.8796,
+      "v2_posterior_mean": 0.9353,
+      "v2_posterior_std": 0.0447,
+      "v2_effective_score": 0.9353,
+      "v0_box_card_rate": 1,
+      "v2_box_card_rate": 0,
+      "v0_craft_features": {
+        "media_surface_richness": 0.12,
+        "tonal_chromatic_tension": 0.0,
+        "display_typographic_confidence": 0.2381,
+        "surface_depth_craft": 0.0,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v1_plain_craft_features": {
+        "media_surface_richness": 0.12,
+        "tonal_chromatic_tension": 1.0,
+        "display_typographic_confidence": 0.5387,
+        "surface_depth_craft": 0.669,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v2_craft_features": {
+        "media_surface_richness": 0.508,
+        "tonal_chromatic_tension": 1.0,
+        "display_typographic_confidence": 1.0,
+        "surface_depth_craft": 0.838,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v2_spatial_features": {
+        "intra_inter_gap_ratio": 0.2,
+        "box_card_enclosure_rate": 0,
+        "first_fold_unit_integrity": 1,
+        "figure_ground_openness": 0.5436,
+        "prose_measure_ratio": 0.371,
+        "multi_width_differentiation": 0.5866,
+        "typographic_hierarchy_span": 0.7397,
+        "section_rhythm_diversity": 0.7116,
+        "axis_alignment_coherence": 0.7857,
+        "media_caption_coupling": 0.97,
+        "parallel_comparison_density": 1,
+        "mobile_reflow_integrity": 1
+      },
+      "v0_top_revisions": [
+        "硬性可用性、对比度与多视口/无障碍安全基线",
+        "卡片边框套壳率 (g1)",
+        "多规格并置对比密度 (g10)",
+        "去卡片化表面层次与细线质感 (p3)"
+      ]
+    },
+    {
+      "case_id": "case3_typography_essay",
+      "prompt": "帮我做一个讲解现代网格排版史与中英混排行长比例的图文科普页",
+      "title_zh": "现代网格排版史与混排行长专论",
+      "expected_archetype": "SCN-02",
+      "expected_route": "functional-reading",
+      "routed_archetype": "SCN-02",
+      "routed_route": "functional-reading",
+      "routing_correct": true,
+      "v0_verdict": "NEEDS_HARD_FIX_AND_STRUCTURAL_REVISION",
+      "v1_plain_verdict": "NEEDS_SPATIAL_AND_CRAFT_REVISION",
+      "v2_verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+      "v0_hard_pass": false,
+      "v2_hard_pass": true,
+      "v0_effective_score": 0.1689,
+      "v1_plain_effective_score": 0.8496,
+      "v2_posterior_mean": 0.9703,
+      "v2_posterior_std": 0.0595,
+      "v2_effective_score": 0.9703,
+      "v0_box_card_rate": 0,
+      "v2_box_card_rate": 0.1111,
+      "v0_craft_features": {
+        "media_surface_richness": 0.12,
+        "tonal_chromatic_tension": 0.699,
+        "display_typographic_confidence": 0.1258,
+        "surface_depth_craft": 0.458,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v1_plain_craft_features": {
+        "media_surface_richness": 0.3305,
+        "tonal_chromatic_tension": 1.0,
+        "display_typographic_confidence": 0.83,
+        "surface_depth_craft": 0.5968,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v2_craft_features": {
+        "media_surface_richness": 0.9352,
+        "tonal_chromatic_tension": 1.0,
+        "display_typographic_confidence": 1.0,
+        "surface_depth_craft": 0.6868,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v2_spatial_features": {
+        "intra_inter_gap_ratio": 0.1412,
+        "box_card_enclosure_rate": 0.1111,
+        "first_fold_unit_integrity": 1,
+        "figure_ground_openness": 0.666,
+        "prose_measure_ratio": 0.4008,
+        "multi_width_differentiation": 0.747,
+        "typographic_hierarchy_span": 0.8587,
+        "section_rhythm_diversity": 0.9224,
+        "axis_alignment_coherence": 0.85,
+        "media_caption_coupling": 0.97,
+        "parallel_comparison_density": 0.4,
+        "mobile_reflow_integrity": 1
+      },
+      "v0_top_revisions": [
+        "硬性可用性、对比度与多视口/无障碍安全基线",
+        "视觉媒材与像素微纹理丰富度 (p0)",
+        "连续正文行宽比例 (g4)",
+        "去卡片化表面层次与细线质感 (p3)"
+      ]
+    },
+    {
+      "case_id": "case4_recorder_launch",
+      "prompt": "帮我做一个新款钛金属便携录音机的发布专题页，随着滚动分幕展示双麦克风声学结构、动态降噪波形和实录样音试听",
+      "title_zh": "钛金属便携录音机三幕发布专题",
+      "expected_archetype": "SCN-09",
+      "expected_route": "video-motion",
+      "routed_archetype": "SCN-09",
+      "routed_route": "video-motion",
+      "routing_correct": true,
+      "v0_verdict": "NEEDS_HARD_FIX_AND_STRUCTURAL_REVISION",
+      "v1_plain_verdict": null,
+      "v2_verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+      "v0_hard_pass": false,
+      "v2_hard_pass": true,
+      "v0_effective_score": 0.1727,
+      "v1_plain_effective_score": null,
+      "v2_posterior_mean": 0.8828,
+      "v2_posterior_std": 0.0785,
+      "v2_effective_score": 0.8828,
+      "v0_box_card_rate": 1,
+      "v2_box_card_rate": 0,
+      "v0_craft_features": {
+        "media_surface_richness": 0.12,
+        "tonal_chromatic_tension": 0.149,
+        "display_typographic_confidence": 0.2105,
+        "surface_depth_craft": 0.0,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v1_plain_craft_features": null,
+      "v2_craft_features": {
+        "media_surface_richness": 0.6889,
+        "tonal_chromatic_tension": 1.0,
+        "display_typographic_confidence": 1.0,
+        "surface_depth_craft": 0.838,
+        "motion_choreography_integrity": 0.92,
+        "spatial_3d_coherence": 0.04
+      },
+      "v2_spatial_features": {
+        "intra_inter_gap_ratio": 0.1351,
+        "box_card_enclosure_rate": 0,
+        "first_fold_unit_integrity": 1,
+        "figure_ground_openness": 0.6164,
+        "prose_measure_ratio": 0.3578,
+        "multi_width_differentiation": 0.5604,
+        "typographic_hierarchy_span": 0.9352,
+        "section_rhythm_diversity": 0.6198,
+        "axis_alignment_coherence": 0.8889,
+        "media_caption_coupling": 0.98,
+        "parallel_comparison_density": 0.4,
+        "mobile_reflow_integrity": 1
+      },
+      "v0_top_revisions": [
+        "硬性可用性、对比度与多视口/无障碍安全基线",
+        "视觉媒材与像素微纹理丰富度 (p0)",
+        "卡片边框套壳率 (g1)",
+        "去卡片化表面层次与细线质感 (p3)"
+      ]
+    },
+    {
+      "case_id": "case5_synth_space",
+      "prompt": "帮我做一个能360度拖动查看内部结构的桌面模块化合成器展示页，点击旋钮、铝壳和电路板热点能看清尺寸材质并一键回到总览",
+      "title_zh": "模块化合成器实时 3D 结构检视台",
+      "expected_archetype": "SCN-10",
+      "expected_route": "realtime-spatial",
+      "routed_archetype": "SCN-10",
+      "routed_route": "realtime-spatial",
+      "routing_correct": true,
+      "v0_verdict": "NEEDS_HARD_FIX_AND_STRUCTURAL_REVISION",
+      "v1_plain_verdict": null,
+      "v2_verdict": "PASS_HIGH_SPATIAL_AND_SURFACE_CRAFT",
+      "v0_hard_pass": false,
+      "v2_hard_pass": true,
+      "v0_effective_score": 0.1785,
+      "v1_plain_effective_score": null,
+      "v2_posterior_mean": 0.9844,
+      "v2_posterior_std": 0.0867,
+      "v2_effective_score": 0.9844,
+      "v0_box_card_rate": 1,
+      "v2_box_card_rate": 0,
+      "v0_craft_features": {
+        "media_surface_richness": 0.0057,
+        "tonal_chromatic_tension": 0.0,
+        "display_typographic_confidence": 0.2105,
+        "surface_depth_craft": 0.0,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.04
+      },
+      "v1_plain_craft_features": null,
+      "v2_craft_features": {
+        "media_surface_richness": 0.9152,
+        "tonal_chromatic_tension": 1.0,
+        "display_typographic_confidence": 1.0,
+        "surface_depth_craft": 0.838,
+        "motion_choreography_integrity": 0.26,
+        "spatial_3d_coherence": 0.97
+      },
+      "v2_spatial_features": {
+        "intra_inter_gap_ratio": 0.1515,
+        "box_card_enclosure_rate": 0,
+        "first_fold_unit_integrity": 1,
+        "figure_ground_openness": 0.6088,
+        "prose_measure_ratio": 0.328,
+        "multi_width_differentiation": 0.6064,
+        "typographic_hierarchy_span": 0.8057,
+        "section_rhythm_diversity": 0.6189,
+        "axis_alignment_coherence": 0.8125,
+        "media_caption_coupling": 0.94,
+        "parallel_comparison_density": 0.58,
+        "mobile_reflow_integrity": 0.86
+      },
+      "v0_top_revisions": [
+        "硬性可用性、对比度与多视口/无障碍安全基线",
+        "卡片边框套壳率 (g1)",
+        "视觉媒材与像素微纹理丰富度 (p0)",
+        "去卡片化表面层次与细线质感 (p3)"
+      ]
+    }
+  ]
+}
